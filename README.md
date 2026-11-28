@@ -1,5 +1,6 @@
 # py-parsec
 
+[![PyPI](https://img.shields.io/pypi/v/python-parsec)](https://pypi.org/project/python-parsec/)
 [![CI](https://github.com/QingleiCao/py-parsec/actions/workflows/ci.yml/badge.svg)](https://github.com/QingleiCao/py-parsec/actions/workflows/ci.yml)
 
 Python bindings for [PaRSEC](https://github.com/ICLDisco/parsec), the
