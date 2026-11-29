@@ -56,6 +56,8 @@ taskpools working on the same data (`redistribute.py`).
 
 ## Requirements
 
+- Linux or macOS. CI builds and tests the bundled PaRSEC on Ubuntu (x86_64)
+  and macOS (Apple silicon, with Homebrew's Open MPI or without MPI).
 - Python 3.10 or later and NumPy.
 - A C compiler. `pip` installs Cython, and CMake 3.21 or later when the
   machine has none.
