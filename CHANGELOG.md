@@ -4,7 +4,7 @@ All notable changes to py-parsec are listed here. The project follows
 [semantic versioning](https://semver.org); until 1.0, minor versions may
 change the API.
 
-## Unreleased
+## 0.2.0 (2026-11-29)
 
 - `pip install python-parsec` no longer needs an installed PaRSEC: when none
   is found, the build compiles the PaRSEC bundled in the sdist (`master`
@@ -14,10 +14,17 @@ change the API.
   (`auto`, `on`, `off`) and `PARSEC_CMAKE_ARGS` control it, and
   `PY_PARSEC_BUILD_PARSEC` chooses between an installed and the bundled
   PaRSEC. CMake comes from PyPI when the machine has none.
+- Linux and macOS: CI builds and tests the bundled PaRSEC on Ubuntu (x86_64)
+  and macOS (Apple silicon). On macOS the modules are built for the
+  machine's architecture, as `libparsec` is, unless `ARCHFLAGS` says
+  otherwise.
 - `build_info()` also reports `mpi`, `cuda`, `hip`, `level_zero` and
   `bundled`.
 - A Spack recipe, `py-parsec` (`packaging/spack`), builds py-parsec
   against Spack's PaRSEC and MPI.
+- Known limits of the bundled PaRSEC: it does not compile with CUDA 12.8 or
+  12.9 and GCC 14 or later (fixed by QingleiCao/parsec#32, not in PaRSEC
+  yet), and without MPI it leaves the GPUs out (ICLDisco/parsec#861).
 
 ## 0.1.0 (2026-11-26)
 
