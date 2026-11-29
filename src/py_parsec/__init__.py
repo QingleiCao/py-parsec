@@ -16,6 +16,17 @@ try:
 except PackageNotFoundError:  # pragma: no cover - running from a source tree
     __version__ = "0+unknown"
 
+import os as _os
+
+_bundled = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "_parsec")
+if _os.path.isdir(_bundled):
+    # The bundled PaRSEC was compiled with its build directory as installation
+    # prefix: point it at its configuration and help files, shipped here.
+    _os.environ.setdefault("PARSEC_PREFIX", _bundled)
+    _os.environ.setdefault("PARSEC_SYSCONFDIR", _os.path.join(_bundled, "etc"))
+    _os.environ.setdefault("PARSEC_PKGDATADIR", _os.path.join(_bundled, "share", "parsec"))
+del _bundled
+
 from .runtime import (
     DEV_ALL,
     DEV_CPU,

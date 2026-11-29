@@ -270,6 +270,53 @@ pyparsec_mpi_finalized(void)
 static inline const char *pyparsec_built_date(void) { return PYPARSEC_BUILT_DATE; }
 static inline const char *pyparsec_built_hash(void) { return PYPARSEC_BUILT_HASH; }
 
+/* What the PaRSEC build supports, from its parsec_options.h, and whether it is
+ * the PaRSEC bundled with py-parsec (defined by setup.py). */
+static inline int pyparsec_built_mpi(void)
+{
+#if defined(PARSEC_HAVE_MPI)
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+static inline int pyparsec_built_cuda(void)
+{
+#if defined(PARSEC_HAVE_DEV_CUDA_SUPPORT)
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+static inline int pyparsec_built_hip(void)
+{
+#if defined(PARSEC_HAVE_DEV_HIP_SUPPORT)
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+static inline int pyparsec_built_level_zero(void)
+{
+#if defined(PARSEC_HAVE_DEV_LEVEL_ZERO_SUPPORT)
+    return 1;
+#else
+    return 0;
+#endif
+}
+
+static inline int pyparsec_bundled(void)
+{
+#if defined(PYPARSEC_BUNDLED)
+    return 1;
+#else
+    return 0;
+#endif
+}
+
 /* ------------------------------------------------------------------------
  * Data collections.
  * ------------------------------------------------------------------------ */

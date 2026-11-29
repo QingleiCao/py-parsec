@@ -17,6 +17,15 @@ def test_version():
     assert py_parsec.__version__
 
 
+def test_build_info_features(ctx):
+    info = py_parsec.build_info()
+    for key in ("mpi", "cuda", "hip", "level_zero", "bundled"):
+        assert info[key] in ("yes", "no"), key
+    assert "no" in (info["cuda"], info["hip"])  # PaRSEC builds one or the other
+    if ctx.nb_nodes > 1:
+        assert info["mpi"] == "yes"
+
+
 def test_context(ctx):
     assert 0 <= ctx.rank < ctx.nb_nodes
     assert ctx.nb_cores >= 1

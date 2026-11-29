@@ -1,6 +1,8 @@
 [build-system]
 requires = ["setuptools>=77", "Cython>=3.0", "numpy>=2.0"]
-build-backend = "setuptools.build_meta"
+# setuptools, plus CMake when the bundled PaRSEC is built and CMake is missing.
+build-backend = "py_parsec_backend"
+backend-path = ["build_support"]
 
 [project]
 name = "python-parsec"

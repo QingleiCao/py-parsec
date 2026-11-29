@@ -3,12 +3,11 @@
 #                         reserved.
 """Build script of the extension modules of py-parsec.
 
-PaRSEC (a shared ``libparsec`` and its headers) is located, in order, from:
-
-* ``PARSEC_INCLUDE_DIRS`` and ``PARSEC_LIBRARY_DIRS`` (``os.pathsep``
-  separated lists), to build against a PaRSEC that has no pkg-config file;
-* ``pkg-config parsec``, looking first in ``$PARSEC_ROOT/lib*/pkgconfig``
-  when ``PARSEC_ROOT`` is set to the PaRSEC installation prefix.
+The modules are built against an installed PaRSEC (``PARSEC_ROOT``,
+``PARSEC_INCLUDE_DIRS`` and ``PARSEC_LIBRARY_DIRS``, or ``pkg-config parsec``),
+or else against the PaRSEC bundled in ``third_party/parsec``, which is then
+built with CMake and shipped inside the package: see
+``build_support/parsec_bundle.py`` for the settings.
 
 ``CC`` selects the C compiler. The modules link ``libparsec`` with a run path
 to its directory. The bindings read some PaRSEC structures directly, so the
@@ -17,56 +16,33 @@ they refuse to load with another PaRSEC build (see ``py_parsec.build_info``).
 """
 
 import hashlib
-import os
-import shlex
-import subprocess
+import shutil
+import sys
 from pathlib import Path
 
 from setuptools import Extension, setup
 from setuptools.command.build_ext import build_ext
+from setuptools.command.sdist import sdist
 
 HERE = Path(__file__).resolve().parent
 PACKAGE = Path("src") / "py_parsec"
+sys.path.insert(0, str(HERE / "build_support"))
+
+import parsec_bundle  # noqa: E402
 
 
-def _split(value):
-    return [p for p in (value or "").split(os.pathsep) if p]
-
-
-def _pkg_config():
-    """Include directories, other C flags and library directories of PaRSEC."""
-    env = dict(os.environ)
-    root = os.environ.get("PARSEC_ROOT")
-    if root:
-        dirs = [str(Path(root) / d / "pkgconfig") for d in ("lib", "lib64")]
-        env["PKG_CONFIG_PATH"] = os.pathsep.join(dirs + _split(env.get("PKG_CONFIG_PATH")))
-
-    def query(*options):
-        return subprocess.run(["pkg-config", *options, "parsec"], env=env, check=True,
-                              capture_output=True, text=True).stdout
-
-    try:
-        cflags = shlex.split(query("--cflags"))
-        libdir = query("--variable=libdir").strip()
-    except (OSError, subprocess.CalledProcessError) as e:
-        detail = getattr(e, "stderr", "") or str(e)
-        raise SystemExit("py-parsec: PaRSEC not found. Set PARSEC_ROOT to the PaRSEC installation "
-                         "prefix (the directory holding lib*/pkgconfig/parsec.pc), or set "
-                         f"PARSEC_INCLUDE_DIRS and PARSEC_LIBRARY_DIRS.\npkg-config: {detail.strip()}") from None
-    return ([f[2:] for f in cflags if f.startswith("-I")], [libdir],
-            [f for f in cflags if not f.startswith("-I")])
-
-
-def _stamp(include_dirs, library_dirs, cflags):
+def _stamp(parsec):
     """A file whose content identifies the PaRSEC build; rewritten only when
     that changes, so that setuptools recompiles the modules that depend on it."""
     h = hashlib.sha256()
-    for item in include_dirs + library_dirs + cflags:
+    for item in parsec.include_dirs + parsec.library_dirs + parsec.cflags + [parsec.origin]:
         h.update(item.encode() + b"\0")
-    for d in include_dirs:
-        config = Path(d) / "parsec" / "parsec_config.h"
-        if config.is_file():
-            h.update(config.read_bytes())
+    for d in parsec.include_dirs:
+        configs = [Path(d) / "parsec" / name for name in ("parsec_config.h", "parsec_options.h")]
+        if configs[0].is_file():
+            for config in configs:
+                if config.is_file():
+                    h.update(config.read_bytes())
             break
     stamp = HERE / "build" / "parsec-build.stamp"
     content = h.hexdigest() + "\n"
@@ -77,24 +53,35 @@ def _stamp(include_dirs, library_dirs, cflags):
 
 
 class BuildExt(build_ext):
-    """Locate PaRSEC and cythonize only when the extension modules are built,
-    so that making an sdist needs neither."""
+    """Locate PaRSEC, or build the bundled one, and cythonize only when the
+    extension modules are built, so that making an sdist needs neither."""
 
     def build_extensions(self):
         import numpy
         from Cython.Build import cythonize
 
-        include_dirs = _split(os.environ.get("PARSEC_INCLUDE_DIRS"))
-        library_dirs = _split(os.environ.get("PARSEC_LIBRARY_DIRS"))
-        cflags = []
-        if not include_dirs:
-            include_dirs, library_dirs, cflags = _pkg_config()
-        stamp = _stamp(include_dirs, library_dirs, cflags)
+        kind, parsec = parsec_bundle.choose()
+        work = Path(self.build_temp).resolve() / "parsec"
+        if kind == "bundled":
+            parsec = parsec_bundle.build_bundled(work)
+        parsec_bundle.log(f"building against the {'bundled' if parsec.bundled else 'installed'} "
+                          f"PaRSEC ({parsec.origin}): include {parsec.include_dirs}, "
+                          f"lib {parsec.library_dirs}")
+        package_dir = Path(self.get_ext_fullpath("py_parsec.runtime")).parent
+        parsec_bundle.install_into(parsec, package_dir, work)
+        self._parsec_dir = package_dir / "_parsec"
+
+        stamp = _stamp(parsec)
         for ext in self.extensions:
-            ext.include_dirs = [str(PACKAGE), numpy.get_include()] + include_dirs
-            ext.library_dirs = library_dirs
-            ext.runtime_library_dirs = library_dirs
-            ext.extra_compile_args = cflags
+            ext.include_dirs = [str(PACKAGE), numpy.get_include()] + parsec.include_dirs
+            ext.library_dirs = parsec.library_dirs
+            ext.extra_compile_args = parsec.cflags
+            if parsec.bundled:
+                ext.runtime_library_dirs = []
+                ext.extra_link_args = parsec_bundle.rpath_args()
+                ext.define_macros = ext.define_macros + [("PYPARSEC_BUNDLED", "1")]
+            else:
+                ext.runtime_library_dirs = parsec.library_dirs
             ext.depends = [str(PACKAGE / "pyparsec.h"), stamp]
         # Keep the Extension objects setuptools has prepared; take the C
         # sources of the cythonized copies.
@@ -107,6 +94,37 @@ class BuildExt(build_ext):
             ext.sources = sources[ext.name]
         super().build_extensions()
 
+    def copy_extensions_to_source(self):
+        """--inplace builds in build/ and copies the modules to the source tree:
+        copy the bundled PaRSEC along, or remove one an earlier build left."""
+        super().copy_extensions_to_source()
+        build_py = self.get_finalized_command("build_py")
+        target = Path(build_py.get_package_dir("py_parsec")) / "_parsec"
+        shutil.rmtree(target, ignore_errors=True)
+        built = getattr(self, "_parsec_dir", None)
+        if built is not None and built.is_dir():
+            shutil.copytree(built, target)
+
+
+class Sdist(sdist):
+    """Refuse to make an sdist without the bundled PaRSEC source, and record its
+    commit in the sdist, which has no git metadata for it."""
+
+    def run(self):
+        if not (parsec_bundle.SOURCE / "CMakeLists.txt").is_file():
+            raise SystemExit("py-parsec: the bundled PaRSEC source is missing; run "
+                             "'git submodule update --init' before making an sdist.")
+        super().run()
+
+    def make_release_tree(self, base_dir, files):
+        super().make_release_tree(base_dir, files)
+        commit = parsec_bundle.bundled_commit()
+        if not commit:
+            raise SystemExit("py-parsec: cannot read the commit of the bundled PaRSEC.")
+        target = Path(base_dir) / parsec_bundle.COMMIT_FILE.relative_to(HERE)
+        target.unlink(missing_ok=True)  # may be a hard link to the source tree
+        target.write_text(f"{commit[0]} {commit[1]}\n")
+
 
 setup(
     ext_modules=[
@@ -115,5 +133,5 @@ setup(
                   define_macros=[("NPY_NO_DEPRECATED_API", "NPY_1_7_API_VERSION")])
         for name in ("runtime", "matrix", "dtd")
     ],
-    cmdclass={"build_ext": BuildExt},
+    cmdclass={"build_ext": BuildExt, "sdist": Sdist},
 )
