@@ -118,12 +118,13 @@ jobs:
   # What `pip install python-parsec` does on a machine without PaRSEC: build the
   # bundled one from the sdist, with MPI when the machine has it.
   bundled:
-    name: Bundled PaRSEC, ${{ matrix.mpi == 'yes' && 'with' || 'without' }} MPI
+    name: Bundled PaRSEC, ${{ matrix.os }}, ${{ matrix.mpi == 'yes' && 'with' || 'without' }} MPI
     needs: sdist
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-24.04, macos-15]
         mpi: ["yes", "no"]
     steps:
       - uses: actions/checkout@v4   # the tests and examples
@@ -135,15 +136,26 @@ jobs:
           name: sdist
           path: dist
       - name: Install MPI
-        if: matrix.mpi == 'yes'
+        if: matrix.mpi == 'yes' && runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libopenmpi-dev openmpi-bin
+      - name: Install MPI
+        if: matrix.mpi == 'yes' && runner.os == 'macOS'
+        run: brew install open-mpi
       - name: Install py-parsec from the sdist
         run: |
           python -m pip install --upgrade pip
           sdist=$(ls dist/*.tar.gz)
           python -m pip install -v "python-parsec[test] @ file://$PWD/$sdist"
+      - name: Show how the modules find libparsec
+        if: always() && runner.os == 'macOS'
+        run: |
+          pkg=$(cd /tmp && python -c "import importlib.util, os; print(os.path.dirname(importlib.util.find_spec('py_parsec').origin))")
+          ls -l "$pkg" "$pkg/_parsec/lib"
+          for f in "$pkg"/runtime*.so "$pkg"/_parsec/lib/*.dylib; do
+            echo "== $f"; otool -L "$f"; otool -l "$f" | grep -A2 LC_RPATH || true
+          done
       - name: Check the build
         run: |
           cd /tmp
