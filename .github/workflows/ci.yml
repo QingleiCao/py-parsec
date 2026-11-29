@@ -156,6 +156,9 @@ jobs:
           for f in "$pkg"/runtime*.so "$pkg"/_parsec/lib/*.dylib; do
             echo "== $f"; otool -L "$f"; otool -l "$f" | grep -A2 LC_RPATH || true
           done
+          # Built for this machine only, like libparsec; one copy of libparsec.
+          for f in "$pkg"/*.so; do test "$(lipo -archs "$f")" = "$(uname -m)"; done
+          test "$(ls "$pkg/_parsec/lib" | wc -l)" -eq 1
       - name: Check the build
         run: |
           cd /tmp

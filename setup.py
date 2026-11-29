@@ -16,6 +16,8 @@ they refuse to load with another PaRSEC build (see ``py_parsec.build_info``).
 """
 
 import hashlib
+import os
+import platform
 import shutil
 import sys
 from pathlib import Path
@@ -29,6 +31,13 @@ PACKAGE = Path("src") / "py_parsec"
 sys.path.insert(0, str(HERE / "build_support"))
 
 import parsec_bundle  # noqa: E402
+
+# A universal2 Python on macOS compiles the modules for arm64 and x86_64, while
+# libparsec, bundled or installed, is built for this machine only: the other
+# half of each module would not link it. setuptools reads ARCHFLAGS when it
+# sets up the compiler; set ARCHFLAGS yourself to build otherwise.
+if sys.platform == "darwin" and "ARCHFLAGS" not in os.environ:
+    os.environ["ARCHFLAGS"] = f"-arch {platform.machine()}"
 
 
 def _stamp(parsec):

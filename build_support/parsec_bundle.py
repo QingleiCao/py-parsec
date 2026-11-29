@@ -457,8 +457,11 @@ def install_into(parsec, package_dir, work):
     lib = target / "lib"
     lib.mkdir(parents=True)
     suffix = "dylib" if sys.platform == "darwin" else "so"
-    for link in sorted(parsec.libdir.glob(f"lib*.{suffix}")):
-        # lib<name>.so is the link-time name; the loader looks for its target.
+    # lib<name>.so (lib<name>.dylib) is the link-time name, a link to the name
+    # the loader looks for; on macOS the versioned names match the glob too.
+    links = [f for f in parsec.libdir.glob(f"lib*.{suffix}")
+             if re.fullmatch(rf"lib[^.]+\.{suffix}", f.name)]
+    for link in sorted(links):
         soname = os.readlink(link) if link.is_symlink() else link.name
         copy = lib / Path(soname).name
         shutil.copyfile(link.resolve(), copy)
