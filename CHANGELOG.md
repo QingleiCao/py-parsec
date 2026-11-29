@@ -16,6 +16,8 @@ change the API.
   PaRSEC. CMake comes from PyPI when the machine has none.
 - `build_info()` also reports `mpi`, `cuda`, `hip`, `level_zero` and
   `bundled`.
+- A Spack recipe, `py-python-parsec` (`packaging/spack`), builds py-parsec
+  against Spack's PaRSEC and MPI.
 
 ## 0.1.0 (2026-11-26)
 

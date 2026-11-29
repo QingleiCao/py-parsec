@@ -25,6 +25,10 @@ machine, so there are no wheels. The sdist contains the bundled PaRSEC
 4. The `release` workflow builds the sdist, checks it, builds and tests it
    against PaRSEC `master` and with the bundled PaRSEC, publishes it to PyPI
    and attaches it to a GitHub release.
+5. Add the version to the Spack recipe
+   (`packaging/spack/spack_repo/py_parsec/packages/py_python_parsec/package.py`)
+   with the sdist's sha256, which `spack checksum py-python-parsec <version>`
+   prints, and commit it.
 
 ## Updating the bundled PaRSEC
 
