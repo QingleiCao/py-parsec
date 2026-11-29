@@ -153,12 +153,12 @@ Reinstall py-parsec after rebuilding PaRSEC, with `--no-cache-dir` so that
 ### With Spack
 
 [`packaging/spack`](packaging/spack) holds a Spack recipe,
-`py-python-parsec`, that builds py-parsec against Spack's PaRSEC and MPI
+`py-parsec`, that builds py-parsec against Spack's PaRSEC and MPI
 (Spack 1.0 or later):
 
 ```bash
 spack repo add py-parsec/packaging/spack/spack_repo/py_parsec
-spack install py-python-parsec ^parsec+cuda cuda_arch=80
+spack install py-parsec ^parsec+cuda cuda_arch=80
 ```
 
 ## Concepts

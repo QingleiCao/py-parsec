@@ -26,8 +26,8 @@ machine, so there are no wheels. The sdist contains the bundled PaRSEC
    against PaRSEC `master` and with the bundled PaRSEC, publishes it to PyPI
    and attaches it to a GitHub release.
 5. Add the version to the Spack recipe
-   (`packaging/spack/spack_repo/py_parsec/packages/py_python_parsec/package.py`)
-   with the sdist's sha256, which `spack checksum py-python-parsec <version>`
+   (`packaging/spack/spack_repo/py_parsec/packages/py_parsec/package.py`)
+   with the sdist's sha256, which `spack checksum py-parsec <version>`
    prints, and commit it.
 
 ## Updating the bundled PaRSEC

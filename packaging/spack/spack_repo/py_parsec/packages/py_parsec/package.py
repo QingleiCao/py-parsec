@@ -9,12 +9,14 @@ from spack_repo.builtin.build_systems.python import PythonPackage
 from spack.package import *
 
 
-class PyPythonParsec(PythonPackage):
+class PyParsec(PythonPackage):
     """Python bindings for PaRSEC, the task-based runtime system: tasks
     inserted from Python (DTD), tiled matrices distributed over MPI
     processes, and their redistribution."""
 
     homepage = "https://github.com/QingleiCao/py-parsec"
+    # PyPI names the project python-parsec, as it refuses py-parsec for being
+    # too similar to the unrelated pyparsec; Spack uses the project's name.
     pypi = "python-parsec/python_parsec-0.1.0.tar.gz"
     git = "https://github.com/QingleiCao/py-parsec.git"
 
