@@ -114,6 +114,15 @@ else). `ctx.wait()` completes every taskpool of the context and leaves the
 threads idle; `tp.wait()` completes one taskpool and leaves the others
 running.
 
+With a PaRSEC built for GPUs, the context takes every GPU it finds when it
+starts and reserves 95% of the memory of each, even for a run whose tasks
+all execute on CPUs. On a node shared with other jobs, or with several
+processes per GPU, lower that share with the PaRSEC parameter
+`device_cuda_memory_use` (`device_hip_memory_use` for HIP), a percentage, or
+leave the GPUs out with `device_cuda_enabled` (`device_hip_enabled`) set to 0.
+Set them in the environment (`PARSEC_MCA_device_cuda_memory_use=20`) or
+through `args` (`["--mca", "device_cuda_memory_use", "20"]`).
+
 ### Taskpools
 
 Every DSL produces a `parsec_taskpool_t`, wrapped by `py_parsec.Taskpool`.
