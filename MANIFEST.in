@@ -3,5 +3,8 @@ recursive-include src/py_parsec *.pyx *.pxd *.h
 recursive-include tests *.py
 recursive-include examples *.py
 recursive-include benchmarks *.py *.c
+recursive-include build_support *.py
+graft third_party/parsec
+exclude third_party/parsec/.git
 exclude src/py_parsec/*.c
 global-exclude *.so *.pyc __pycache__

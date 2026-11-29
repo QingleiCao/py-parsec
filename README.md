@@ -56,15 +56,83 @@ taskpools working on the same data (`redistribute.py`).
 
 ## Requirements
 
-- PaRSEC from its `master` branch, 2026-11-07 or later (4.1.0 development
-  version, which includes ICLDisco/parsec#840), built as a shared library
-  (`-DBUILD_SHARED_LIBS=ON`) with its development headers
-  (`-DPARSEC_WITH_DEVEL_HEADERS=ON`, the default). MPI support is optional.
+- Linux or macOS. CI builds and tests the bundled PaRSEC on Ubuntu (x86_64)
+  and macOS (Apple silicon, with Homebrew's Open MPI or without MPI).
 - Python 3.10 or later and NumPy.
-- To build: a C compiler, `pkg-config`, Cython 3 (installed automatically by
-  `pip`).
+- A C compiler. `pip` installs Cython, and CMake 3.21 or later when the
+  machine has none.
+- PaRSEC is optional: when no installed PaRSEC is found, `pip` builds the one
+  bundled with py-parsec (a pinned `master` commit) and ships it inside the
+  package. An installed PaRSEC must be from `master`, 2026-11-07 or later
+  (4.1.0 development version, which includes ICLDisco/parsec#840), built as a
+  shared library (`-DBUILD_SHARED_LIBS=ON`) with its development headers
+  (`-DPARSEC_WITH_DEVEL_HEADERS=ON`, the default), and found through
+  `pkg-config` or the variables below.
+- Optional, found at build time: MPI, to run on more than one process; CUDA,
+  HIP or Level Zero, for GPUs; hwloc.
 
 ## Installation
+
+```bash
+pip install python-parsec
+```
+
+The PyPI package is named `python-parsec`, because PyPI treats `py-parsec` as
+the same name as the unrelated `pyparsec` project; it installs the
+`py_parsec` module.
+
+From a clone of this repository, which needs the bundled PaRSEC submodule:
+
+```bash
+git clone --recursive https://github.com/QingleiCao/py-parsec.git
+pip install ./py-parsec
+```
+
+### The bundled PaRSEC
+
+Unless an installed PaRSEC is found, the build configures the bundled PaRSEC
+with CMake, builds it (about a minute on 16 cores), and installs `libparsec`
+in the package (`py_parsec/_parsec`). It enables what it finds on the machine
+that builds it:
+
+| Feature | Enabled when CMake finds | Variable |
+| --- | --- | --- |
+| MPI | an MPI (`mpicc` on the `PATH`, or `MPI_HOME`) | `PY_PARSEC_MPI` |
+| CUDA | the CUDA toolkit (`nvcc` on the `PATH`, or `CUDAToolkit_ROOT`), and the NVIDIA driver library loads | `PY_PARSEC_CUDA` |
+| HIP | ROCm (`/opt/rocm`, or `ROCM_ROOT_DIR`), when CUDA is not enabled | `PY_PARSEC_HIP` |
+| Level Zero | the Level Zero loader and headers, and Intel's DPC++ compiler | `PY_PARSEC_LEVEL_ZERO` |
+
+Each variable is `auto` (the default), `on` (the build fails when the
+feature is not found) or `off`. PaRSEC supports CUDA or HIP, not both:
+`PY_PARSEC_HIP=on` turns CUDA off. The bundled PaRSEC links GPU support only
+together with MPI (ICLDisco/parsec#861 lifts that): without MPI, the build
+leaves the GPUs out. `PARSEC_CMAKE_ARGS` passes further options
+to PaRSEC's CMake, after the ones above, so they take precedence.
+`py_parsec.build_info()` reports what the build has: `mpi`, `cuda`, `hip`,
+`level_zero` and `bundled`.
+
+```bash
+pip install -v python-parsec                     # shows what was found
+PY_PARSEC_CUDA=off pip install python-parsec     # CPU only, despite a CUDA toolkit
+PY_PARSEC_HIP=on pip install python-parsec       # AMD GPUs; fails without ROCm
+PARSEC_CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Debug -DPARSEC_DEBUG_PARANOID=ON" pip install python-parsec
+```
+
+- Build where the MPI and GPU software of the machines that will run
+  py-parsec is available (on a cluster, with the same modules loaded):
+  `libparsec` keeps the paths of the MPI, CUDA, HIP and hwloc libraries it
+  was built with, and a CUDA build needs the NVIDIA driver library
+  (`libcuda.so.1`) wherever it is imported.
+- The bundled PaRSEC does not compile with CUDA 12.8 or 12.9 and GCC 14 or
+  later (the fix, QingleiCao/parsec#32, is not in PaRSEC yet). With those,
+  set `CC` to GCC 13 or older, use another CUDA version, or set
+  `PY_PARSEC_CUDA=off`.
+- `pip` caches the package it builds, for its version, whatever the
+  environment was. After changing what the build would find (loading MPI,
+  setting a variable above), reinstall with
+  `pip install --no-cache-dir --force-reinstall python-parsec`.
+
+### An installed PaRSEC
 
 Point `PARSEC_ROOT` at the PaRSEC installation prefix (the directory that
 holds `lib/pkgconfig/parsec.pc` or `lib64/pkgconfig/parsec.pc`):
@@ -73,26 +141,31 @@ holds `lib/pkgconfig/parsec.pc` or `lib64/pkgconfig/parsec.pc`):
 PARSEC_ROOT=/path/to/parsec/install pip install python-parsec
 ```
 
-The PyPI package is named `python-parsec`, because PyPI treats `py-parsec` as
-the same name as the unrelated `pyparsec` project; it installs the
-`py_parsec` module.
-
-or, from a clone of this repository:
-
-```bash
-PARSEC_ROOT=/path/to/parsec/install pip install .
-```
-
-The build reads the PaRSEC flags from `pkg-config parsec` and links the
+A PaRSEC that `pkg-config parsec` finds without `PARSEC_ROOT` is used as
+well. The build reads the PaRSEC flags from `pkg-config parsec` and links the
 extension modules with `libparsec`, with a run path to it. `CC` selects the C
 compiler. Without a pkg-config file, set `PARSEC_INCLUDE_DIRS` and
 `PARSEC_LIBRARY_DIRS` instead (`os.pathsep`-separated lists).
+`PY_PARSEC_BUILD_PARSEC=1` builds the bundled PaRSEC even when an installed
+one is found, and `PY_PARSEC_BUILD_PARSEC=0` fails instead of building it.
 
 The bindings read some PaRSEC structures directly, whose layout depends on
 how PaRSEC was configured, so py-parsec must run with the PaRSEC build it
 was compiled against: importing it with another `libparsec` (another commit,
 or the same commit configured again) raises an `ImportError` that says so.
-Reinstall py-parsec after rebuilding PaRSEC.
+Reinstall py-parsec after rebuilding PaRSEC, with `--no-cache-dir` so that
+`pip` does not reuse the package it built before.
+
+### With Spack
+
+[`packaging/spack`](packaging/spack) holds a Spack recipe,
+`py-parsec`, that builds py-parsec against Spack's PaRSEC and MPI
+(Spack 1.0 or later):
+
+```bash
+spack repo add py-parsec/packaging/spack/spack_repo/py_parsec
+spack install py-parsec ^parsec+cuda cuda_arch=80
+```
 
 ## Concepts
 
@@ -289,21 +362,28 @@ python benchmarks/overhead.py --cores 1 8
 
 ## Development
 
-Build in place against a PaRSEC installation and run the tests from the
-source tree:
+Build in place and run the tests from the source tree, against a PaRSEC
+installation, or without `PARSEC_ROOT` against the bundled PaRSEC, which is
+built under `build/` and rebuilt incrementally:
 
 ```bash
+git submodule update --init
 pip install cython numpy pytest setuptools
 PARSEC_ROOT=/path/to/parsec/install python setup.py build_ext --inplace
 PYTHONPATH=src python -m pytest tests
 ```
 
-The extension modules are rebuilt automatically when the PaRSEC found by
-`pkg-config` changes. Continuous integration builds PaRSEC `master` and runs
-the tests on 1, 2 and 4 ranks, and the examples on 4 ranks
+The extension modules are rebuilt automatically when the PaRSEC they are
+built against changes. Continuous integration builds PaRSEC `master` and runs
+the tests on 1, 2 and 4 ranks, and the examples on 4 ranks; it also installs
+the sdist with the bundled PaRSEC, with and without MPI
 ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). See
-[RELEASING.md](RELEASING.md) to cut a release.
+[RELEASING.md](RELEASING.md) to cut a release, and to update the bundled
+PaRSEC.
 
 ## License
 
 BSD 3-Clause Open MPI variant, the license of PaRSEC; see [LICENSE](LICENSE).
+The bundled PaRSEC keeps its own license
+([`third_party/parsec/LICENSE.txt`](third_party/parsec/LICENSE.txt)), which a
+build with it installs as `py_parsec/_parsec/LICENSE.txt`.

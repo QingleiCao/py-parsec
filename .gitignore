@@ -4,6 +4,8 @@ dist/
 *.egg-info/
 src/py_parsec/*.c
 src/py_parsec/*.html
+src/py_parsec/_parsec/
+third_party/parsec-commit.txt
 *.so
 
 # Python

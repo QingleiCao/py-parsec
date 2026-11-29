@@ -75,6 +75,7 @@ jobs:
           python -m pip install --upgrade pip
           PARSEC_ROOT="$HOME/parsec" python -m pip install -v ".[test]"
           python -c "import py_parsec; print(py_parsec.__version__, py_parsec.version())"
+          python -c "import py_parsec; assert py_parsec.build_info()['bundled'] == 'no'"
 
       - name: Test on 1 process
         run: python -m pytest -v tests
@@ -97,6 +98,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true   # the bundled PaRSEC
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -105,7 +108,76 @@ jobs:
           python -m pip install --upgrade pip build twine
           python -m build --sdist
           python -m twine check --strict dist/*
+          tar tzf dist/*.tar.gz | grep -q '/third_party/parsec/CMakeLists.txt$'
+          tar tzf dist/*.tar.gz | grep -q '/third_party/parsec-commit.txt$'
       - uses: actions/upload-artifact@v4
         with:
           name: sdist
           path: dist/*.tar.gz
+
+  # What `pip install python-parsec` does on a machine without PaRSEC: build the
+  # bundled one from the sdist, with MPI when the machine has it.
+  bundled:
+    name: Bundled PaRSEC, ${{ matrix.os }}, ${{ matrix.mpi == 'yes' && 'with' || 'without' }} MPI
+    needs: sdist
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        mpi: ["yes", "no"]
+    steps:
+      - uses: actions/checkout@v4   # the tests and examples
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdist
+          path: dist
+      - name: Install MPI
+        if: matrix.mpi == 'yes' && runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libopenmpi-dev openmpi-bin
+      - name: Install MPI
+        if: matrix.mpi == 'yes' && runner.os == 'macOS'
+        run: brew install open-mpi
+      - name: Install py-parsec from the sdist
+        run: |
+          python -m pip install --upgrade pip
+          sdist=$(ls dist/*.tar.gz)
+          python -m pip install -v "python-parsec[test] @ file://$PWD/$sdist"
+      - name: Show how the modules find libparsec
+        if: always() && runner.os == 'macOS'
+        run: |
+          pkg=$(cd /tmp && python -c "import importlib.util, os; print(os.path.dirname(importlib.util.find_spec('py_parsec').origin))")
+          ls -l "$pkg" "$pkg/_parsec/lib"
+          for f in "$pkg"/runtime*.so "$pkg"/_parsec/lib/*.dylib; do
+            echo "== $f"; otool -L "$f"; otool -l "$f" | grep -A2 LC_RPATH || true
+          done
+          # Built for this machine only, like libparsec; one copy of libparsec.
+          for f in "$pkg"/*.so; do test "$(lipo -archs "$f")" = "$(uname -m)"; done
+          test "$(ls "$pkg/_parsec/lib" | wc -l)" -eq 1
+      - name: Check the build
+        run: |
+          cd /tmp
+          python - <<'PY'
+          import py_parsec
+          info = py_parsec.build_info()
+          print(info)
+          assert info["bundled"] == "yes", info
+          assert info["mpi"] == "${{ matrix.mpi }}", info
+          assert info["cuda"] == info["hip"] == info["level_zero"] == "no", info
+          PY
+      - name: Test on 1 process
+        run: cd /tmp && python -m pytest -v "$GITHUB_WORKSPACE/tests"
+      - name: Test on 2 processes, and the examples
+        if: matrix.mpi == 'yes'
+        env:
+          PY_PARSEC_TEST_CORES: "1"
+        run: |
+          cd /tmp
+          mpiexec -n 2 python -m pytest -q "$GITHUB_WORKSPACE/tests"
+          mpiexec -n 2 python "$GITHUB_WORKSPACE/examples/dtd_gemm.py" -M 200 -N 150 -K 130 -b 32 -c 1 --runs 2 --check
+          mpiexec -n 2 python "$GITHUB_WORKSPACE/examples/redistribute.py"

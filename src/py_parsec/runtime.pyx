@@ -68,6 +68,10 @@ def build_info():
 
     ``comms`` describes the communication engine of the running context: it
     reads "single process only" until a :class:`Context` exists.
+
+    py-parsec adds ``mpi``, ``cuda``, ``hip`` and ``level_zero``, "yes" when
+    that PaRSEC build supports it, and ``bundled``, "yes" when it is the
+    PaRSEC built and shipped with py-parsec rather than an installed one.
     """
     cdef char buf[8192]
     buf[0] = 0
@@ -77,6 +81,11 @@ def build_info():
         key, sep, value = line.partition("=")
         if sep:
             info[key.strip()] = value.strip()
+    for key, built in (("mpi", c.pyparsec_built_mpi()), ("cuda", c.pyparsec_built_cuda()),
+                       ("hip", c.pyparsec_built_hip()),
+                       ("level_zero", c.pyparsec_built_level_zero()),
+                       ("bundled", c.pyparsec_bundled())):
+        info[key] = "yes" if built else "no"
     return info
 
 

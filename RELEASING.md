@@ -2,8 +2,11 @@
 
 py-parsec is published on PyPI as `python-parsec` (PyPI refuses `py-parsec`
 as too similar to the unrelated `pyparsec`), as a source distribution only:
-the extension modules have to be compiled against the user's PaRSEC, so
-there are no wheels.
+the extension modules have to be compiled against the user's PaRSEC, or
+against the bundled PaRSEC built with the MPI and GPU libraries of the user's
+machine, so there are no wheels. The sdist contains the bundled PaRSEC
+(`third_party/parsec`, a git submodule) and records its commit in
+`third_party/parsec-commit.txt`; making an sdist without the submodule fails.
 
 ## One-time setup
 
@@ -20,4 +23,16 @@ there are no wheels.
    `CHANGELOG.md` under the new version with its date.
 3. Commit, then tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
 4. The `release` workflow builds the sdist, checks it, builds and tests it
-   against PaRSEC, publishes it to PyPI and attaches it to a GitHub release.
+   against PaRSEC `master` and with the bundled PaRSEC, publishes it to PyPI
+   and attaches it to a GitHub release.
+5. Add the version to the Spack recipe
+   (`packaging/spack/spack_repo/py_parsec/packages/py_parsec/package.py`)
+   with the sdist's sha256, which `spack checksum py-parsec <version>`
+   prints, and commit it.
+
+## Updating the bundled PaRSEC
+
+1. Pick a PaRSEC `master` commit that the CI jobs building `master` pass with.
+2. Move the submodule to it and commit:
+   `git -C third_party/parsec fetch origin && git -C third_party/parsec checkout <commit> && git add third_party/parsec`.
+3. Note the new commit in `CHANGELOG.md`; CI installs the sdist with it.

@@ -39,10 +39,11 @@ def test_tiles_outlive_the_context():
             pass
         else:
             raise AssertionError("tile() after fini")
-        print(tile.sum())
+        print("sum", tile.sum())
         del A, tile
     """)
-    assert out.split()[-1] == str(2.0 * 64 * 64)
+    # MPI libraries may print warnings on stdout as well.
+    assert f"sum {2.0 * 64 * 64}" in out.splitlines()
 
 
 def test_no_second_initialization():
