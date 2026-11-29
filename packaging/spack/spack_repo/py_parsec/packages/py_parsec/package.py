@@ -17,7 +17,7 @@ class PyParsec(PythonPackage):
     homepage = "https://github.com/QingleiCao/py-parsec"
     # PyPI names the project python-parsec, as it refuses py-parsec for being
     # too similar to the unrelated pyparsec; Spack uses the project's name.
-    pypi = "python-parsec/python_parsec-0.1.0.tar.gz"
+    pypi = "python-parsec/python_parsec-0.2.0.tar.gz"
     git = "https://github.com/QingleiCao/py-parsec.git"
 
     maintainers("QingleiCao")
@@ -25,6 +25,7 @@ class PyParsec(PythonPackage):
     license("BSD-3-Clause-Open-MPI")
 
     version("main", branch="main")
+    version("0.2.0", sha256="d3c3c316a9ccb44ded54fe5328ec492e53f2be8ebccf204c1fa88dd880868962")
     version("0.1.0", sha256="57fe2a67801c198405b508bb44f1b22df76ceaa2fe4f9220a3aa314e7247bddc")
 
     depends_on("c", type="build")

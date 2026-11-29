@@ -27,8 +27,8 @@ spack:
   - py-parsec ^parsec+cuda cuda_arch=80
 ```
 
-The versions are `0.1.0`, built from the PyPI sdist, and `main`, built from
-the git repository.
+The versions are `0.2.0` and `0.1.0`, built from the PyPI sdists, and
+`main`, built from the git repository.
 
 ## Choosing PaRSEC, MPI and the GPUs
 
