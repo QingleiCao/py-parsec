@@ -4,7 +4,7 @@ All notable changes to py-parsec are listed here. The project follows
 [semantic versioning](https://semver.org); until 1.0, minor versions may
 change the API.
 
-## Unreleased
+## 0.2.1 (2026-12-08)
 
 - The bundled PaRSEC moves to `master` commit bc057df44 (2026-12-07), which
   builds with CUDA 12.8 or 12.9 and GCC 14 (ICLDisco/parsec#877) and links
