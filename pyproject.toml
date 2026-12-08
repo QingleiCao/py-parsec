@@ -6,7 +6,7 @@ backend-path = ["build_support"]
 
 [project]
 name = "python-parsec"
-version = "0.2.0"
+version = "0.2.1"
 description = "Python bindings for the PaRSEC task-based runtime system"
 readme = "README.md"
 license = "BSD-3-Clause-Open-MPI"

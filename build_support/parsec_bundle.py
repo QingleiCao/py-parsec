@@ -48,11 +48,6 @@ FEATURES = {
 }
 NAMES = {"mpi": "MPI", "cuda": "CUDA", "hip": "HIP", "level_zero": "Level Zero"}
 
-# At the bundled commit, PaRSEC's GPU device code reads a variable that only
-# its MPI component defines, so a GPU build without MPI does not link
-# (ICLDisco/parsec#861 fixes it). Drop this when the bundled PaRSEC has the fix.
-GPU_NEEDS_MPI = True
-
 _ON = {"1", "on", "yes", "true"}
 _OFF = {"0", "off", "no", "false"}
 
@@ -198,6 +193,16 @@ def _run(command, **kwargs):
     subprocess.run([str(c) for c in command], check=True, **kwargs)
 
 
+def _without_job_env():
+    """The environment without the variables of a Slurm job or a PMIx launch.
+    PaRSEC's configuration runs a small MPI program on its own (its MPI and
+    hwloc check). Inside a Slurm step, Open MPI attaches such a program to the
+    step's PMIx server, which serves only the first one: a second, from another
+    build in the same step or after another MPI program, hangs. Building PaRSEC
+    needs nothing from the job."""
+    return {k: v for k, v in os.environ.items() if not k.startswith(("SLURM_", "PMIX_", "PMI_"))}
+
+
 def bundled_commit():
     """(abbreviated hash, commit date) of the bundled PaRSEC, or None."""
     try:
@@ -340,7 +345,7 @@ def build_bundled(work):
     args = [f"-DCMAKE_INSTALL_PREFIX={prefix}", "-DCMAKE_INSTALL_LIBDIR=lib",
             "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DBUILD_TESTING=OFF",
             "-DPARSEC_WITH_DEVEL_HEADERS=ON", "-DSUPPORT_FORTRAN=OFF"]
-    enabled, dropped = {}, []
+    enabled = {}
     for f, (env, option, _) in FEATURES.items():
         if option in user_options:
             want[f] = "auto"     # PARSEC_CMAKE_ARGS decides
@@ -353,23 +358,12 @@ def build_bundled(work):
             log("no NVIDIA driver (libcuda.so.1) here: building without CUDA "
                 "(PY_PARSEC_CUDA=on builds it anyway)")
             enable = False
-        if f != "mpi" and enable and GPU_NEEDS_MPI and not enabled["mpi"]:
-            if want[f] == "on":
-                raise SystemExit(f"py-parsec: {NAMES[f]} support was required ({env}=on), but "
-                                 "the bundled PaRSEC cannot link GPU support without MPI "
-                                 "(ICLDisco/parsec#861); build with MPI, or use an installed "
-                                 "PaRSEC.")
-            dropped.append(NAMES[f])
-            enable = False
         if f == "level_zero" and enable and "LEVEL_ZERO_ROOT_DIR" not in user_options:
             root = _level_zero_root()
             if root:
                 args.append(f"-DLEVEL_ZERO_ROOT_DIR={root}")
         enabled[f] = enable
         args.append(f"-D{option}={'ON' if enable else 'OFF'}")
-    if dropped:
-        log(f"building without GPU support ({', '.join(dropped)}): the bundled PaRSEC cannot "
-            "link it without MPI (ICLDisco/parsec#861)")
     commit = bundled_commit()
     if commit and not (SOURCE / ".git").exists():
         # PaRSEC reads its version from git, which the sdist does not have.
@@ -389,7 +383,8 @@ def build_bundled(work):
     log(f"building the bundled PaRSEC {commit[0] if commit else '(unknown commit)'} in {work}")
     if not (build_dir / "CMakeCache.txt").is_file():
         signature.unlink(missing_ok=True)   # written once the configuration succeeds
-        _run([cmake, "-S", SOURCE, "-B", build_dir, *generator, *args, *user])
+        _run([cmake, "-S", SOURCE, "-B", build_dir, *generator, *args, *user],
+             env=_without_job_env())
         signature.write_text(configuration)
     # else the build below reconfigures by itself if PaRSEC's CMake files changed
     have = _configured_features(build_dir)
@@ -398,7 +393,7 @@ def build_bundled(work):
         raise SystemExit(f"py-parsec: {', '.join(missing)} support was required "
                          f"({', '.join(FEATURES[f][0] + '=on' for f in FEATURES if NAMES[f] in missing)}) "
                          "but PaRSEC's configuration did not find it; see its output above.")
-    _run([cmake, "--build", build_dir, *_parallel()])
+    _run([cmake, "--build", build_dir, *_parallel()], env=_without_job_env())
     shutil.rmtree(prefix, ignore_errors=True)
     _run([cmake, "--install", build_dir])
 
