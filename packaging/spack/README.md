@@ -38,9 +38,7 @@ built against, so choose them on the `parsec` dependency.
 * GPUs: Spack's `parsec` builds with CUDA by default (`+cuda`); give the GPU
   architecture (`^parsec+cuda cuda_arch=80`), or build without CUDA
   (`^parsec~cuda`). A CUDA build links the CUDA driver library, so the nodes
-  that import it need the NVIDIA driver. PaRSEC `master` (2026-11-25) does
-  not compile with CUDA 12.8 or 12.9 and GCC 14 or later; use GCC 13 or
-  older, or another CUDA version, with those.
+  that import it need the NVIDIA driver.
 * MPI: Spack's `parsec` is always built with MPI, and py-parsec uses the same
   MPI. Pick the implementation as usual (`^openmpi`, `^mpich`), or reuse the
   site's MPI declared as an external or installed in an upstream Spack.
