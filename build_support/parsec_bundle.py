@@ -193,6 +193,16 @@ def _run(command, **kwargs):
     subprocess.run([str(c) for c in command], check=True, **kwargs)
 
 
+def _without_job_env():
+    """The environment without the variables of a Slurm job or a PMIx launch.
+    PaRSEC's configuration runs a small MPI program on its own (its MPI and
+    hwloc check). Inside a Slurm step, Open MPI attaches such a program to the
+    step's PMIx server, which serves only the first one: a second, from another
+    build in the same step or after another MPI program, hangs. Building PaRSEC
+    needs nothing from the job."""
+    return {k: v for k, v in os.environ.items() if not k.startswith(("SLURM_", "PMIX_", "PMI_"))}
+
+
 def bundled_commit():
     """(abbreviated hash, commit date) of the bundled PaRSEC, or None."""
     try:
@@ -373,7 +383,8 @@ def build_bundled(work):
     log(f"building the bundled PaRSEC {commit[0] if commit else '(unknown commit)'} in {work}")
     if not (build_dir / "CMakeCache.txt").is_file():
         signature.unlink(missing_ok=True)   # written once the configuration succeeds
-        _run([cmake, "-S", SOURCE, "-B", build_dir, *generator, *args, *user])
+        _run([cmake, "-S", SOURCE, "-B", build_dir, *generator, *args, *user],
+             env=_without_job_env())
         signature.write_text(configuration)
     # else the build below reconfigures by itself if PaRSEC's CMake files changed
     have = _configured_features(build_dir)
@@ -382,7 +393,7 @@ def build_bundled(work):
         raise SystemExit(f"py-parsec: {', '.join(missing)} support was required "
                          f"({', '.join(FEATURES[f][0] + '=on' for f in FEATURES if NAMES[f] in missing)}) "
                          "but PaRSEC's configuration did not find it; see its output above.")
-    _run([cmake, "--build", build_dir, *_parallel()])
+    _run([cmake, "--build", build_dir, *_parallel()], env=_without_job_env())
     shutil.rmtree(prefix, ignore_errors=True)
     _run([cmake, "--install", build_dir])
 
