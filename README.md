@@ -104,9 +104,7 @@ that builds it:
 
 Each variable is `auto` (the default), `on` (the build fails when the
 feature is not found) or `off`. PaRSEC supports CUDA or HIP, not both:
-`PY_PARSEC_HIP=on` turns CUDA off. The bundled PaRSEC links GPU support only
-together with MPI (ICLDisco/parsec#861 lifts that): without MPI, the build
-leaves the GPUs out. `PARSEC_CMAKE_ARGS` passes further options
+`PY_PARSEC_HIP=on` turns CUDA off. `PARSEC_CMAKE_ARGS` passes further options
 to PaRSEC's CMake, after the ones above, so they take precedence.
 `py_parsec.build_info()` reports what the build has: `mpi`, `cuda`, `hip`,
 `level_zero` and `bundled`.
@@ -123,10 +121,6 @@ PARSEC_CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Debug -DPARSEC_DEBUG_PARANOID=ON" pip inst
   `libparsec` keeps the paths of the MPI, CUDA, HIP and hwloc libraries it
   was built with, and a CUDA build needs the NVIDIA driver library
   (`libcuda.so.1`) wherever it is imported.
-- The bundled PaRSEC does not compile with CUDA 12.8 or 12.9 and GCC 14 or
-  later (the fix, QingleiCao/parsec#32, is not in PaRSEC yet). With those,
-  set `CC` to GCC 13 or older, use another CUDA version, or set
-  `PY_PARSEC_CUDA=off`.
 - `pip` caches the package it builds, for its version, whatever the
   environment was. After changing what the build would find (loading MPI,
   setting a variable above), reinstall with

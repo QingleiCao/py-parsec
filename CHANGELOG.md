@@ -4,6 +4,17 @@ All notable changes to py-parsec are listed here. The project follows
 [semantic versioning](https://semver.org); until 1.0, minor versions may
 change the API.
 
+## Unreleased
+
+- The bundled PaRSEC moves to `master` commit bc057df44 (2026-12-07), which
+  builds with CUDA 12.8 or 12.9 and GCC 14 (ICLDisco/parsec#877) and links
+  GPU support without MPI (ICLDisco/parsec#861): the bundled build no longer
+  leaves the GPUs out when it finds no MPI.
+- The bundled build configures PaRSEC without the variables of the Slurm job.
+  PaRSEC's configuration runs a small MPI program, and inside a Slurm step
+  only the first such program gets through; a second build in the same step,
+  or one after another MPI program, hung.
+
 ## 0.2.0 (2026-11-29)
 
 - `pip install python-parsec` no longer needs an installed PaRSEC: when none
