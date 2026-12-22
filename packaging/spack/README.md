@@ -47,11 +47,12 @@ built against, so choose them on the `parsec` dependency.
   `parsec@master`. Spack resolves it to the newest commit when it
   concretizes. To use a given commit, for instance the one CI tested, write
   `^parsec@git.<commit>=master`.
-* PaRSEC `master` from 2026-12-03 on does not build under Spack: some of its
-  tests, which Spack builds, fail to link (QingleiCao/parsec#54 fixes them).
-  Until that fix is in PaRSEC, use the commit py-parsec 0.2.0 bundles,
-  `^parsec@git.f81532dbed9f0480cf18f8a96321e6cac7da06e3=master`; with it,
-  CUDA 12.8 or 12.9 need GCC 13 or older.
+* With CUDA, PaRSEC `master` from 2026-12-03 on does not build under Spack:
+  Spack builds PaRSEC's tests, and some CUDA tests need a CUDA compiler,
+  which Spack does not provide (QingleiCao/parsec#54). Until that is fixed in
+  PaRSEC, use the commit py-parsec 0.2.0 bundles,
+  `^parsec@git.f81532dbed9f0480cf18f8a96321e6cac7da06e3=master+cuda`; with it,
+  CUDA 12.8 or 12.9 need GCC 13 or older. Without CUDA, `master` builds.
 
 PaRSEC's CUDA device reserves 95% of the memory of every GPU it uses when a
 context starts. On a shared node, lower it with
