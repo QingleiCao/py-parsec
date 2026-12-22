@@ -1,0 +1,30 @@
+# Test environment for the py-python-parsec recipe: the site Spack (read-only)
+# with installs under ~/py-parsec-deps/spack and the site's installs reused.
+spack:
+  specs:
+  - py-parsec@0.2.0 %gcc@14.2.0 ^parsec@git.ac8e5900e43483d6acaa6297d05d917e7ef8d0fc=master~cuda ^openmpi/ax2etxk
+  - py-parsec@0.2.0 %gcc@14.2.0 ^parsec@git.ac8e5900e43483d6acaa6297d05d917e7ef8d0fc=master+cuda cuda_arch=80 ^cuda@12.9.1 ^openmpi/ax2etxk
+  view: false
+  concretizer:
+    unify: false
+    reuse: true
+  config:
+    install_tree:
+      root: /home/qcao3/py-parsec-deps/spack/opt
+    source_cache: /home/qcao3/py-parsec-deps/spack/cache
+    build_jobs: 8
+  upstreams:
+    site:
+      install_tree: /apps/spacks/2026-06-09/opt/spack
+  repos:
+    py_parsec: /home/qcao3/py-parsec/packaging/spack/spack_repo/py_parsec
+  packages:
+    gcc:
+      externals:
+      - spec: gcc@11.5.0 languages:='c,c++,fortran'
+        prefix: /usr
+        extra_attributes:
+          compilers:
+            c: /usr/bin/gcc
+            cxx: /usr/bin/g++
+            fortran: /usr/bin/gfortran

@@ -1,0 +1,2019 @@
+Current runner version: '2.338.2'
+##[group]Runner Image Provisioner
+Hosted Compute Agent
+Version: 20261207.648
+Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Build Date: 2026-12-07T12:11:09Z
+Worker ID: {f6eb5123-07e6-4362-95e1-3e4044e1a6b7}
+Region: westus
+Cloud: MacCloud
+##[endgroup]
+##[group]Operating System
+macOS
+15.8.3
+24H241
+##[endgroup]
+##[group]Runner Image
+Image: macos-15-arm64
+Version: 20261215.0602.1
+Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261215.0602/images/macos/macos-15-arm64-Readme.md
+Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261215.0602
+##[endgroup]
+##[group]GITHUB_TOKEN Permissions
+Contents: read
+Metadata: read
+Packages: read
+##[endgroup]
+Secret source: Actions
+Cache mode: write
+Prepare workflow directory
+Prepare all required actions
+Getting action download info
+Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+Complete job name: Bundled PaRSEC, macos-15, with MPI
+##[group]Run actions/checkout@v4
+with:
+  repository: QingleiCao/py-parsec
+  token: ***
+  ssh-strict: true
+  ssh-user: git
+  persist-credentials: true
+  clean: true
+  sparse-checkout-cone-mode: true
+  fetch-depth: 1
+  fetch-tags: false
+  show-progress: true
+  lfs: false
+  submodules: false
+  set-safe-directory: true
+  allow-unsafe-pr-checkout: false
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+##[endgroup]
+Syncing repository: QingleiCao/py-parsec
+##[group]Getting Git version info
+Working directory is '/Users/runner/work/py-parsec/py-parsec'
+[command]/opt/homebrew/bin/git version
+git version 2.56.1
+##[endgroup]
+Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/a45bffd2-b6a6-4d16-9f16-e6ebdcc8f352/.gitconfig'
+Temporarily overriding HOME='/Users/runner/work/_temp/a45bffd2-b6a6-4d16-9f16-e6ebdcc8f352' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/py-parsec/py-parsec
+Deleting the contents of '/Users/runner/work/py-parsec/py-parsec'
+##[group]Initializing the repository
+[command]/opt/homebrew/bin/git init /Users/runner/work/py-parsec/py-parsec
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /Users/runner/work/py-parsec/py-parsec/.git/
+[command]/opt/homebrew/bin/git remote add origin https://github.com/QingleiCao/py-parsec
+##[endgroup]
+##[group]Disabling automatic garbage collection
+[command]/opt/homebrew/bin/git config --local gc.auto 0
+##[endgroup]
+##[group]Setting up auth
+[command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+[command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+[command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+##[endgroup]
+##[group]Fetching the repository
+[command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +712b1b5b7fbb9c7d0c4f7f64bd7d08175031aeff:refs/remotes/pull/6/merge
+From https://github.com/QingleiCao/py-parsec
+ * [new ref]         712b1b5b7fbb9c7d0c4f7f64bd7d08175031aeff -> pull/6/merge
+##[endgroup]
+##[group]Determining the checkout info
+##[endgroup]
+[command]/opt/homebrew/bin/git sparse-checkout disable
+[command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+##[group]Checking out the ref
+[command]/opt/homebrew/bin/git checkout --progress --force refs/remotes/pull/6/merge
+HEAD is now at 712b1b5 Merge af84bb3b458f7951eb5577d5972e3f271e040a86 into 77bdd2691e775cbdd52476e1ee2fb9bdfd3c4665
+##[endgroup]
+[command]/opt/homebrew/bin/git log -1 --format=%H
+712b1b5b7fbb9c7d0c4f7f64bd7d08175031aeff
+##[group]Run actions/setup-python@v5
+with:
+  python-version: 3.12
+  check-latest: false
+  token: ***
+  update-environment: true
+  allow-prereleases: false
+  freethreaded: false
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+##[endgroup]
+##[group]Installed versions
+(node:1153) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Successfully set up CPython (3.12.10)
+##[endgroup]
+##[group]Run actions/download-artifact@v4
+with:
+  name: sdist
+  path: dist
+  merge-multiple: false
+  repository: QingleiCao/py-parsec
+  run-id: 50965610175
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+  pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+  Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+##[endgroup]
+Downloading single artifact
+(node:1154) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Preparing to download the following artifacts:
+- sdist (ID: 17508930232, Size: 1864195, Expected Digest: sha256:646a94752d6d4c3fc6492f15aec33da613450fc088758776e7dcde7f0d091f18)
+Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/6001105d-e35f-8ef4-aa47-b080d3acd576/workflow-job-run-f00d364e-aef3-53a7-9f01-3e6554a236b8/artifacts/714772a9f82b2aeb4fa5f7092d00fe4ac4c9cdeb6800840b6ed39ea64c4d785a.zip
+Starting download of artifact to: /Users/runner/work/py-parsec/py-parsec/dist
+(node:1154) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+SHA256 digest of downloaded artifact is 646a94752d6d4c3fc6492f15aec33da613450fc088758776e7dcde7f0d091f18
+Artifact download completed successfully.
+Total of 1 artifact(s) downloaded
+Download artifact has finished successfully
+##[group]Run brew install open-mpi
+^[[36;1mbrew install open-mpi^[[0m
+shell: /bin/bash -e {0}
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+  pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+  Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+##[endgroup]
+^[[32m==>^[[0m ^[[1mDownloading bottle manifests^[[0m
+✔︎ Bottle Manifest open-mpi (5.0.11)
+^[[34m==>^[[0m ^[[1mWould install 1 formula:^[[0m
+open-mpi 5.0.11 (17.9MB)
+^[[34m==>^[[0m ^[[1mWould install 5 dependencies for open-mpi:^[[0m
+gcc       16.2.0
+hwloc     2.16.0
+libevent  2.1.13_1
+pmix      6.1.0
+prrte     4.1.0_1
+^[[32m==>^[[0m ^[[1mFetching downloads for: ^[[32mopen-mpi^[[39m^[[0m
+✔︎ Bottle Manifest gcc (16.2.0)
+✔︎ Bottle Manifest hwloc (2.16.0)
+✔︎ Bottle Manifest libevent (2.1.13_1)
+✔︎ Bottle Manifest pmix (6.1.0)
+✔︎ Bottle Manifest prrte (4.1.0_1)
+✔︎ Bottle libevent (2.1.13_1)
+✔︎ Bottle prrte (4.1.0_1)
+✔︎ Bottle pmix (6.1.0)
+✔︎ Bottle hwloc (2.16.0)
+✔︎ Bottle open-mpi (5.0.11)
+✔︎ Bottle gcc (16.2.0)
+^[[32m==>^[[0m ^[[1mInstalling dependencies for open-mpi:^[[0m ^[[32mgcc^[[39m, ^[[32mhwloc^[[39m, ^[[32mlibevent^[[39m, ^[[32mpmix^[[39m and ^[[32mprrte^[[39m^[[0m
+^[[32m==>^[[0m ^[[1mInstalling open-mpi dependency: ^[[32mgcc^[[39m (16.2.0)^[[0m
+^[[34m==>^[[0m ^[[1mPouring gcc--16.2.0.arm64_sequoia.bottle.1.tar.gz^[[0m
+🍺  /opt/homebrew/Cellar/gcc/16.2.0: 1,705 files, 500.6MB
+^[[32m==>^[[0m ^[[1mInstalling open-mpi dependency: ^[[32mhwloc^[[39m (2.16.0)^[[0m
+^[[34m==>^[[0m ^[[1mPouring hwloc--2.16.0.arm64_sequoia.bottle.tar.gz^[[0m
+🍺  /opt/homebrew/Cellar/hwloc/2.16.0: 1,024 files, 11.3MB
+^[[32m==>^[[0m ^[[1mInstalling open-mpi dependency: ^[[32mlibevent^[[39m (2.1.13_1)^[[0m
+^[[34m==>^[[0m ^[[1mPouring libevent--2.1.13_1.arm64_sequoia.bottle.tar.gz^[[0m
+🍺  /opt/homebrew/Cellar/libevent/2.1.13_1: 58 files, 2.3MB
+^[[32m==>^[[0m ^[[1mInstalling open-mpi dependency: ^[[32mpmix^[[39m (6.1.0)^[[0m
+^[[34m==>^[[0m ^[[1mPouring pmix--6.1.0.arm64_sequoia.bottle.tar.gz^[[0m
+🍺  /opt/homebrew/Cellar/pmix/6.1.0: 410 files, 16.9MB
+^[[32m==>^[[0m ^[[1mInstalling open-mpi dependency: ^[[32mprrte^[[39m (4.1.0_1)^[[0m
+^[[34m==>^[[0m ^[[1mPouring prrte--4.1.0_1.arm64_sequoia.bottle.tar.gz^[[0m
+🍺  /opt/homebrew/Cellar/prrte/4.1.0_1: 324 files, 13.2MB
+^[[32m==>^[[0m ^[[1mInstalling ^[[32mopen-mpi^[[39m^[[0m
+^[[34m==>^[[0m ^[[1mPouring open-mpi--5.0.11.arm64_sequoia.bottle.tar.gz^[[0m
+🍺  /opt/homebrew/Cellar/open-mpi/5.0.11: 2,349 files, 77.2MB
+##[group]Run python -m pip install --upgrade pip
+^[[36;1mpython -m pip install --upgrade pip^[[0m
+^[[36;1msdist=$(ls dist/*.tar.gz)^[[0m
+^[[36;1mpython -m pip install -v "python-parsec[test] @ file://$PWD/$sdist"^[[0m
+shell: /bin/bash -e {0}
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+  pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+  Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+##[endgroup]
+Requirement already satisfied: pip in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (26.3.1)
+Using pip 26.3.1 from /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pip (python 3.12)
+Processing ./dist/python_parsec-0.2.0.tar.gz (from python-parsec[test] @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz)
+  Installing build dependencies: started
+  Running command installing build dependencies for python-parsec
+  Using pip 26.3.1 from /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/pip (python 3.12)
+  Collecting setuptools>=77
+    Obtaining dependency information for setuptools>=77 from https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl.metadata
+    Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+  Collecting Cython>=3.0
+    Obtaining dependency information for Cython>=3.0 from https://files.pythonhosted.org/packages/8f/cb/6bdda74eea6227d231b8239f51ecc10fdc5ee1c9c311392c2284fdc6837d/cython-3.3.2-cp312-cp312-macosx_11_0_arm64.whl.metadata
+    Downloading cython-3.3.2-cp312-cp312-macosx_11_0_arm64.whl.metadata (5.0 kB)
+    Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/3a/be/650f9c091ef71cb01d735775d554e068752d3ff63d7943b26316dc401749/numpy-1.21.2.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+    Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/5f/d6/ad58ded26556eaeaa8c971e08b6466f17c4ac4d786cd3d800e26ce59cc01/numpy-1.21.3.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+    Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/fb/48/b0708ebd7718a8933f0d3937513ef8ef2f4f04529f1f66ca86d873043921/numpy-1.21.4.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+    Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/c2/a8/a924a09492bdfee8c2ec3094d0a13f2799800b4fdc9c890738aeeb12c72e/numpy-1.21.5.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+    Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/45/b7/de7b8e67f2232c26af57c205aaad29fe17754f793404f59c8a730c7a191a/numpy-1.21.6.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+  Collecting numpy>=2.0
+    Obtaining dependency information for numpy>=2.0 from https://files.pythonhosted.org/packages/8a/92/6de34324a266b73c04ba977db5864b9016500076b26f09078a565f527d34/numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl.metadata
+    Downloading numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl.metadata (6.6 kB)
+  Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 31.4 MB/s  0:00:00
+  Downloading cython-3.3.2-cp312-cp312-macosx_11_0_arm64.whl (3.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 95.7 MB/s  0:00:00
+  Downloading numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl (5.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 135.2 MB/s  0:00:00
+  Installing collected packages: setuptools, numpy, Cython
+    Creating /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/bin
+    changing mode of /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/bin/f2py to 755
+    changing mode of /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/bin/numpy-config to 755
+    changing mode of /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/bin/cygdb to 755
+    changing mode of /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/bin/cython to 755
+    changing mode of /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/bin/cythonize to 755
+
+  Successfully installed Cython-3.3.2 numpy-2.5.5 setuptools-84.2.1
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Running command Getting requirements to build wheel
+  running egg_info
+  writing src/python_parsec.egg-info/PKG-INFO
+  writing dependency_links to src/python_parsec.egg-info/dependency_links.txt
+  writing requirements to src/python_parsec.egg-info/requires.txt
+  writing top-level names to src/python_parsec.egg-info/top_level.txt
+  reading manifest file 'src/python_parsec.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  warning: no previously-included files found matching 'third_party/parsec/.git'
+  warning: no previously-included files found matching 'src/py_parsec/*.c'
+  warning: no previously-included files matching '*.so' found anywhere in distribution
+  warning: no previously-included files matching '*.pyc' found anywhere in distribution
+  warning: no previously-included files matching '__pycache__' found anywhere in distribution
+  adding license file 'LICENSE'
+  writing manifest file 'src/python_parsec.egg-info/SOURCES.txt'
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+  running dist_info
+  creating /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec.egg-info
+  writing /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec.egg-info/PKG-INFO
+  writing dependency_links to /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec.egg-info/dependency_links.txt
+  writing requirements to /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec.egg-info/requires.txt
+  writing top-level names to /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec.egg-info/top_level.txt
+  writing manifest file '/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec.egg-info/SOURCES.txt'
+  reading manifest file '/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  warning: no previously-included files found matching 'third_party/parsec/.git'
+  warning: no previously-included files found matching 'src/py_parsec/*.c'
+  warning: no previously-included files matching '*.so' found anywhere in distribution
+  warning: no previously-included files matching '*.pyc' found anywhere in distribution
+  warning: no previously-included files matching '__pycache__' found anywhere in distribution
+  adding license file 'LICENSE'
+  writing manifest file '/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec.egg-info/SOURCES.txt'
+  creating '/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-modern-metadata-po7_ofcc/python_parsec-0.2.0.dist-info'
+  Preparing metadata (pyproject.toml): finished with status 'done'
+  Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/3a/be/650f9c091ef71cb01d735775d554e068752d3ff63d7943b26316dc401749/numpy-1.21.2.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+  Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/5f/d6/ad58ded26556eaeaa8c971e08b6466f17c4ac4d786cd3d800e26ce59cc01/numpy-1.21.3.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+  Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/fb/48/b0708ebd7718a8933f0d3937513ef8ef2f4f04529f1f66ca86d873043921/numpy-1.21.4.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+  Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/c2/a8/a924a09492bdfee8c2ec3094d0a13f2799800b4fdc9c890738aeeb12c72e/numpy-1.21.5.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+  Link requires a different Python (3.12.10 not in: '>=3.7,<3.11'): https://files.pythonhosted.org/packages/45/b7/de7b8e67f2232c26af57c205aaad29fe17754f793404f59c8a730c7a191a/numpy-1.21.6.zip (from https://pypi.org/simple/numpy/) (requires-python:>=3.7,<3.11)
+Collecting numpy>=1.23 (from python-parsec @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz->python-parsec[test] @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz)
+  Obtaining dependency information for numpy>=1.23 from https://files.pythonhosted.org/packages/8a/92/6de34324a266b73c04ba977db5864b9016500076b26f09078a565f527d34/numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl.metadata
+  Using cached numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting pytest>=7 (from python-parsec @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz->python-parsec[test] @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz)
+  Obtaining dependency information for pytest>=7 from https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl.metadata
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest>=7->python-parsec @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz->python-parsec[test] @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz)
+  Obtaining dependency information for iniconfig>=2 from https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl.metadata
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest>=7->python-parsec @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz->python-parsec[test] @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz)
+  Obtaining dependency information for packaging>=24 from https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl.metadata
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest>=7->python-parsec @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz->python-parsec[test] @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz)
+  Obtaining dependency information for pluggy<2,>=1.6 from https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl.metadata
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest>=7->python-parsec @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz->python-parsec[test] @ file:///Users/runner/work/py-parsec/py-parsec/dist/python_parsec-0.2.0.tar.gz)
+  Obtaining dependency information for pygments>=2.15 from https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl.metadata
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl (5.5 MB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 49.8 MB/s  0:00:00
+Building wheels for collected packages: python-parsec
+  Running command Building wheel for python-parsec (pyproject.toml)
+  Building wheel for python-parsec (pyproject.toml): started
+  running bdist_wheel
+  running build
+  running build_py
+  creating build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  copying src/py_parsec/__init__.py -> build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  running egg_info
+  writing src/python_parsec.egg-info/PKG-INFO
+  writing dependency_links to src/python_parsec.egg-info/dependency_links.txt
+  writing requirements to src/python_parsec.egg-info/requires.txt
+  writing top-level names to src/python_parsec.egg-info/top_level.txt
+  reading manifest file 'src/python_parsec.egg-info/SOURCES.txt'
+  reading manifest template 'MANIFEST.in'
+  warning: no previously-included files found matching 'third_party/parsec/.git'
+  warning: no previously-included files found matching 'src/py_parsec/*.c'
+  warning: no previously-included files matching '*.so' found anywhere in distribution
+  warning: no previously-included files matching '*.pyc' found anywhere in distribution
+  warning: no previously-included files matching '__pycache__' found anywhere in distribution
+  adding license file 'LICENSE'
+  writing manifest file 'src/python_parsec.egg-info/SOURCES.txt'
+  copying src/py_parsec/cparsec.pxd -> build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  copying src/py_parsec/dtd.pyx -> build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  copying src/py_parsec/matrix.pxd -> build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  copying src/py_parsec/matrix.pyx -> build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  copying src/py_parsec/pyparsec.h -> build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  copying src/py_parsec/runtime.pxd -> build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  copying src/py_parsec/runtime.pyx -> build/lib.macosx-10.13-universal2-cpython-312/py_parsec
+  running build_ext
+  py-parsec: building the bundled PaRSEC ac8e590 in /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec
+  py-parsec: $ /opt/homebrew/bin/cmake -S /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/third_party/parsec -B /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build -G Ninja -DCMAKE_INSTALL_PREFIX=/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DPARSEC_WITH_DEVEL_HEADERS=ON -DSUPPORT_FORTRAN=OFF -DPARSEC_DIST_WITH_MPI=ON -DPARSEC_GPU_WITH_CUDA=ON -DPARSEC_GPU_WITH_HIP=ON -DPARSEC_GPU_WITH_LEVEL_ZERO=ON -DGIT_COMMIT_HASH=ac8e590 -DGIT_COMMIT_DATE=2026-12-21T19:05:00-06:00 -DGIT_COMMIT_DIRTY=no
+  -- The C compiler identification is AppleClang 17.0.0.17000013
+  -- Detecting C compiler ABI info
+  -- Detecting C compiler ABI info - done
+  -- Check for working C compiler: /usr/bin/cc - skipped
+  -- Detecting C compile features
+  -- Detecting C compile features - done
+  -- Looking for a CXX compiler
+  -- Looking for a CXX compiler - /usr/bin/c++
+  -- The CXX compiler identification is AppleClang 17.0.0.17000013
+  -- Detecting CXX compiler ABI info
+  -- Detecting CXX compiler ABI info - done
+  -- Check for working CXX compiler: /usr/bin/c++ - skipped
+  -- Detecting CXX compile features
+  -- Detecting CXX compile features - done
+  -- Compiler support for C11 detected and enabled
+  -- Could NOT find BISON: Found unsuitable version "2.3", but required is at least "3" (found /usr/bin/bison)
+  -- Found FLEX: /usr/bin/flex (found suitable version "2.6.4", minimum required is "2.6")
+  -- Building for target arm64
+  -- Performing Test Flag -m64 supported by languages - [CXX;C;]
+  -- Performing Test Flag -g3 supported by languages -  [CXX;C;]
+  -- Performing Test Flag -Og supported by languages -  [CXX;C;]
+  -- Performing Test Flag -Wall supported by languages -        [CXX;C;]
+  -- Performing Test Flag -Wextra supported by languages -      [CXX;C;]
+  -- Performing Test Flag -fdiagnostics-color supported by languages -  [CXX;C;]
+  -- Performing Test Flag -fcolor-diagnostics supported by languages -  [CXX;C;]
+  -- Performing Test PARSEC_FLEX_FLAG_Wno_misleading_indentation
+  -- Performing Test PARSEC_FLEX_FLAG_Wno_misleading_indentation - Success
+  -- Performing Test PARSEC_FLEX_FLAG_Wno_sign_compare
+  -- Performing Test PARSEC_FLEX_FLAG_Wno_sign_compare - Success
+  -- Looking for sys/types.h
+  -- Looking for sys/types.h - found
+  -- Looking for stdint.h
+  -- Looking for stdint.h - found
+  -- Looking for stddef.h
+  -- Looking for stddef.h - found
+  -- Check size of __int128_t
+  -- Check size of __int128_t - done
+  -- Performing Test PARSEC_COMPILER_C11_COMPLIANT
+  -- Performing Test PARSEC_COMPILER_C11_COMPLIANT - Success
+  -- Performing Test PARSEC_STDC_HAVE_C11_ATOMICS
+  -- Performing Test PARSEC_STDC_HAVE_C11_ATOMICS - Success
+  -- Looking for include file stdatomic.h
+  -- Looking for include file stdatomic.h - found
+  -- Performing Test PARSEC_ATOMIC_USE_C11_32
+  -- Performing Test PARSEC_ATOMIC_USE_C11_32 - Success
+  -- Performing Test PARSEC_ATOMIC_USE_C11_64
+  -- Performing Test PARSEC_ATOMIC_USE_C11_64 - Success
+  -- Performing Test PARSEC_ATOMIC_USE_C11_128
+  -- Performing Test PARSEC_ATOMIC_USE_C11_128 - Success
+  --     support for 32 bits atomics - found
+  --     support for 64 bits atomics - found
+  --     support for 128 bits atomics - found
+  -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+  -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+  -- Found Threads: TRUE
+  -- Looking for pthread_getspecific
+  -- Looking for pthread_getspecific - found
+  -- Looking for pthread_barrier_init
+  -- Looking for pthread_barrier_init - not found
+  -- Looking for pthread_barrier_init
+  -- Looking for pthread_barrier_init - not found
+  -- Looking for sched_setaffinity
+  -- Looking for sched_setaffinity - not found
+  -- Looking for sched_setaffinity in rt
+  -- Looking for sched_setaffinity in rt - not found
+  -- Performing Test PARSEC_HAVE_TIMERSUB
+  -- Performing Test PARSEC_HAVE_TIMERSUB - Success
+  -- Performing Test PARSEC_HAVE_TIMESPEC_TV_NSEC
+  -- Performing Test PARSEC_HAVE_TIMESPEC_TV_NSEC - Success
+  -- Looking for clock_gettime in c
+  -- Looking for clock_gettime in c - found
+  -- Performing Test PARSEC_HAVE_CLOCK_GETTIME_MONOTONIC
+  -- Performing Test PARSEC_HAVE_CLOCK_GETTIME_MONOTONIC - Success
+  -- Looking for include file stdarg.h
+  -- Looking for include file stdarg.h - found
+  -- Performing Test PARSEC_HAVE_VA_COPY
+  -- Performing Test PARSEC_HAVE_VA_COPY - Success
+  -- Performing Test PARSEC_HAVE_ATTRIBUTE_FORMAT_PRINTF
+  -- Performing Test PARSEC_HAVE_ATTRIBUTE_FORMAT_PRINTF - Success
+  -- Performing Test PARSEC_HAVE_THREAD_LOCAL
+  -- Performing Test PARSEC_HAVE_THREAD_LOCAL - Success
+  -- Looking for include file unistd.h
+  -- Looking for include file unistd.h - found
+  -- Looking for include file getopt.h
+  -- Looking for include file getopt.h - found
+  -- Looking for include file errno.h
+  -- Looking for include file errno.h - found
+  -- Looking for include file stddef.h
+  -- Looking for include file stddef.h - found
+  -- Looking for include file stdbool.h
+  -- Looking for include file stdbool.h - found
+  -- Looking for include file ctype.h
+  -- Looking for include file ctype.h - found
+  -- Looking for include file execinfo.h
+  -- Looking for include file execinfo.h - found
+  -- Looking for include file sys/mman.h
+  -- Looking for include file sys/mman.h - found
+  -- Looking for include file dlfcn.h
+  -- Looking for include file dlfcn.h - found
+  -- Looking for asprintf
+  -- Looking for asprintf - found
+  -- Looking for vasprintf
+  -- Looking for vasprintf - found
+  -- Looking for getopt_long
+  -- Looking for getopt_long - found
+  -- Looking for rand_r
+  -- Looking for rand_r - found
+  -- Looking for getline
+  -- Looking for getline - found
+  -- Looking for readlink
+  -- Looking for readlink - found
+  -- Looking for setenv
+  -- Looking for setenv - found
+  -- Looking for sysconf
+  -- Looking for sysconf - found
+  -- Performing Test PARSEC_HAVE_BUILTIN_CPU
+  -- Performing Test PARSEC_HAVE_BUILTIN_CPU - Failed
+  -- Looking for getrusage
+  -- Looking for getrusage - found
+  -- Looking for RUSAGE_THREAD
+  -- Looking for RUSAGE_THREAD - not found
+  -- Looking for RUSAGE_THREAD
+  -- Looking for RUSAGE_THREAD - not found
+  -- Looking for include file limits.h
+  -- Looking for include file limits.h - found
+  -- Looking for include file string.h
+  -- Looking for include file string.h - found
+  -- Looking for include file libgen.h
+  -- Looking for include file libgen.h - found
+  -- Looking for include file complex.h
+  -- Looking for include file complex.h - found
+  -- Looking for include file sys/param.h
+  -- Looking for include file sys/param.h - found
+  -- Looking for include file sys/types.h
+  -- Looking for include file sys/types.h - found
+  -- Looking for include file syslog.h
+  -- Looking for include file syslog.h - found
+  -- Looking for include file valgrind/valgrind.h
+  -- Looking for include file valgrind/valgrind.h - not found
+  -- Performing Test PARSEC_HAVE_ATTRIBUTE_ALWAYS_INLINE
+  -- Performing Test PARSEC_HAVE_ATTRIBUTE_ALWAYS_INLINE - Success
+  -- Performing Test PARSEC_HAVE_ATTRIBUTE_VISIBILITY
+  -- Performing Test PARSEC_HAVE_ATTRIBUTE_VISIBILITY - Success
+  -- Performing Test PARSEC_HAVE_BUILTIN_EXPECT
+  -- Performing Test PARSEC_HAVE_BUILTIN_EXPECT - Success
+  -- Performing Test PARSEC_HAVE_ATTRIBUTE_DEPRECATED
+  -- Performing Test PARSEC_HAVE_ATTRIBUTE_DEPRECATED - Success
+  -- Performing Test PARSEC_HAVE_ENUM_ATTRIBUTE_DEPRECATED
+  -- Performing Test PARSEC_HAVE_ENUM_ATTRIBUTE_DEPRECATED - Failed
+  -- Check size of size_t
+  -- Check size of size_t - done
+  -- Found MPI_C: /opt/homebrew/Cellar/open-mpi/5.0.11/lib/libmpi.dylib (found version "3.1")
+  -- Found MPI_CXX: /opt/homebrew/Cellar/open-mpi/5.0.11/lib/libmpi.dylib (found version "3.1")
+  -- Found MPI: TRUE (found version "3.1")
+  -- Looking for MPI_Type_create_resized
+  -- Looking for MPI_Type_create_resized - found
+  -- Looking for MPI_Comm_set_info
+  -- Looking for MPI_Comm_set_info - found
+  -- Performing Test PARSEC_HAVE_MPI_OVERTAKE
+  -- Performing Test PARSEC_HAVE_MPI_OVERTAKE - Success
+  -- Performing Test PARSEC_HAVE_MPIX_QUERY_CUDA_SUPPORT
+  -- Performing Test PARSEC_HAVE_MPIX_QUERY_CUDA_SUPPORT - Success
+  -- Performing Test PARSEC_HAVE_MPIX_QUERY_ROCM_SUPPORT
+  -- Performing Test PARSEC_HAVE_MPIX_QUERY_ROCM_SUPPORT - Success
+  -- Performing Test PARSEC_HAVE_MPIX_GPU_QUERY_SUPPORT
+  -- Performing Test PARSEC_HAVE_MPIX_GPU_QUERY_SUPPORT - Failed
+  -- Performing Test PARSEC_HAVE_MPIX_GPU_QUERY_ZE_SUPPORT
+  -- Performing Test PARSEC_HAVE_MPIX_GPU_QUERY_ZE_SUPPORT - Failed
+  -- Found HWLOC: /opt/homebrew/Cellar/hwloc/2.16.0/lib/libhwloc.dylib
+  -- Performing Test PARSEC_HAVE_HWLOC_PARENT_MEMBER
+  -- Performing Test PARSEC_HAVE_HWLOC_PARENT_MEMBER - Success
+  -- Performing Test PARSEC_HAVE_HWLOC_CACHE_ATTR
+  -- Performing Test PARSEC_HAVE_HWLOC_CACHE_ATTR - Success
+  -- Performing Test PARSEC_HAVE_HWLOC_OBJ_PU
+  -- Performing Test PARSEC_HAVE_HWLOC_OBJ_PU - Success
+  -- Looking for hwloc_bitmap_free in /opt/homebrew/Cellar/hwloc/2.16.0/lib/libhwloc.dylib
+  -- Looking for hwloc_bitmap_free in /opt/homebrew/Cellar/hwloc/2.16.0/lib/libhwloc.dylib - found
+  CMake Warning (policy) at CMakeLists.txt:757 (check_c_source_runs):
+    Policy CMP0219 is not set: Macro invocations preserve backslashes in
+    arguments.  Run "cmake --help-policy CMP0219" for policy details.  Use the
+    cmake_policy command to set the policy and suppress this warning.
+
+    Command "CHECK_C_SOURCE_RUNS" called with arguments containing backslashes.
+
+    Since the policy is not set, backslashes in the arguments:
+
+     "
+
+    #include <mpi.h>
+
+    #include <hwloc.h>
+
+    #include <stdio.h>
+
+    #include <stdlib.h>
+
+    int main(int argc, char *argv[]) {
+
+        printf("HWLOC headers version: %x.\\nCalling `hwloc_get_api_version()`...\\n", HWLOC_API_VERSION); fflush(stdout);
+        unsigned int lib_api_version = hwloc_get_api_version();
+        printf("HWLOC library version: %x.\\n", lib_api_version); fflush(stdout);
+
+    #if HWLOC_API_VERSION >= 0x00020000
+
+        if (lib_api_version < 0x00020000) {
+
+    #else
+
+        if (lib_api_version >= 0x00020000) {
+
+    #endif
+
+            printf("Header and library versions are incompatible.\\n"); fflush(stdout);
+            return 1;
+        }
+        printf("Calling `MPI_Init()`...\\n"); fflush(stdout);
+        MPI_Init(&argc, &argv);
+        MPI_Barrier(MPI_COMM_WORLD);
+        MPI_Finalize();
+        printf("HWLOC+MPI worked.\\n");
+        return 0;
+        }"
+
+    will be interpreted as escape sequences for compatibility.
+
+    Set the policy to NEW to instead pass
+
+     "
+
+    #include <mpi.h>
+
+    #include <hwloc.h>
+
+    #include <stdio.h>
+
+    #include <stdlib.h>
+
+    int main(int argc, char *argv[]) {
+
+        printf("HWLOC headers version: %x.\\\\nCalling `hwloc_get_api_version()`...\\\\n", HWLOC_API_VERSION); fflush(stdout);
+        unsigned int lib_api_version = hwloc_get_api_version();
+        printf("HWLOC library version: %x.\\\\n", lib_api_version); fflush(stdout);
+
+    #if HWLOC_API_VERSION >= 0x00020000
+
+        if (lib_api_version < 0x00020000) {
+
+    #else
+
+        if (lib_api_version >= 0x00020000) {
+
+    #endif
+
+            printf("Header and library versions are incompatible.\\\\n"); fflush(stdout);
+            return 1;
+        }
+        printf("Calling `MPI_Init()`...\\\\n"); fflush(stdout);
+        MPI_Init(&argc, &argv);
+        MPI_Barrier(MPI_COMM_WORLD);
+        MPI_Finalize();
+        printf("HWLOC+MPI worked.\\\\n");
+        return 0;
+        }"
+
+    so that argument parsing will preserve the original values.
+  This warning is for project developers.  Use -Wno-author or -Wno-policy to
+  suppress it.
+
+  -- Performing Test MPI_AND_HWLOC_COMPATIBLE
+  -- Performing Test MPI_AND_HWLOC_COMPATIBLE - Success
+  -- Could not find `nvcc` executable in any searched paths, please set CUDAToolkit_ROOT
+  -- Checking for module 'level-zero'
+  --   Package 'level-zero' not found
+  CMake Warning (author) at CMakeLists.txt:894 (find_package):
+    The module name
+
+      FindAYUDAME.cmake
+
+    does not match the case of the module file name on disk
+
+      /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/third_party/parsec/cmake_modules/FindAyudame.cmake
+
+    This may fail on case-sensitive file systems.  Use the module name
+
+      FindAyudame.cmake
+
+    instead.
+  This warning is for project developers.  Use -Wno-author to suppress it.
+
+  -- Looking for shm_open
+  -- Looking for shm_open - found
+  -- Profiling can write the PaRSEC Binary Tracing Format
+  -- PARSEC Modular Component Architecture (MCA) discovery:
+  -- -- Found Component `comm'
+  -- ---- Module `mpi' is ON
+  -- Active modules for the comm component: mpi
+
+  -- -- Found Component `device'
+  -- Module cuda not selectable: does not have CUDA
+  -- Module hip not selectable: does not have HIP
+  -- Module level_zero not selectable: does not have LEVEL_ZERO () or DPCPP ()
+  -- ---- Module `device/template` is ignored (due to .ignore)
+  -- Active modules for the device component:
+
+  -- -- Found Component `pins'
+  -- Module alperf not selectable: PARSEC_PROF_TRACE disabled.
+  -- Module data_checksum built inactive: requires PARSEC_DEBUG_PARANOID.
+  -- ---- Module `data_checksum' is ON
+  -- ---- Module `iterators_checker' is ON
+  -- Module papi not selectable: PARSEC_PROF_TRACE disabled.
+  -- ---- Module `print_steals' is ON
+  -- ---- Module `ptg_to_dtd' is ON
+  -- Module task_profiler not selectable: PARSEC_PROF_TRACE disabled.
+  -- Active modules for the pins component: data_checksum;iterators_checker;print_steals;ptg_to_dtd
+
+  -- -- Found Component `sched'
+  -- ---- Module `ap' is ON
+  -- ---- Module `gd' is ON
+  -- ---- Module `ip' is ON
+  -- ---- Module `lfq' is ON
+  -- ---- Module `lhq' is ON
+  -- ---- Module `ll' is ON
+  -- ---- Module `llp' is ON
+  -- ---- Module `ltq' is ON
+  -- ---- Module `pbq' is ON
+  -- ---- Module `rnd' is ON
+  -- ---- Module `spq' is ON
+  -- Active modules for the sched component: ap;gd;ip;lfq;lhq;ll;llp;ltq;pbq;rnd;spq
+
+  -- -- Found Component `termdet'
+  -- ---- Module `fourcounter' is ON
+  -- ---- Module `local' is ON
+  -- ---- Module `user_trigger' is ON
+  -- Active modules for the termdet component: fourcounter;local;user_trigger
+
+  -- PARSEC Modular Component Architecture (MCA) discovery done.
+  -- Looking for PARSEC_ATOMIC_HAS_ATOMIC_CAS_INT128
+  -- Looking for PARSEC_ATOMIC_HAS_ATOMIC_CAS_INT128 - found
+  -- Check size of parsec_lifo_t
+  -- Check size of parsec_lifo_t - done
+  -- Check offset of field lifo_private in structure 'struct{parsec_object_t super;uint8_t alignment; union{__int128_t i128; char lifo_private;};}'
+  -- Check offset of field lifo_private in structure struct{parsec_object_t super;uint8_t alignment; union{__int128_t i128; char lifo_private;};} - done
+  -- Internal PaRSEC uses CAS on int128_t. Reconfiguring parsec_options.h
+
+
+  PkgConfig Configuration Flags:
+    EXTRA_CFLAGS   =
+    EXTRA_LDFLAGS  =
+    EXTRA_INCLUDES = /opt/homebrew/Cellar/hwloc/2.16.0/include;/opt/homebrew/Cellar/open-mpi/5.0.11/include
+    EXTRA_LIBS     = /opt/homebrew/Cellar/open-mpi/5.0.11/lib/libmpi.dylib;/opt/homebrew/Cellar/hwloc/2.16.0/lib/libhwloc.dylib
+    FEATURES       = comm::mpi;pins::data_checksum;pins::iterators_checker;pins::print_steals;pins::ptg_to_dtd;sched::ap;sched::gd;sched::ip;sched::lfq;sched::lhq;sched::ll;sched::llp;sched::ltq;sched::pbq;sched::rnd;sched::spq;termdet::fourcounter;termdet::local;termdet::user_trigger;interface::ptg
+
+
+
+  -- Configuring done (26.5s)
+  -- Generating done (0.8s)
+  -- Build files have been written to: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build
+  py-parsec: $ /opt/homebrew/bin/cmake --build /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build --parallel 3
+  [1/192] Generating utils/keyval_lex.l.c
+  [2/192] Generating utils/show_help_lex.l.c
+  [3/192] Generating contrib/build_with_parsec/dtd_test_allreduce.c
+  [4/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_dequeue.c.o
+  [5/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_fifo.c.o
+  [6/192] Building C object tools/aggregator_visu/CMakeFiles/parsec-reader.dir/reader.c.o
+  [7/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_lifo.c.o
+  [8/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_list.c.o
+  [9/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_object.c.o
+  [10/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_value_array.c.o
+  [11/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_obj_freelist.c.o
+  [12/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_rwlock.c.o
+  [13/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_heap.c.o
+  [14/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_hash_table.c.o
+  [15/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_rbtree.c.o
+  [16/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_future.c.o
+  [17/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/parsec_datacopy_future.c.o
+  [18/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/class/info.c.o
+  [19/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/argv.c.o
+  [20/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/process_name.c.o
+  [21/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/colors.c.o
+  [22/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/parsec_environ.c.o
+  [23/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/cmd_line.c.o
+  [24/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/installdirs.c.o
+  [25/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/keyval_parse.c.o
+  [26/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/kv_config.c.o
+  [27/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/mca_overlay.c.o
+  [28/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/mca_parse_paramfile.c.o
+  [29/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/mca_param_cmd_line.c.o
+  [30/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/os_path.c.o
+  [31/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/mca_param.c.o
+  [32/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/output.c.o
+  [33/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/show_help.c.o
+  [34/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/atomic_external.c.o
+  [35/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/zone_malloc.c.o
+  [36/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/win_compat.c.o
+  [37/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/debug.c.o
+  [38/192] Generating contrib/build_with_parsec/write_check.cu
+  [39/192] Generating contrib/build_with_parsec/write_check.jdf
+  [40/192] Linking C executable tools/aggregator_visu/parsec-reader
+  [41/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/keyval_lex.l.c.o
+  [42/192] Building C object parsec/CMakeFiles/parsec-base-obj.dir/utils/show_help_lex.l.c.o
+  [43/192] Linking C static library parsec/libparsec-base.a
+  [44/192] Generating parsec.l.c
+  [45/192] Generating parsec.y.c, parsec.y.h
+  [46/192] Building C object parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/jdf_unparse.c.o
+  [47/192] Building C object parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/jdf.c.o
+  [48/192] Building C object parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/parsec.y.c.o
+  [49/192] Building C object parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/parsec.l.c.o
+  [50/192] Building C object parsec/interfaces/ptg/ptg-compiler/CMakeFiles/parsec-ptgpp.dir/jdf2c.c.o
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/third_party/parsec/parsec/interfaces/ptg/ptg-compiler/jdf2c.c:6060:35: warning: unused variable 'datatype_remote' [-Wunused-variable]
+   6060 |     const jdf_datatransfer_type_t datatype_remote = dl->datatype_remote;
+        |                                   ^~~~~~~~~~~~~~~
+  1 warning generated.
+  [51/192] Linking C executable parsec/interfaces/ptg/ptg-compiler/parsec-ptgpp
+  [52/192] Generating reduce_col.h, reduce_col.c
+  [53/192] Generating reduce_row.h, reduce_row.c
+  [54/192] Generating reduce.h, reduce.c
+  [55/192] Generating diag_band_to_rect.h, diag_band_to_rect.c
+  [56/192] Generating apply.h, apply.c
+  [57/192] Generating redistribute_reshuffle.h, redistribute_reshuffle.c
+  [58/192] Generating redistribute.h, redistribute.c
+  [59/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_fifo.c.o
+  [60/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_dequeue.c.o
+  [61/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_lifo.c.o
+  [62/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_list.c.o
+  [63/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_object.c.o
+  [64/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_obj_freelist.c.o
+  [65/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_value_array.c.o
+  [66/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_rwlock.c.o
+  [67/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_heap.c.o
+  [68/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_hash_table.c.o
+  [69/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_rbtree.c.o
+  [70/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_future.c.o
+  [71/192] Building C object parsec/CMakeFiles/parsec.dir/class/parsec_datacopy_future.c.o
+  [72/192] Building C object parsec/CMakeFiles/parsec.dir/utils/process_name.c.o
+  [73/192] Building C object parsec/CMakeFiles/parsec.dir/class/info.c.o
+  [74/192] Building C object parsec/CMakeFiles/parsec.dir/utils/argv.c.o
+  [75/192] Building C object parsec/CMakeFiles/parsec.dir/utils/colors.c.o
+  [76/192] Building C object parsec/CMakeFiles/parsec.dir/utils/parsec_environ.c.o
+  [77/192] Building C object parsec/CMakeFiles/parsec.dir/utils/installdirs.c.o
+  [78/192] Building C object parsec/CMakeFiles/parsec.dir/utils/cmd_line.c.o
+  [79/192] Building C object parsec/CMakeFiles/parsec.dir/utils/keyval_parse.c.o
+  [80/192] Building C object parsec/CMakeFiles/parsec.dir/utils/kv_config.c.o
+  [81/192] Building C object parsec/CMakeFiles/parsec.dir/utils/mca_overlay.c.o
+  [82/192] Building C object parsec/CMakeFiles/parsec.dir/utils/mca_param_cmd_line.c.o
+  [83/192] Building C object parsec/CMakeFiles/parsec.dir/utils/mca_parse_paramfile.c.o
+  [84/192] Building C object parsec/CMakeFiles/parsec.dir/utils/os_path.c.o
+  [85/192] Building C object parsec/CMakeFiles/parsec.dir/utils/mca_param.c.o
+  [86/192] Building C object parsec/CMakeFiles/parsec.dir/utils/output.c.o
+  [87/192] Building C object parsec/CMakeFiles/parsec.dir/utils/show_help.c.o
+  [88/192] Building C object parsec/CMakeFiles/parsec.dir/utils/atomic_external.c.o
+  [89/192] Building C object parsec/CMakeFiles/parsec.dir/utils/zone_malloc.c.o
+  [90/192] Building C object parsec/CMakeFiles/parsec.dir/utils/win_compat.c.o
+  [91/192] Building C object parsec/CMakeFiles/parsec.dir/utils/debug.c.o
+  [92/192] Building C object parsec/CMakeFiles/parsec.dir/utils/keyval_lex.l.c.o
+  [93/192] Building C object parsec/CMakeFiles/parsec.dir/utils/show_help_lex.l.c.o
+  [94/192] Building C object parsec/CMakeFiles/parsec.dir/arena.c.o
+  [95/192] Building C object parsec/CMakeFiles/parsec.dir/barrier.c.o
+  [96/192] Building C object parsec/CMakeFiles/parsec.dir/parsec_reshape.c.o
+  [97/192] Building C object parsec/CMakeFiles/parsec.dir/bindthread.c.o
+  [98/192] Building C object parsec/CMakeFiles/parsec.dir/data_distribution.c.o
+  [99/192] Building C object parsec/CMakeFiles/parsec.dir/debug_marks.c.o
+  [100/192] Building C object parsec/CMakeFiles/parsec.dir/data.c.o
+  [101/192] Building C object parsec/CMakeFiles/parsec.dir/mca/mca_repository.c.o
+  [102/192] Building C object parsec/CMakeFiles/parsec.dir/mempool.c.o
+  [103/192] Building C object parsec/CMakeFiles/parsec.dir/private_mempool.c.o
+  [104/192] Building C object parsec/CMakeFiles/parsec.dir/parsec.c.o
+  [105/192] Building C object parsec/CMakeFiles/parsec.dir/parsec_comm_engine.c.o
+  [106/192] Building C object parsec/CMakeFiles/parsec.dir/datatype/datatype_module.c.o
+  [107/192] Building C object parsec/CMakeFiles/parsec.dir/remote_dep.c.o
+  [108/192] Building C object parsec/CMakeFiles/parsec.dir/compound.c.o
+  [109/192] Building C object parsec/CMakeFiles/parsec.dir/scheduling.c.o
+  [110/192] Building C object parsec/CMakeFiles/parsec.dir/maxheap.c.o
+  [111/192] Building C object parsec/CMakeFiles/parsec.dir/vpmap.c.o
+  [112/192] Building C object parsec/CMakeFiles/parsec.dir/hbbuffer.c.o
+  [113/192] Building C object parsec/CMakeFiles/parsec.dir/datarepo.c.o
+  [114/192] Building C object parsec/CMakeFiles/parsec.dir/termdet.c.o
+  [115/192] Building C object parsec/CMakeFiles/parsec.dir/parsec_hwloc.c.o
+  [116/192] Building C object parsec/CMakeFiles/parsec.dir/profiling.c.o
+  [117/192] Building C object parsec/CMakeFiles/parsec.dir/interfaces/interface.c.o
+  [118/192] Building C object parsec/CMakeFiles/parsec.dir/profiling_binary.c.o
+  [119/192] Building C object parsec/CMakeFiles/parsec.dir/remote_dep_comm.c.o
+  [120/192] Building C object parsec/CMakeFiles/parsec.dir/interfaces/dtd/parsec_dtd_data_flush.c.o
+  [121/192] Building C object parsec/CMakeFiles/parsec.dir/interfaces/dtd/overlap_strategies.c.o
+  [122/192] Building C object parsec/CMakeFiles/parsec.dir/interfaces/dtd/atomic_write.c.o
+  [123/192] Building C object parsec/CMakeFiles/parsec.dir/mca/comm/comm.c.o
+  [124/192] Building C object parsec/CMakeFiles/parsec.dir/mca/comm/mpi/comm_mpi_component.c.o
+  [125/192] Building C object parsec/CMakeFiles/parsec.dir/mca/comm/mpi/comm_mpi_datatype.c.o
+  [126/192] Building C object parsec/CMakeFiles/parsec.dir/mca/comm/mpi/comm_mpi_funnelled.c.o
+  [127/192] Building C object parsec/CMakeFiles/parsec.dir/interfaces/dtd/insert_function.c.o
+  [128/192] Building C object parsec/CMakeFiles/parsec.dir/mca/device/device.c.o
+  [129/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/data_checksum/pins_data_checksum_component.c.o
+  [130/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/pins.c.o
+  [131/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/pins_init.c.o
+  [132/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/iterators_checker/pins_iterators_checker_component.c.o
+  [133/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/data_checksum/pins_data_checksum_module.c.o
+  [134/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/print_steals/pins_print_steals_component.c.o
+  [135/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/iterators_checker/pins_iterators_checker_module.c.o
+  [136/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/print_steals/pins_print_steals_module.c.o
+  [137/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/ptg_to_dtd/pins_ptg_to_dtd_component.c.o
+  [138/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/ap/sched_ap_component.c.o
+  [139/192] Building C object parsec/CMakeFiles/parsec.dir/mca/pins/ptg_to_dtd/pins_ptg_to_dtd_module.c.o
+  [140/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/ap/sched_ap_module.c.o
+  [141/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/gd/sched_gd_component.c.o
+  [142/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/ip/sched_ip_component.c.o
+  [143/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/gd/sched_gd_module.c.o
+  [144/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/lfq/sched_lfq_component.c.o
+  [145/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/ip/sched_ip_module.c.o
+  [146/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/lfq/sched_lfq_module.c.o
+  [147/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/lhq/sched_lhq_component.c.o
+  [148/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/ll/sched_ll_component.c.o
+  [149/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/ll/sched_ll_module.c.o
+  [150/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/lhq/sched_lhq_module.c.o
+  [151/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/llp/sched_llp_component.c.o
+  [152/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/ltq/sched_ltq_component.c.o
+  [153/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/llp/sched_llp_module.c.o
+  [154/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/pbq/sched_pbq_component.c.o
+  [155/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/ltq/sched_ltq_module.c.o
+  [156/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/pbq/sched_pbq_module.c.o
+  [157/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/rnd/sched_rnd_component.c.o
+  [158/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/rnd/sched_rnd_module.c.o
+  [159/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/spq/sched_spq_component.c.o
+  [160/192] Building C object parsec/CMakeFiles/parsec.dir/mca/sched/spq/sched_spq_module.c.o
+  [161/192] Building C object parsec/CMakeFiles/parsec.dir/mca/termdet/fourcounter/termdet_fourcounter_component.c.o
+  [162/192] Building C object parsec/CMakeFiles/parsec.dir/mca/termdet/fourcounter/termdet_fourcounter_module.c.o
+  [163/192] Building C object parsec/CMakeFiles/parsec.dir/mca/termdet/local/termdet_local_component.c.o
+  [164/192] Building C object parsec/CMakeFiles/parsec.dir/mca/termdet/local/termdet_local_module.c.o
+  [165/192] Building C object parsec/CMakeFiles/parsec.dir/mca/termdet/user_trigger/termdet_user_trigger_component.c.o
+  [166/192] Building C object parsec/CMakeFiles/parsec.dir/mca/termdet/user_trigger/termdet_user_trigger_module.c.o
+  [167/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/reduce_row.c.o
+  [168/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/reduce.c.o
+  [169/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/reduce_col.c.o
+  [170/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/matrix.c.o
+  [171/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/apply.c.o
+  [172/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/matrixtypes.c.o
+  [173/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/diag_band_to_rect.c.o
+  [174/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/two_dim_tabular.c.o
+  [175/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/map_operator.c.o
+  [176/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/grid_2Dcyclic.c.o
+  [177/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/two_dim_rectangle_cyclic_band.c.o
+  [178/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/two_dim_rectangle_cyclic.c.o
+  [179/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/sym_two_dim_rectangle_cyclic.c.o
+  [180/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/sym_two_dim_rectangle_cyclic_band.c.o
+  [181/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/vector_two_dim_cyclic.c.o
+  [182/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/sbc.c.o
+  [183/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/subtile.c.o
+  [184/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/reduce_wrapper.c.o
+  [185/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/apply_wrapper.c.o
+  [186/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/redistribute/redistribute_dtd.c.o
+  [187/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/redistribute/redistribute_wrapper.c.o
+  [188/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/hash_datadist.c.o
+  [189/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/redistribute/redistribute_reshuffle.c.o
+  [190/192] Building C object parsec/CMakeFiles/parsec.dir/data_dist/matrix/redistribute/redistribute.c.o
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:991:23: warning: unused function 'redistribute_Update_inline_c_expr12_line_468' [-Wunused-function]
+    991 | static inline int32_t redistribute_Update_inline_c_expr12_line_468(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:1056:23: warning: unused function 'redistribute_Update_inline_c_expr13_line_465' [-Wunused-function]
+   1056 | static inline int32_t redistribute_Update_inline_c_expr13_line_465(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:1121:23: warning: unused function 'redistribute_Update_inline_c_expr14_line_462' [-Wunused-function]
+   1121 | static inline int32_t redistribute_Update_inline_c_expr14_line_462(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:1186:23: warning: unused function 'redistribute_Update_inline_c_expr15_line_459' [-Wunused-function]
+   1186 | static inline int32_t redistribute_Update_inline_c_expr15_line_459(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:1251:23: warning: unused function 'redistribute_Update_inline_c_expr16_line_456' [-Wunused-function]
+   1251 | static inline int32_t redistribute_Update_inline_c_expr16_line_456(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:1316:23: warning: unused function 'redistribute_Update_inline_c_expr17_line_453' [-Wunused-function]
+   1316 | static inline int32_t redistribute_Update_inline_c_expr17_line_453(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:1381:23: warning: unused function 'redistribute_Update_inline_c_expr18_line_450' [-Wunused-function]
+   1381 | static inline int32_t redistribute_Update_inline_c_expr18_line_450(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:1446:23: warning: unused function 'redistribute_Update_inline_c_expr19_line_447' [-Wunused-function]
+   1446 | static inline int32_t redistribute_Update_inline_c_expr19_line_447(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:1511:23: warning: unused function 'redistribute_Update_inline_c_expr20_line_444' [-Wunused-function]
+   1511 | static inline int32_t redistribute_Update_inline_c_expr20_line_444(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Update_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3006:23: warning: unused function 'redistribute_Send_inline_c_expr43_line_365' [-Wunused-function]
+   3006 | static inline int32_t redistribute_Send_inline_c_expr43_line_365(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3071:23: warning: unused function 'redistribute_Send_inline_c_expr44_line_364' [-Wunused-function]
+   3071 | static inline int32_t redistribute_Send_inline_c_expr44_line_364(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3136:23: warning: unused function 'redistribute_Send_inline_c_expr45_line_363' [-Wunused-function]
+   3136 | static inline int32_t redistribute_Send_inline_c_expr45_line_363(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3201:23: warning: unused function 'redistribute_Send_inline_c_expr46_line_362' [-Wunused-function]
+   3201 | static inline int32_t redistribute_Send_inline_c_expr46_line_362(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3266:23: warning: unused function 'redistribute_Send_inline_c_expr47_line_361' [-Wunused-function]
+   3266 | static inline int32_t redistribute_Send_inline_c_expr47_line_361(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3331:23: warning: unused function 'redistribute_Send_inline_c_expr48_line_360' [-Wunused-function]
+   3331 | static inline int32_t redistribute_Send_inline_c_expr48_line_360(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3396:23: warning: unused function 'redistribute_Send_inline_c_expr49_line_359' [-Wunused-function]
+   3396 | static inline int32_t redistribute_Send_inline_c_expr49_line_359(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3461:23: warning: unused function 'redistribute_Send_inline_c_expr50_line_358' [-Wunused-function]
+   3461 | static inline int32_t redistribute_Send_inline_c_expr50_line_358(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build/parsec/data_dist/matrix/redistribute/redistribute.c:3526:23: warning: unused function 'redistribute_Send_inline_c_expr51_line_357' [-Wunused-function]
+   3526 | static inline int32_t redistribute_Send_inline_c_expr51_line_357(const __parsec_redistribute_internal_taskpool_t * __parsec_tp, const __parsec_redistribute_Send_parsec_assignment_t * assignments){
+        |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  18 warnings generated.
+  [191/192] Linking C shared library parsec/libparsec.4.1.0.dylib
+  [192/192] Creating library symlink parsec/libparsec.4.dylib parsec/libparsec.dylib
+  py-parsec: $ /opt/homebrew/bin/cmake --install /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/build
+  -- Install configuration: "Release"
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/bin/parsec-dotmerger
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/bin/parsec-ptgpp
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/interfaces/dtd/insert_function.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/interfaces/dtd/dtd_task_class_decl.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/lib/libparsec.4.1.0.dylib
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/lib/libparsec.4.dylib
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/lib/libparsec.dylib
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mca/comm/comm.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mca/device/device.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mca/device/device_gpu.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mca/pins/pins.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mca/mca.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mca/termdet/termdet.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/interfaces/dtd/insert_function_internal.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/interfaces/interface.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/redistribute/redistribute_internal.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/diag_band_to_rect.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/apply.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/matrix.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/two_dim_rectangle_cyclic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/two_dim_rectangle_cyclic_band.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/sym_two_dim_rectangle_cyclic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/sym_two_dim_rectangle_cyclic_band.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/sbc.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/vector_two_dim_cyclic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/two_dim_tabular.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/grid_2Dcyclic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/subtile.h
+  -- Up-to-date: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/apply.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/deprecated/grid_2Dcyclic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/deprecated/sym_two_dim_rectangle_cyclic_band.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/deprecated/two_dim_rectangle_cyclic_band.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/deprecated/two_dim_tabular.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/deprecated/matrix.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/deprecated/sym_two_dim_rectangle_cyclic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/deprecated/two_dim_rectangle_cyclic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/matrix/deprecated/vector_two_dim_cyclic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_dist/hash_datadist.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/parsec/help-mca-param.txt
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/runtime.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/ayudame.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/constants.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/parsec_config_bottom.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_distribution.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/datatype.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/datatype_module.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/profiling.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/dictionary.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/private_mempool.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/bindthread.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/parsec_comm_engine.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/deprecated.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/output.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/debug.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/mca_param.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/kv_config.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/parsec_object.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/parsec_obj_freelist.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/parsec_hash_table.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/list_item.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/parsec_rwlock.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/fifo.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/barrier.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/list.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/info.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/parsec_future.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/parsec_rbtree.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/scheduling.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/recursive.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/remote_dep.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/parsec_description_structures.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/datarepo.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mempool.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/data_internal.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/arena.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/execution_stream.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/parsec_internal.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/vpmap.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/parsec_hwloc.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/parsec_binary_profile.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/hbbuffer.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/os-spec-timing.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/maxheap.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mca/pins/pins_papi_utils.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/mca/pins/pins_tau_utils.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/argv.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/cmd_line.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/parsec_environ.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/mca_param_cmd_line.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/os_path.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/process_name.h
+  -- Up-to-date: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/output.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/show_help.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/utils/zone_malloc.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/dequeue.h
+  -- Up-to-date: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/fifo.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/parsec_heap.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/parsec_config.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/class/lifo.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include/parsec/sys/atomic.h
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/lib/pkgconfig/parsec.pc
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/PaRSECTargets.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/PaRSECTargets-release.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/PaRSECConfig.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/ParsecConfigVersion.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/FindPAPI.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/FindOTF2.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/FindHWLOC.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/ParsecCompilePTG.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/Findlevel-zero.cmake
+  -- Installing: /private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/share/cmake/parsec/FindDPCPP.cmake
+  py-parsec: bundled PaRSEC features: MPI yes, CUDA no, HIP no, Level Zero no
+  py-parsec: building against the bundled PaRSEC (bundled): include ['/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include', '/opt/homebrew/Cellar/hwloc/2.16.0/include', '/opt/homebrew/Cellar/open-mpi/5.0.11/include'], lib ['/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/lib']
+  Compiling src/py_parsec/runtime.pyx because it changed.
+  Compiling src/py_parsec/matrix.pyx because it changed.
+  Compiling src/py_parsec/dtd.pyx because it changed.
+  [1/3] Cythonizing src/py_parsec/dtd.pyx
+  [2/3] Cythonizing src/py_parsec/matrix.pyx
+  [3/3] Cythonizing src/py_parsec/runtime.pyx
+  building 'py_parsec.runtime' extension
+  clang -fno-strict-overflow -Wsign-compare -Wunreachable-code -fno-common -dynamic -DNDEBUG -g -O3 -Wall -g -arch arm64 -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DPYPARSEC_BUNDLED=1 -Isrc/py_parsec -I/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/lib/python3.12/site-packages/numpy/_core/include -I/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include -I/opt/homebrew/Cellar/hwloc/2.16.0/include -I/opt/homebrew/Cellar/open-mpi/5.0.11/include -I/Library/Frameworks/Python.framework/Versions/3.12/include/python3.12 -c src/py_parsec/runtime.c -o build/temp.macosx-10.13-universal2-cpython-312/src/py_parsec/runtime.o
+  clang -bundle -undefined dynamic_lookup -g -arch arm64 build/temp.macosx-10.13-universal2-cpython-312/src/py_parsec/runtime.o -L/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/lib -lparsec -o build/lib.macosx-10.13-universal2-cpython-312/py_parsec/runtime.cpython-312-darwin.so -Wl,-rpath,@loader_path/_parsec/lib
+  building 'py_parsec.matrix' extension
+  clang -fno-strict-overflow -Wsign-compare -Wunreachable-code -fno-common -dynamic -DNDEBUG -g -O3 -Wall -g -arch arm64 -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DPYPARSEC_BUNDLED=1 -Isrc/py_parsec -I/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/lib/python3.12/site-packages/numpy/_core/include -I/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include -I/opt/homebrew/Cellar/hwloc/2.16.0/include -I/opt/homebrew/Cellar/open-mpi/5.0.11/include -I/Library/Frameworks/Python.framework/Versions/3.12/include/python3.12 -c src/py_parsec/matrix.c -o build/temp.macosx-10.13-universal2-cpython-312/src/py_parsec/matrix.o
+  clang -bundle -undefined dynamic_lookup -g -arch arm64 build/temp.macosx-10.13-universal2-cpython-312/src/py_parsec/matrix.o -L/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/lib -lparsec -o build/lib.macosx-10.13-universal2-cpython-312/py_parsec/matrix.cpython-312-darwin.so -Wl,-rpath,@loader_path/_parsec/lib
+  building 'py_parsec.dtd' extension
+  clang -fno-strict-overflow -Wsign-compare -Wunreachable-code -fno-common -dynamic -DNDEBUG -g -O3 -Wall -g -arch arm64 -DNPY_NO_DEPRECATED_API=NPY_1_7_API_VERSION -DPYPARSEC_BUNDLED=1 -Isrc/py_parsec -I/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-build-env-wv4kp5p5/overlay/lib/python3.12/site-packages/numpy/_core/include -I/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/include -I/opt/homebrew/Cellar/hwloc/2.16.0/include -I/opt/homebrew/Cellar/open-mpi/5.0.11/include -I/Library/Frameworks/Python.framework/Versions/3.12/include/python3.12 -c src/py_parsec/dtd.c -o build/temp.macosx-10.13-universal2-cpython-312/src/py_parsec/dtd.o
+  src/py_parsec/dtd.c:10607:28: warning: comparison of integers of different signs: 'size_t' (aka 'unsigned long') and 'long' [-Wsign-compare]
+   10607 |     __pyx_t_1 = (__pyx_t_2 > __pyx_t_3);
+         |                  ~~~~~~~~~ ^ ~~~~~~~~~
+  1 warning generated.
+  clang -bundle -undefined dynamic_lookup -g -arch arm64 build/temp.macosx-10.13-universal2-cpython-312/src/py_parsec/dtd.o -L/private/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/pip-install-x17np2o7/python-parsec_2d6169af36fe4de99b935b88e9a73f63/build/temp.macosx-10.13-universal2-cpython-312/parsec/install/lib -lparsec -o build/lib.macosx-10.13-universal2-cpython-312/py_parsec/dtd.cpython-312-darwin.so -Wl,-rpath,@loader_path/_parsec/lib
+  installing to build/bdist.macosx-10.13-universal2/wheel
+  running install
+  running install_lib
+  creating build/bdist.macosx-10.13-universal2/wheel
+  creating build/bdist.macosx-10.13-universal2/wheel/py_parsec
+  creating build/bdist.macosx-10.13-universal2/wheel/py_parsec/_parsec
+  creating build/bdist.macosx-10.13-universal2/wheel/py_parsec/_parsec/lib
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/_parsec/lib/libparsec.4.dylib -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec/_parsec/lib
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/_parsec/LICENSE.txt -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec/_parsec
+  creating build/bdist.macosx-10.13-universal2/wheel/py_parsec/_parsec/share
+  creating build/bdist.macosx-10.13-universal2/wheel/py_parsec/_parsec/share/parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/_parsec/share/parsec/help-mca-param.txt -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec/_parsec/share/parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/runtime.pyx -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/matrix.pyx -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/runtime.cpython-312-darwin.so -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/__init__.py -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/pyparsec.h -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/matrix.cpython-312-darwin.so -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/cparsec.pxd -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/matrix.pxd -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/runtime.pxd -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/dtd.cpython-312-darwin.so -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  copying build/lib.macosx-10.13-universal2-cpython-312/py_parsec/dtd.pyx -> build/bdist.macosx-10.13-universal2/wheel/./py_parsec
+  running install_egg_info
+  Copying src/python_parsec.egg-info to build/bdist.macosx-10.13-universal2/wheel/./python_parsec-0.2.0-py3.12.egg-info
+  running install_scripts
+  [WARNING] This wheel needs a higher macOS version than the version your Python interpreter is compiled against.  To silence this warning, set MACOSX_DEPLOYMENT_TARGET to at least 15_0 or recreate these files with lower MACOSX_DEPLOYMENT_TARGET:
+  build/bdist.macosx-10.13-universal2/wheel/py_parsec/runtime.cpython-312-darwin.so
+  build/bdist.macosx-10.13-universal2/wheel/py_parsec/matrix.cpython-312-darwin.so
+  build/bdist.macosx-10.13-universal2/wheel/py_parsec/dtd.cpython-312-darwin.so
+  build/bdist.macosx-10.13-universal2/wheel/py_parsec/_parsec/lib/libparsec.4.dylib[WARNING] This wheel needs a higher macOS version than the version your Python interpreter is compiled against.  To silence this warning, set MACOSX_DEPLOYMENT_TARGET to at least 15_0 or recreate these files with lower MACOSX_DEPLOYMENT_TARGET:
+  build/bdist.macosx-10.13-universal2/wheel/py_parsec/runtime.cpython-312-darwin.so
+  build/bdist.macosx-10.13-universal2/wheel/py_parsec/matrix.cpython-312-darwin.so
+  build/bdist.macosx-10.13-universal2/wheel/py_parsec/dtd.cpython-312-darwin.so
+  build/bdist.macosx-10.13-universal2/wheel/py_parsec/_parsec/lib/libparsec.4.dylibcreating build/bdist.macosx-10.13-universal2/wheel/python_parsec-0.2.0.dist-info/WHEEL
+  creating '/Users/runner/Library/Caches/pip/wheels/73/a5/8c/32440c03b525512348c530c4f7943643c9769b08049b5422db/tmpstm9gyj9/.tmp-825exxt7/python_parsec-0.2.0-cp312-cp312-macosx_15_0_universal2.whl' and adding 'build/bdist.macosx-10.13-universal2/wheel' to it
+  adding 'py_parsec/__init__.py'
+  adding 'py_parsec/cparsec.pxd'
+  adding 'py_parsec/dtd.cpython-312-darwin.so'
+  adding 'py_parsec/dtd.pyx'
+  adding 'py_parsec/matrix.cpython-312-darwin.so'
+  adding 'py_parsec/matrix.pxd'
+  adding 'py_parsec/matrix.pyx'
+  adding 'py_parsec/pyparsec.h'
+  adding 'py_parsec/runtime.cpython-312-darwin.so'
+  adding 'py_parsec/runtime.pxd'
+  adding 'py_parsec/runtime.pyx'
+  adding 'py_parsec/_parsec/LICENSE.txt'
+  adding 'py_parsec/_parsec/lib/libparsec.4.dylib'
+  adding 'py_parsec/_parsec/share/parsec/help-mca-param.txt'
+  adding 'python_parsec-0.2.0.dist-info/licenses/LICENSE'
+  adding 'python_parsec-0.2.0.dist-info/METADATA'
+  adding 'python_parsec-0.2.0.dist-info/WHEEL'
+  adding 'python_parsec-0.2.0.dist-info/top_level.txt'
+  adding 'python_parsec-0.2.0.dist-info/RECORD'
+  removing build/bdist.macosx-10.13-universal2/wheel
+  Building wheel for python-parsec (pyproject.toml): finished with status 'done'
+  Created wheel for python-parsec: filename=python_parsec-0.2.0-cp312-cp312-macosx_15_0_universal2.whl size=644431 sha256=75fb121af9b0a51fa338710e809bb2b3b228798520edb9813d8f6d07b060f305
+  Stored in directory: /Users/runner/Library/Caches/pip/wheels/73/a5/8c/32440c03b525512348c530c4f7943643c9769b08049b5422db
+Successfully built python-parsec
+Installing collected packages: pygments, pluggy, packaging, numpy, iniconfig, python-parsec, pytest
+  changing mode of /Library/Frameworks/Python.framework/Versions/3.12/bin/pygmentize to 755
+  changing mode of /Library/Frameworks/Python.framework/Versions/3.12/bin/f2py to 755
+  changing mode of /Library/Frameworks/Python.framework/Versions/3.12/bin/numpy-config to 755
+  changing mode of /Library/Frameworks/Python.framework/Versions/3.12/bin/py.test to 755
+  changing mode of /Library/Frameworks/Python.framework/Versions/3.12/bin/pytest to 755
+
+Successfully installed iniconfig-2.3.1 numpy-2.5.5 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 python-parsec-0.2.0
+##[group]Run pkg=$(cd /tmp && python -c "import importlib.util, os; print(os.path.dirname(importlib.util.find_spec('py_parsec').origin))")
+^[[36;1mpkg=$(cd /tmp && python -c "import importlib.util, os; print(os.path.dirname(importlib.util.find_spec('py_parsec').origin))")^[[0m
+^[[36;1mls -l "$pkg" "$pkg/_parsec/lib"^[[0m
+^[[36;1mfor f in "$pkg"/runtime*.so "$pkg"/_parsec/lib/*.dylib; do^[[0m
+^[[36;1m  echo "== $f"; otool -L "$f"; otool -l "$f" | grep -A2 LC_RPATH || true^[[0m
+^[[36;1mdone^[[0m
+^[[36;1m# Built for this machine only, like libparsec; one copy of libparsec.^[[0m
+^[[36;1mfor f in "$pkg"/*.so; do test "$(lipo -archs "$f")" = "$(uname -m)"; done^[[0m
+^[[36;1mtest "$(ls "$pkg/_parsec/lib" | wc -l)" -eq 1^[[0m
+shell: /bin/bash -e {0}
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+  pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+  Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+##[endgroup]
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/py_parsec:
+total 1928
+-rw-r--r--  1 runner  admin    2135 Dec 22 03:45 __init__.py
+drwxr-xr-x  3 runner  admin      96 Dec 22 03:45 __pycache__
+drwxr-xr-x  5 runner  admin     160 Dec 22 03:45 _parsec
+-rw-r--r--  1 runner  admin    8267 Dec 22 03:45 cparsec.pxd
+-rwxr-xr-x  1 runner  admin  353784 Dec 22 03:45 dtd.cpython-312-darwin.so
+-rw-r--r--  1 runner  admin   41470 Dec 22 03:45 dtd.pyx
+-rwxr-xr-x  1 runner  admin  226544 Dec 22 03:45 matrix.cpython-312-darwin.so
+-rw-r--r--  1 runner  admin    1609 Dec 22 03:45 matrix.pxd
+-rw-r--r--  1 runner  admin   16311 Dec 22 03:45 matrix.pyx
+-rw-r--r--  1 runner  admin   16758 Dec 22 03:45 pyparsec.h
+-rwxr-xr-x  1 runner  admin  265840 Dec 22 03:45 runtime.cpython-312-darwin.so
+-rw-r--r--  1 runner  admin    3381 Dec 22 03:45 runtime.pxd
+-rw-r--r--  1 runner  admin   26095 Dec 22 03:45 runtime.pyx
+
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/py_parsec/_parsec/lib:
+total 1744
+-rwxr-xr-x  1 runner  admin  891728 Dec 22 03:45 libparsec.4.dylib
+== /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/py_parsec/runtime.cpython-312-darwin.so
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/py_parsec/runtime.cpython-312-darwin.so:
+	@rpath/libparsec.4.dylib (compatibility version 4.0.0, current version 4.1.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+          cmd LC_RPATH
+      cmdsize 40
+         path @loader_path/_parsec/lib (offset 12)
+== /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/py_parsec/_parsec/lib/libparsec.4.dylib
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/py_parsec/_parsec/lib/libparsec.4.dylib:
+	@rpath/libparsec.4.dylib (compatibility version 4.0.0, current version 4.1.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+	/opt/homebrew/opt/open-mpi/lib/libmpi.40.dylib (compatibility version 81.0.0, current version 81.8.0)
+	/opt/homebrew/opt/hwloc/lib/libhwloc.15.dylib (compatibility version 26.0.0, current version 26.5.0)
+          cmd LC_RPATH
+      cmdsize 32
+         path @loader_path (offset 12)
+##[group]Run cd /tmp
+^[[36;1mcd /tmp^[[0m
+^[[36;1mpython - <<'PY'^[[0m
+^[[36;1mimport py_parsec^[[0m
+^[[36;1minfo = py_parsec.build_info()^[[0m
+^[[36;1mprint(info)^[[0m
+^[[36;1massert info["bundled"] == "yes", info^[[0m
+^[[36;1massert info["mpi"] == "yes", info^[[0m
+^[[36;1massert info["cuda"] == info["hip"] == info["level_zero"] == "no", info^[[0m
+^[[36;1mPY^[[0m
+shell: /bin/bash -e {0}
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+  pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+  Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+##[endgroup]
+{'version': '4.1.0', 'git_hash': 'ac8e590', 'git_tag': '', 'git_dirty': 'no', 'git_date': '2026-12-21T19:05:00-06:00', 'configure_date': '2026-12-22T03:45:12', 'debug': 'no', 'profiling': 'no', 'comms': 'single process only', 'devices': '', 'scheds': '', 'hwloc': 'yes', 'bits': 'lp64', 'atomics': 'c11+cas128', 'c_compiler': '/usr/bin/cc', 'c_flags': '', 'mpi': 'yes', 'cuda': 'no', 'hip': 'no', 'level_zero': 'no', 'bundled': 'yes'}
+##[group]Run cd /tmp && python -m pytest -v "$GITHUB_WORKSPACE/tests"
+^[[36;1mcd /tmp && python -m pytest -v "$GITHUB_WORKSPACE/tests"^[[0m
+shell: /bin/bash -e {0}
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+  pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+  Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+##[endgroup]
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.12/bin/python
+rootdir: /Users/runner/work/py-parsec/py-parsec
+configfile: pyproject.toml
+collecting ... collected 76 items
+
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_gemm PASSED [  1%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_transpose_tiles[float32] PASSED [  2%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_transpose_tiles[float64] PASSED [  3%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_transpose_tiles[complex64] PASSED [  5%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_transpose_tiles[complex128] PASSED [  6%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_transpose_tiles[int32] PASSED [  7%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_wait_flushes_used_collections PASSED [  9%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_values PASSED [ 10%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_body_exception_raised_by_wait PASSED [ 11%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_context_wait_raises_body_exceptions PASSED [ 13%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_input_tiles_are_read_only PASSED [ 14%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_c_function_chore PASSED [ 15%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_noop_chore PASSED [ 17%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_several_waits PASSED [ 18%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_insert_starts_an_idle_context PASSED [ 19%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_insert_errors PASSED [ 21%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_param_errors PASSED [ 22%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_dropped_taskpool_is_completed_by_the_context PASSED [ 23%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_garbage_collected_without_free PASSED [ 25%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_write_without_affinity PASSED [ 26%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_body_return_codes PASSED [ 27%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_max_flows PASSED [ 28%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_many_values PASSED [ 30%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_insert_tasks PASSED [ 31%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_insert_tasks_error_keeps_earlier_tasks PASSED [ 32%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_data_flush PASSED [ 34%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_context_wait_with_idle_taskpools PASSED [ 35%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_insert_tasks_iterable_inserting_keeps_order PASSED [ 36%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_insert_tasks_iterable_waiting PASSED [ 38%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_insert_tasks_nested_and_freed PASSED [ 39%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_drop_taskpool_during_context_wait PASSED [ 40%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_stored_exception_has_no_locals PASSED [ 42%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_calls_from_another_thread_raise PASSED [ 43%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_body_calling_the_runtime_raises[insert] PASSED [ 44%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_body_calling_the_runtime_raises[flush] PASSED [ 46%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_body_calling_the_runtime_raises[Taskpool.wait] PASSED [ 47%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_body_calling_the_runtime_raises[Context.wait] PASSED [ 48%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_body_calling_the_runtime_raises[free] PASSED [ 50%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_task_class_limit PASSED [ 51%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_parameters_and_tiles_must_be_complete PASSED [ 52%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_dtd.py::test_release_refused_while_tasks_may_use_the_matrix PASSED [ 53%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_block_cyclic_shape PASSED [ 55%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_tile_views_share_storage PASSED [ 56%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_tile_keeps_matrix_alive PASSED [ 57%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_tile_errors PASSED [ 59%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_dtypes[dtype0] PASSED [ 60%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_dtypes[dtype1] PASSED [ 61%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_dtypes[dtype2] PASSED [ 63%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_dtypes[dtype3] PASSED [ 64%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_dtypes[dtype4] PASSED [ 65%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_dtypes[dtype5] PASSED [ 67%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_dtypes[dtype6] PASSED [ 68%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_matrix.py::test_block_cyclic_arguments PASSED [ 69%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_process.py::test_tiles_outlive_the_context PASSED [ 71%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_process.py::test_no_second_initialization PASSED [ 72%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_process.py::test_finalized_at_exit_with_pending_work PASSED [ 73%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_process.py::test_context_of_an_ended_thread_finalized_at_exit PASSED [ 75%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_redistribute_ptg_context_wait PASSED [ 76%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_redistribute_ptg_taskpool_wait PASSED [ 77%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_redistribute_ptg_submatrix PASSED [ 78%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_redistribute_arguments PASSED [ 80%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_redistribute_dtd PASSED [ 81%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_redistribute_dtd_completes_pending_work PASSED [ 82%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_dtd_then_ptg_then_dtd PASSED [ 84%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_never_enqueued_taskpool PASSED [ 85%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_redistribute_dtd_after_a_body_error PASSED [ 86%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::test_release_refused_while_a_ptg_taskpool_uses_the_matrix PASSED [ 88%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_version PASSED [ 89%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_build_info_features PASSED [ 90%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_context PASSED [ 92%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_one_context_per_process PASSED [ 93%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_start_and_wait PASSED [ 94%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_taskpool_lifecycle PASSED [ 96%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_context_wait_completes_dtd_taskpools PASSED [ 97%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_free_completes_pending_work PASSED [ 98%]
+../../Users/runner/work/py-parsec/py-parsec/tests/test_runtime.py::test_taskpool_from_address_rejects_null PASSED [100%]
+
+============================== 76 passed in 1.80s ==============================
+##[group]Run cd /tmp
+^[[36;1mcd /tmp^[[0m
+^[[36;1mmpiexec -n 2 python -m pytest -q "$GITHUB_WORKSPACE/tests"^[[0m
+^[[36;1mmpiexec -n 2 python "$GITHUB_WORKSPACE/examples/dtd_gemm.py" -M 200 -N 150 -K 130 -b 32 -c 1 --runs 2 --check^[[0m
+^[[36;1mmpiexec -n 2 python "$GITHUB_WORKSPACE/examples/redistribute.py"^[[0m
+shell: /bin/bash -e {0}
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: yes
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: 1
+  pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+  Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+  PY_PARSEC_TEST_CORES: 1
+##[endgroup]
+^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[33ms^[[0m^[[33ms^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[33ms^[[0m^[[33ms^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[33ms^[[0m^[[33ms^[[0m^[[33ms^[[0m^[[33ms^[[0m^[[31mF^[[0m^[[31mF^[[0m^[[31mF^[[0m^[[31mF^[[0m^[[31mF^[[0m^[[31mF^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[31mF^[[0m^[[31mF^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[31m [ 94%]
+^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[31m [ 94%]
+^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[32m.^[[0m^[[31m                                                                     [100%]^[[0m
+=================================== FAILURES ===================================
+^[[31m^[[1m______________________ test_redistribute_ptg_context_wait ______________________^[[0m
+
+ctx = <py_parsec.Context rank 0/2, 1 cores>
+
+^[[31m                                                                     [100%]^[[0m
+=================================== FAILURES ===================================
+^[[31m^[[1m______________________ test_redistribute_ptg_context_wait ______________________^[[0m
+
+ctx = <py_parsec.Context rank 1/2, 1 cores>
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92mtest_redistribute_ptg_context_wait^[[39;49;00m(ctx):^[[90m^[[39;49;00m
+        src = py_parsec.BlockCyclic(ctx, M, N, ^[[94m8^[[39;49;00m, ^[[94m8^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33msrc^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        dst = py_parsec.BlockCyclic(ctx, M, N, ^[[94m12^[[39;49;00m, ^[[94m6^[[39;49;00m, P=^[[94m1^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33mdst^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        scatter(src, global_matrix())^[[90m^[[39;49;00m
+        tp = redistribute_new(src, dst)^[[90m^[[39;49;00m
+        ctx.add_taskpool(tp)^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+        tp.free()^[[90m^[[39;49;00m
+>       assert_matches(dst, global_matrix())^[[90m^[[39;49;00m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py^[[0m:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = <py_parsec.BlockCyclic 'dst' 50x40 tiles 12x6 float64>
+full = array([[0.000e+00, 1.000e+00, 2.000e+00, ..., 3.700e+01, 3.800e+01,
+        3.900e+01],
+       [4.000e+01, 4.100e+01, ...   1.959e+03],
+       [1.960e+03, 1.961e+03, 1.962e+03, ..., 1.997e+03, 1.998e+03,
+        1.999e+03]], shape=(50, 40))
+tol = {}
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92massert_matches^[[39;49;00m(matrix, full, **tol):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""Check the local tiles of ``matrix`` against the global array ``full``."""^[[39;49;00m^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m, n, tile ^[[95min^[[39;49;00m matrix.local_tiles():^[[90m^[[39;49;00m
+            block = full[m * matrix.mb:(m + ^[[94m1^[[39;49;00m) * matrix.mb, n * matrix.nb:(n + ^[[94m1^[[39;49;00m) * matrix.nb]^[[90m^[[39;49;00m
+>           np.testing.assert_allclose(tile[:block.shape[^[[94m0^[[39;49;00m], :block.shape[^[[94m1^[[39;49;00m]], block,^[[90m^[[39;49;00m
+                                       err_msg=^[[33mf^[[39;49;00m^[[33m"^[[39;49;00m^[[33mtile (^[[39;49;00m^[[33m{^[[39;49;00mm^[[33m}^[[39;49;00m^[[33m, ^[[39;49;00m^[[33m{^[[39;49;00mn^[[33m}^[[39;49;00m^[[33m) of ^[[39;49;00m^[[33m{^[[39;49;00mmatrix.name^[[33m}^[[39;49;00m^[[33m"^[[39;49;00m, **tol)^[[90m^[[39;49;00m
+^[[1m^[[31mE           AssertionError: ^[[0m
+^[[1m^[[31mE           Not equal to tolerance rtol=1e-07, atol=0^[[0m
+^[[1m^[[31mE           tile (0, 2) of dst^[[0m
+^[[1m^[[31mE           Mismatched elements: 46 / 72 (63.9%)^[[0m
+^[[1m^[[31mE           First 5 mismatches are at indices:^[[0m
+^[[1m^[[31mE            [0, 1]: 0.0 (ACTUAL), 13.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [0, 2]: 2.53e-321 (ACTUAL), 14.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [0, 3]: 0.0 (ACTUAL), 15.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 0]: 0.0 (ACTUAL), 52.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 1]: 5.21501750040267e-310 (ACTUAL), 53.0 (DESIRED)^[[0m
+^[[1m^[[31mE           Max absolute difference among violations: 455.^[[0m
+^[[1m^[[31mE           Max relative difference among violations: 1.^[[0m
+^[[1m^[[31mE            ACTUAL: array([[1.200000e+001, 0.000000e+000, 2.529616e-321, 0.000000e+000,^[[0m
+^[[1m^[[31mE                   1.600000e+001, 1.700000e+001],^[[0m
+^[[1m^[[31mE                  [0.000000e+000, 5.215018e-310, 0.000000e+000, 0.000000e+000,...^[[0m
+^[[1m^[[31mE            DESIRED: array([[ 12.,  13.,  14.,  15.,  16.,  17.],^[[0m
+^[[1m^[[31mE                  [ 52.,  53.,  54.,  55.,  56.,  57.],^[[0m
+^[[1m^[[31mE                  [ 92.,  93.,  94.,  95.,  96.,  97.],...^[[0m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/conftest.py^[[0m:66: AssertionError
+^[[31m^[[1m_____________________ test_redistribute_ptg_taskpool_wait ______________________^[[0m
+
+ctx = <py_parsec.Context rank 0/2, 1 cores>
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92mtest_redistribute_ptg_taskpool_wait^[[39;49;00m(ctx):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""parsec_taskpool_wait() on a PTG taskpool, also on a single process."""^[[39;49;00m^[[90m^[[39;49;00m
+        src = py_parsec.BlockCyclic(ctx, M, N, ^[[94m8^[[39;49;00m, ^[[94m8^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33msrc^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        dst = py_parsec.BlockCyclic(ctx, M, N, ^[[94m12^[[39;49;00m, ^[[94m6^[[39;49;00m, P=^[[94m1^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33mdst^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        scatter(src, global_matrix())^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m _ ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(^[[94m2^[[39;49;00m):^[[90m^[[39;49;00m
+            tp = redistribute_new(src, dst)^[[90m^[[39;49;00m
+            ctx.add_taskpool(tp)^[[90m^[[39;49;00m
+            tp.wait()^[[90m^[[39;49;00m
+            tp.free()^[[90m^[[39;49;00m
+>           assert_matches(dst, global_matrix())^[[90m^[[39;49;00m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py^[[0m:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = <py_parsec.BlockCyclic 'dst' 50x40 tiles 12x6 float64>
+full = array([[0.000e+00, 1.000e+00, 2.000e+00, ..., 3.700e+01, 3.800e+01,
+        3.900e+01],
+       [4.000e+01, 4.100e+01, ...   1.959e+03],
+       [1.960e+03, 1.961e+03, 1.962e+03, ..., 1.997e+03, 1.998e+03,
+        1.999e+03]], shape=(50, 40))
+tol = {}
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92massert_matches^[[39;49;00m(matrix, full, **tol):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""Check the local tiles of ``matrix`` against the global array ``full``."""^[[39;49;00m^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m, n, tile ^[[95min^[[39;49;00m matrix.local_tiles():^[[90m^[[39;49;00m
+            block = full[m * matrix.mb:(m + ^[[94m1^[[39;49;00m) * matrix.mb, n * matrix.nb:(n + ^[[94m1^[[39;49;00m) * matrix.nb]^[[90m^[[39;49;00m
+>           np.testing.assert_allclose(tile[:block.shape[^[[94m0^[[39;49;00m], :block.shape[^[[94m1^[[39;49;00m]], block,^[[90m^[[39;49;00m
+                                       err_msg=^[[33mf^[[39;49;00m^[[33m"^[[39;49;00m^[[33mtile (^[[39;49;00m^[[33m{^[[39;49;00mm^[[33m}^[[39;49;00m^[[33m, ^[[39;49;00m^[[33m{^[[39;49;00mn^[[33m}^[[39;49;00m^[[33m) of ^[[39;49;00m^[[33m{^[[39;49;00mmatrix.name^[[33m}^[[39;49;00m^[[33m"^[[39;49;00m, **tol)^[[90m^[[39;49;00m
+^[[1m^[[31mE           AssertionError: ^[[0m
+^[[1m^[[31mE           Not equal to tolerance rtol=1e-07, atol=0^[[0m
+^[[1m^[[31mE           tile (0, 2) of dst^[[0m
+^[[1m^[[31mE           Mismatched elements: 46 / 72 (63.9%)^[[0m
+^[[1m^[[31mE           First 5 mismatches are at indices:^[[0m
+^[[1m^[[31mE            [0, 1]: 0.0 (ACTUAL), 13.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [0, 2]: 0.0 (ACTUAL), 14.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [0, 3]: 2.722886714e-314 (ACTUAL), 15.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 0]: 0.0 (ACTUAL), 52.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 1]: 2.722886714e-314 (ACTUAL), 53.0 (DESIRED)^[[0m
+^[[1m^[[31mE           Max absolute difference among violations: 455.^[[0m
+^[[1m^[[31mE           Max relative difference among violations: 1.^[[0m
+^[[1m^[[31mE            ACTUAL: array([[1.200000e+001, 0.000000e+000, 0.000000e+000, 2.722887e-314,^[[0m
+^[[1m^[[31mE                   1.600000e+001, 1.700000e+001],^[[0m
+^[[1m^[[31mE                  [0.000000e+000, 2.722887e-314, 5.215017e-310, 2.722887e-314,...^[[0m
+^[[1m^[[31mE            DESIRED: array([[ 12.,  13.,  14.,  15.,  16.,  17.],^[[0m
+^[[1m^[[31mE                  [ 52.,  53.,  54.,  55.,  56.,  57.],^[[0m
+^[[1m^[[31mE                  [ 92.,  93.,  94.,  95.,  96.,  97.],...^[[0m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/conftest.py^[[0m:66: AssertionError
+^[[31m^[[1m_______________________ test_redistribute_ptg_submatrix ________________________^[[0m
+
+ctx = <py_parsec.Context rank 0/2, 1 cores>
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92mtest_redistribute_ptg_submatrix^[[39;49;00m(ctx):^[[90m^[[39;49;00m
+        src = py_parsec.BlockCyclic(ctx, M, N, ^[[94m8^[[39;49;00m, ^[[94m8^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33msrc^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        dst = py_parsec.BlockCyclic(ctx, ^[[94m64^[[39;49;00m, ^[[94m64^[[39;49;00m, ^[[94m16^[[39;49;00m, ^[[94m16^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33mdst^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        scatter(src, global_matrix())^[[90m^[[39;49;00m
+        ctx.start()^[[90m^[[39;49;00m
+        tp = redistribute_new(src, dst, ^[[94m20^[[39;49;00m, ^[[94m15^[[39;49;00m, disi_source=^[[94m5^[[39;49;00m, disj_source=^[[94m3^[[39;49;00m, disi_target=^[[94m10^[[39;49;00m, disj_target=^[[94m7^[[39;49;00m)^[[90m^[[39;49;00m
+        ctx.add_taskpool(tp)^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+        tp.free()^[[90m^[[39;49;00m
+        expected = np.zeros((^[[94m64^[[39;49;00m, ^[[94m64^[[39;49;00m))^[[90m^[[39;49;00m
+        expected[^[[94m10^[[39;49;00m:^[[94m30^[[39;49;00m, ^[[94m7^[[39;49;00m:^[[94m22^[[39;49;00m] = global_matrix()[^[[94m5^[[39;49;00m:^[[94m25^[[39;49;00m, ^[[94m3^[[39;49;00m:^[[94m18^[[39;49;00m]^[[90m^[[39;49;00m
+>       assert_matches(dst, expected)^[[90m^[[39;49;00m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py^[[0m:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = <py_parsec.BlockCyclic 'dst' 64x64 tiles 16x16 float64>
+full = array([[0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],
+    ... 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.]], shape=(64, 64))
+tol = {}
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92massert_matches^[[39;49;00m(matrix, full, **tol):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""Check the local tiles of ``matrix`` against the global array ``full``."""^[[39;49;00m^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m, n, tile ^[[95min^[[39;49;00m matrix.local_tiles():^[[90m^[[39;49;00m
+            block = full[m * matrix.mb:(m + ^[[94m1^[[39;49;00m) * matrix.mb, n * matrix.nb:(n + ^[[94m1^[[39;49;00m) * matrix.nb]^[[90m^[[39;49;00m
+>           np.testing.assert_allclose(tile[:block.shape[^[[94m0^[[39;49;00m], :block.shape[^[[94m1^[[39;49;00m]], block,^[[90m^[[39;49;00m
+                                       err_msg=^[[33mf^[[39;49;00m^[[33m"^[[39;49;00m^[[33mtile (^[[39;49;00m^[[33m{^[[39;49;00mm^[[33m}^[[39;49;00m^[[33m, ^[[39;49;00m^[[33m{^[[39;49;00mn^[[33m}^[[39;49;00m^[[33m) of ^[[39;49;00m^[[33m{^[[39;49;00mmatrix.name^[[33m}^[[39;49;00m^[[33m"^[[39;49;00m, **tol)^[[90m^[[39;49;00m
+^[[1m^[[31mE           AssertionError: ^[[0m
+^[[1m^[[31mE           Not equal to tolerance rtol=1e-07, atol=0^[[0m
+^[[1m^[[31mE           tile (0, 0) of dst^[[0m
+^[[1m^[[31mE           Mismatched elements: 22 / 256 (8.59%)^[[0m
+^[[1m^[[31mE           First 5 mismatches are at indices:^[[0m
+^[[1m^[[31mE            [10, 13]: 5e-324 (ACTUAL), 209.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [10, 14]: 5.21501848679406e-310 (ACTUAL), 210.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [10, 15]: 5.2150172870588e-310 (ACTUAL), 211.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [11, 12]: 0.0 (ACTUAL), 248.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [11, 13]: 2.1767409285e-314 (ACTUAL), 249.0 (DESIRED)^[[0m
+^[[1m^[[31mE           Max absolute difference among violations: 411.^[[0m
+^[[1m^[[31mE           Max relative difference among violations: 1.^[[0m
+^[[1m^[[31mE            ACTUAL: array([[0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,^[[0m
+^[[1m^[[31mE                   0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,^[[0m
+^[[1m^[[31mE                   0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,...^[[0m
+^[[1m^[[31mE            DESIRED: array([[  0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,^[[0m
+^[[1m^[[31mE                     0.,   0.,   0.,   0.,   0.],^[[0m
+^[[1m^[[31mE                  [  0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,...^[[0m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/conftest.py^[[0m:66: AssertionError
+^[[31m^[[1m__________________________ test_dtd_then_ptg_then_dtd __________________________^[[0m
+
+ctx = <py_parsec.Context rank 0/2, 1 cores>
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92mtest_redistribute_ptg_context_wait^[[39;49;00m(ctx):^[[90m^[[39;49;00m
+        src = py_parsec.BlockCyclic(ctx, M, N, ^[[94m8^[[39;49;00m, ^[[94m8^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33msrc^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        dst = py_parsec.BlockCyclic(ctx, M, N, ^[[94m12^[[39;49;00m, ^[[94m6^[[39;49;00m, P=^[[94m1^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33mdst^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        scatter(src, global_matrix())^[[90m^[[39;49;00m
+        tp = redistribute_new(src, dst)^[[90m^[[39;49;00m
+        ctx.add_taskpool(tp)^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+        tp.free()^[[90m^[[39;49;00m
+>       assert_matches(dst, global_matrix())^[[90m^[[39;49;00m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py^[[0m:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = <py_parsec.BlockCyclic 'dst' 50x40 tiles 12x6 float64>
+full = array([[0.000e+00, 1.000e+00, 2.000e+00, ..., 3.700e+01, 3.800e+01,
+        3.900e+01],
+       [4.000e+01, 4.100e+01, ...   1.959e+03],
+       [1.960e+03, 1.961e+03, 1.962e+03, ..., 1.997e+03, 1.998e+03,
+        1.999e+03]], shape=(50, 40))
+tol = {}
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92massert_matches^[[39;49;00m(matrix, full, **tol):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""Check the local tiles of ``matrix`` against the global array ``full``."""^[[39;49;00m^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m, n, tile ^[[95min^[[39;49;00m matrix.local_tiles():^[[90m^[[39;49;00m
+            block = full[m * matrix.mb:(m + ^[[94m1^[[39;49;00m) * matrix.mb, n * matrix.nb:(n + ^[[94m1^[[39;49;00m) * matrix.nb]^[[90m^[[39;49;00m
+>           np.testing.assert_allclose(tile[:block.shape[^[[94m0^[[39;49;00m], :block.shape[^[[94m1^[[39;49;00m]], block,^[[90m^[[39;49;00m
+                                       err_msg=^[[33mf^[[39;49;00m^[[33m"^[[39;49;00m^[[33mtile (^[[39;49;00m^[[33m{^[[39;49;00mm^[[33m}^[[39;49;00m^[[33m, ^[[39;49;00m^[[33m{^[[39;49;00mn^[[33m}^[[39;49;00m^[[33m) of ^[[39;49;00m^[[33m{^[[39;49;00mmatrix.name^[[33m}^[[39;49;00m^[[33m"^[[39;49;00m, **tol)^[[90m^[[39;49;00m
+^[[1m^[[31mE           AssertionError: ^[[0m
+^[[1m^[[31mE           Not equal to tolerance rtol=1e-07, atol=0^[[0m
+^[[1m^[[31mE           tile (0, 1) of dst^[[0m
+^[[1m^[[31mE           Mismatched elements: 22 / 72 (30.6%)^[[0m
+^[[1m^[[31mE           First 5 mismatches are at indices:^[[0m
+^[[1m^[[31mE            [0, 1]: 0.0 (ACTUAL), 7.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 0]: 0.0 (ACTUAL), 46.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 1]: 2.1689897856e-314 (ACTUAL), 47.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [2, 0]: 2.5661161275356e-310 (ACTUAL), 86.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [2, 1]: 5e-324 (ACTUAL), 87.0 (DESIRED)^[[0m
+^[[1m^[[31mE           Max absolute difference among violations: 447.^[[0m
+^[[1m^[[31mE           Max relative difference among violations: 1.^[[0m
+^[[1m^[[31mE            ACTUAL: array([[6.000000e+000, 0.000000e+000, 8.000000e+000, 9.000000e+000,^[[0m
+^[[1m^[[31mE                   1.000000e+001, 1.100000e+001],^[[0m
+^[[1m^[[31mE                  [0.000000e+000, 2.168990e-314, 4.800000e+001, 4.900000e+001,...^[[0m
+^[[1m^[[31mE            DESIRED: array([[  6.,   7.,   8.,   9.,  10.,  11.],^[[0m
+^[[1m^[[31mE                  [ 46.,  47.,  48.,  49.,  50.,  51.],^[[0m
+^[[1m^[[31mE                  [ 86.,  87.,  88.,  89.,  90.,  91.],...^[[0m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/conftest.py^[[0m:66: AssertionError
+^[[31m^[[1m_____________________ test_redistribute_ptg_taskpool_wait ______________________^[[0m
+
+ctx = <py_parsec.Context rank 1/2, 1 cores>
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92mtest_redistribute_ptg_taskpool_wait^[[39;49;00m(ctx):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""parsec_taskpool_wait() on a PTG taskpool, also on a single process."""^[[39;49;00m^[[90m^[[39;49;00m
+        src = py_parsec.BlockCyclic(ctx, M, N, ^[[94m8^[[39;49;00m, ^[[94m8^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33msrc^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        dst = py_parsec.BlockCyclic(ctx, M, N, ^[[94m12^[[39;49;00m, ^[[94m6^[[39;49;00m, P=^[[94m1^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33mdst^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        scatter(src, global_matrix())^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m _ ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(^[[94m2^[[39;49;00m):^[[90m^[[39;49;00m
+            tp = redistribute_new(src, dst)^[[90m^[[39;49;00m
+            ctx.add_taskpool(tp)^[[90m^[[39;49;00m
+            tp.wait()^[[90m^[[39;49;00m
+            tp.free()^[[90m^[[39;49;00m
+>           assert_matches(dst, global_matrix())^[[90m^[[39;49;00m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py^[[0m:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = <py_parsec.BlockCyclic 'dst' 50x40 tiles 12x6 float64>
+full = array([[0.000e+00, 1.000e+00, 2.000e+00, ..., 3.700e+01, 3.800e+01,
+        3.900e+01],
+       [4.000e+01, 4.100e+01, ...   1.959e+03],
+       [1.960e+03, 1.961e+03, 1.962e+03, ..., 1.997e+03, 1.998e+03,
+        1.999e+03]], shape=(50, 40))
+tol = {}
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92mtest_dtd_then_ptg_then_dtd^[[39;49;00m(ctx):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""DTD writes src, a PTG taskpool copies it to dst, DTD scales dst."""^[[39;49;00m^[[90m^[[39;49;00m
+        src = py_parsec.BlockCyclic(ctx, M, N, ^[[94m8^[[39;49;00m, ^[[94m8^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33msrc^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        dst = py_parsec.BlockCyclic(ctx, M, N, ^[[94m10^[[39;49;00m, ^[[94m10^[[39;49;00m, P=^[[94m1^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33mdst^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        fill = dtd.Taskpool()^[[90m^[[39;49;00m
+        ctx.add_taskpool(fill)^[[90m^[[39;49;00m
+        init = fill.task_class(^[[33m"^[[39;49;00m^[[33minit^[[39;49;00m^[[33m"^[[39;49;00m, dtd.Data(dtd.OUTPUT | dtd.AFFINITY, src), dtd.Value(^[[33m"^[[39;49;00m^[[33mi^[[39;49;00m^[[33m"^[[39;49;00m), dtd.Value(^[[33m"^[[39;49;00m^[[33mi^[[39;49;00m^[[33m"^[[39;49;00m))^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        ^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92minit_body^[[39;49;00m(tile, m, n):^[[90m^[[39;49;00m
+            rows = np.arange(m * ^[[94m8^[[39;49;00m, m * ^[[94m8^[[39;49;00m + ^[[94m8^[[39;49;00m)[:, ^[[94mNone^[[39;49;00m]^[[90m^[[39;49;00m
+            cols = np.arange(n * ^[[94m8^[[39;49;00m, n * ^[[94m8^[[39;49;00m + ^[[94m8^[[39;49;00m)[^[[94mNone^[[39;49;00m, :]^[[90m^[[39;49;00m
+            tile[:] = rows * N + cols^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        init.add_chore(py_parsec.DEV_CPU, init_body)^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(src.mt):^[[90m^[[39;49;00m
+            ^[[94mfor^[[39;49;00m n ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(src.nt):^[[90m^[[39;49;00m
+                fill.insert_task(init, (src, m, n), m, n)^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        copy = redistribute_new(src, dst)^[[90m^[[39;49;00m
+        ctx.add_taskpool(copy)^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        scale = dtd.Taskpool()^[[90m^[[39;49;00m
+        ctx.add_taskpool(scale)^[[90m^[[39;49;00m
+        twice = scale.task_class(^[[33m"^[[39;49;00m^[[33mtwice^[[39;49;00m^[[33m"^[[39;49;00m, dtd.Data(dtd.INOUT | dtd.AFFINITY, dst))^[[90m^[[39;49;00m
+        twice.add_chore(py_parsec.DEV_CPU, ^[[94mlambda^[[39;49;00m tile: tile.^[[92m__imul__^[[39;49;00m(^[[94m2^[[39;49;00m))^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(dst.mt):^[[90m^[[39;49;00m
+            ^[[94mfor^[[39;49;00m n ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(dst.nt):^[[90m^[[39;49;00m
+                scale.insert_task(twice, (dst, m, n))^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m t ^[[95min^[[39;49;00m (fill, copy, scale):^[[90m^[[39;49;00m
+            t.free()^[[90m^[[39;49;00m
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92massert_matches^[[39;49;00m(matrix, full, **tol):^[[90m^[[39;49;00m
+>       assert_matches(dst, ^[[94m2^[[39;49;00m * global_matrix())^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""Check the local tiles of ``matrix`` against the global array ``full``."""^[[39;49;00m^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m, n, tile ^[[95min^[[39;49;00m matrix.local_tiles():^[[90m^[[39;49;00m
+            block = full[m * matrix.mb:(m + ^[[94m1^[[39;49;00m) * matrix.mb, n * matrix.nb:(n + ^[[94m1^[[39;49;00m) * matrix.nb]^[[90m^[[39;49;00m
+>           np.testing.assert_allclose(tile[:block.shape[^[[94m0^[[39;49;00m], :block.shape[^[[94m1^[[39;49;00m]], block,^[[90m^[[39;49;00m
+                                       err_msg=^[[33mf^[[39;49;00m^[[33m"^[[39;49;00m^[[33mtile (^[[39;49;00m^[[33m{^[[39;49;00mm^[[33m}^[[39;49;00m^[[33m, ^[[39;49;00m^[[33m{^[[39;49;00mn^[[33m}^[[39;49;00m^[[33m) of ^[[39;49;00m^[[33m{^[[39;49;00mmatrix.name^[[33m}^[[39;49;00m^[[33m"^[[39;49;00m, **tol)^[[90m^[[39;49;00m
+
+^[[1m^[[31mE           AssertionError: ^[[0m
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py^[[0m:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+^[[1m^[[31mE           Not equal to tolerance rtol=1e-07, atol=0^[[0m
+
+matrix = <py_parsec.BlockCyclic 'dst' 50x40 tiles 10x10 float64>
+full = array([[0.000e+00, 2.000e+00, 4.000e+00, ..., 7.400e+01, 7.600e+01,
+        7.800e+01],
+       [8.000e+01, 8.200e+01, ...   3.918e+03],
+       [3.920e+03, 3.922e+03, 3.924e+03, ..., 3.994e+03, 3.996e+03,
+        3.998e+03]], shape=(50, 40))
+tol = {}
+
+^[[1m^[[31mE           tile (0, 1) of dst^[[0m
+^[[1m^[[31mE           Mismatched elements: 22 / 72 (30.6%)^[[0m
+^[[1m^[[31mE           First 5 mismatches are at indices:^[[0m
+^[[1m^[[31mE            [0, 1]: 0.0 (ACTUAL), 7.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 0]: 0.0 (ACTUAL), 46.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 1]: 2.1689897856e-314 (ACTUAL), 47.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [2, 0]: 2.5661161249317e-310 (ACTUAL), 86.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [2, 1]: 5e-324 (ACTUAL), 87.0 (DESIRED)^[[0m
+^[[1m^[[31mE           Max absolute difference among violations: 447.^[[0m
+^[[1m^[[31mE           Max relative difference among violations: 1.^[[0m
+^[[1m^[[31mE            ACTUAL: array([[6.000000e+000, 0.000000e+000, 8.000000e+000, 9.000000e+000,^[[0m
+^[[1m^[[31mE                   1.000000e+001, 1.100000e+001],^[[0m
+^[[1m^[[31mE                  [0.000000e+000, 2.168990e-314, 4.800000e+001, 4.900000e+001,...^[[0m
+^[[1m^[[31mE            DESIRED: array([[  6.,   7.,   8.,   9.,  10.,  11.],^[[0m
+^[[1m^[[31mE                  [ 46.,  47.,  48.,  49.,  50.,  51.],^[[0m
+^[[1m^[[31mE                  [ 86.,  87.,  88.,  89.,  90.,  91.],...^[[0m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/conftest.py^[[0m:66: AssertionError
+^[[31m^[[1m_______________________ test_redistribute_ptg_submatrix ________________________^[[0m
+
+ctx = <py_parsec.Context rank 1/2, 1 cores>
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92massert_matches^[[39;49;00m(matrix, full, **tol):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""Check the local tiles of ``matrix`` against the global array ``full``."""^[[39;49;00m^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m, n, tile ^[[95min^[[39;49;00m matrix.local_tiles():^[[90m^[[39;49;00m
+            block = full[m * matrix.mb:(m + ^[[94m1^[[39;49;00m) * matrix.mb, n * matrix.nb:(n + ^[[94m1^[[39;49;00m) * matrix.nb]^[[90m^[[39;49;00m
+>           np.testing.assert_allclose(tile[:block.shape[^[[94m0^[[39;49;00m], :block.shape[^[[94m1^[[39;49;00m]], block,^[[90m^[[39;49;00m
+                                       err_msg=^[[33mf^[[39;49;00m^[[33m"^[[39;49;00m^[[33mtile (^[[39;49;00m^[[33m{^[[39;49;00mm^[[33m}^[[39;49;00m^[[33m, ^[[39;49;00m^[[33m{^[[39;49;00mn^[[33m}^[[39;49;00m^[[33m) of ^[[39;49;00m^[[33m{^[[39;49;00mmatrix.name^[[33m}^[[39;49;00m^[[33m"^[[39;49;00m, **tol)^[[90m^[[39;49;00m
+^[[1m^[[31mE           AssertionError: ^[[0m
+^[[1m^[[31mE           Not equal to tolerance rtol=1e-07, atol=0^[[0m
+^[[1m^[[31mE           tile (0, 0) of dst^[[0m
+^[[1m^[[31mE           Mismatched elements: 18 / 100 (18%)^[[0m
+^[[1m^[[31mE           First 5 mismatches are at indices:^[[0m
+^[[1m^[[31mE            [0, 9]: 5.69e-321 (ACTUAL), 18.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 8]: 0.0 (ACTUAL), 96.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 9]: 0.0 (ACTUAL), 98.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [2, 8]: 4.245028019e-314 (ACTUAL), 176.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [2, 9]: 0.0 (ACTUAL), 178.0 (DESIRED)^[[0m
+^[[1m^[[31mE           Max absolute difference among violations: 738.^[[0m
+^[[1m^[[31mE           Max relative difference among violations: 1.^[[0m
+^[[1m^[[31mE            ACTUAL: array([[0.000000e+000, 2.000000e+000, 4.000000e+000, 6.000000e+000,^[[0m
+^[[1m^[[31mE                   8.000000e+000, 1.000000e+001, 1.200000e+001, 1.400000e+001,^[[0m
+^[[1m^[[31mE                   1.600000e+001, 5.691636e-321],...^[[0m
+^[[1m^[[31mE            DESIRED: array([[  0.,   2.,   4.,   6.,   8.,  10.,  12.,  14.,  16.,  18.],^[[0m
+^[[1m^[[31mE                  [ 80.,  82.,  84.,  86.,  88.,  90.,  92.,  94.,  96.,  98.],^[[0m
+^[[1m^[[31mE                  [160., 162., 164., 166., 168., 170., 172., 174., 176., 178.],...^[[0m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/conftest.py^[[0m:66: AssertionError
+^[[36m^[[1m=========================== short test summary info ============================^[[0m
+^[[31mFAILED^[[0m ../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::^[[1mtest_redistribute_ptg_context_wait^[[0m - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+tile (0, 2) of dst
+Mismatched elements: 46 / 72 (63.9%)
+First 5 mismatches are at indices:
+ [0, 1]: 0.0 (ACTUAL), 13.0 (DESIRED)
+ [0, 2]: 2.53e-321 (ACTUAL), 14.0 (DESIRED)
+ [0, 3]: 0.0 (ACTUAL), 15.0 (DESIRED)
+ [1, 0]: 0.0 (ACTUAL), 52.0 (DESIRED)
+ [1, 1]: 5.21501750040267e-310 (ACTUAL), 53.0 (DESIRED)
+Max absolute difference among violations: 455.
+Max relative difference among violations: 1.
+ ACTUAL: array([[1.200000e+001, 0.000000e+000, 2.529616e-321, 0.000000e+000,
+        1.600000e+001, 1.700000e+001],
+       [0.000000e+000, 5.215018e-310, 0.000000e+000, 0.000000e+000,...
+ DESIRED: array([[ 12.,  13.,  14.,  15.,  16.,  17.],
+       [ 52.,  53.,  54.,  55.,  56.,  57.],
+       [ 92.,  93.,  94.,  95.,  96.,  97.],...
+^[[31mFAILED^[[0m ../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::^[[1mtest_redistribute_ptg_taskpool_wait^[[0m - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+tile (0, 2) of dst
+Mismatched elements: 46 / 72 (63.9%)
+First 5 mismatches are at indices:
+ [0, 1]: 0.0 (ACTUAL), 13.0 (DESIRED)
+ [0, 2]: 0.0 (ACTUAL), 14.0 (DESIRED)
+ [0, 3]: 2.722886714e-314 (ACTUAL), 15.0 (DESIRED)
+ [1, 0]: 0.0 (ACTUAL), 52.0 (DESIRED)
+ [1, 1]: 2.722886714e-314 (ACTUAL), 53.0 (DESIRED)
+Max absolute difference among violations: 455.
+Max relative difference among violations: 1.
+ ACTUAL: array([[1.200000e+001, 0.000000e+000, 0.000000e+000, 2.722887e-314,
+        1.600000e+001, 1.700000e+001],
+       [0.000000e+000, 2.722887e-314, 5.215017e-310, 2.722887e-314,...
+ DESIRED: array([[ 12.,  13.,  14.,  15.,  16.,  17.],
+       [ 52.,  53.,  54.,  55.,  56.,  57.],
+       [ 92.,  93.,  94.,  95.,  96.,  97.],...
+^[[31mFAILED^[[0m ../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::^[[1mtest_redistribute_ptg_submatrix^[[0m - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+tile (0, 0) of dst
+Mismatched elements: 22 / 256 (8.59%)
+First 5 mismatches are at indices:
+ [10, 13]: 5e-324 (ACTUAL), 209.0 (DESIRED)
+ [10, 14]: 5.21501848679406e-310 (ACTUAL), 210.0 (DESIRED)
+ [10, 15]: 5.2150172870588e-310 (ACTUAL), 211.0 (DESIRED)
+ [11, 12]: 0.0 (ACTUAL), 248.0 (DESIRED)
+ [11, 13]: 2.1767409285e-314 (ACTUAL), 249.0 (DESIRED)
+Max absolute difference among violations: 411.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,
+        0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,
+        0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,...
+ DESIRED: array([[  0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,
+          0.,   0.,   0.,   0.,   0.],
+       [  0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,...
+^[[31mFAILED^[[0m ../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::^[[1mtest_dtd_then_ptg_then_dtd^[[0m - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+tile (0, 0) of dst
+Mismatched elements: 18 / 100 (18%)
+First 5 mismatches are at indices:
+ [0, 9]: 5.69e-321 (ACTUAL), 18.0 (DESIRED)
+ [1, 8]: 0.0 (ACTUAL), 96.0 (DESIRED)
+ [1, 9]: 0.0 (ACTUAL), 98.0 (DESIRED)
+ [2, 8]: 4.245028019e-314 (ACTUAL), 176.0 (DESIRED)
+ [2, 9]: 0.0 (ACTUAL), 178.0 (DESIRED)
+Max absolute difference among violations: 738.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0.000000e+000, 2.000000e+000, 4.000000e+000, 6.000000e+000,
+        8.000000e+000, 1.000000e+001, 1.200000e+001, 1.400000e+001,
+        1.600000e+001, 5.691636e-321],...
+ DESIRED: array([[  0.,   2.,   4.,   6.,   8.,  10.,  12.,  14.,  16.,  18.],
+       [ 80.,  82.,  84.,  86.,  88.,  90.,  92.,  94.,  96.,  98.],
+       [160., 162., 164., 166., 168., 170., 172., 174., 176., 178.],...
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92mtest_redistribute_ptg_submatrix^[[39;49;00m(ctx):^[[90m^[[39;49;00m
+        src = py_parsec.BlockCyclic(ctx, M, N, ^[[94m8^[[39;49;00m, ^[[94m8^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33msrc^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        dst = py_parsec.BlockCyclic(ctx, ^[[94m64^[[39;49;00m, ^[[94m64^[[39;49;00m, ^[[94m16^[[39;49;00m, ^[[94m16^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33mdst^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        scatter(src, global_matrix())^[[90m^[[39;49;00m
+        ctx.start()^[[90m^[[39;49;00m
+        tp = redistribute_new(src, dst, ^[[94m20^[[39;49;00m, ^[[94m15^[[39;49;00m, disi_source=^[[94m5^[[39;49;00m, disj_source=^[[94m3^[[39;49;00m, disi_target=^[[94m10^[[39;49;00m, disj_target=^[[94m7^[[39;49;00m)^[[90m^[[39;49;00m
+        ctx.add_taskpool(tp)^[[90m^[[39;49;00m
+^[[31m^[[31m^[[1m4 failed^[[0m, ^[[32m68 passed^[[0m, ^[[33m4 skipped^[[0m^[[31m in 0.43s^[[0m^[[0m
+        ctx.wait()^[[90m^[[39;49;00m
+        tp.free()^[[90m^[[39;49;00m
+        expected = np.zeros((^[[94m64^[[39;49;00m, ^[[94m64^[[39;49;00m))^[[90m^[[39;49;00m
+        expected[^[[94m10^[[39;49;00m:^[[94m30^[[39;49;00m, ^[[94m7^[[39;49;00m:^[[94m22^[[39;49;00m] = global_matrix()[^[[94m5^[[39;49;00m:^[[94m25^[[39;49;00m, ^[[94m3^[[39;49;00m:^[[94m18^[[39;49;00m]^[[90m^[[39;49;00m
+>       assert_matches(dst, expected)^[[90m^[[39;49;00m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py^[[0m:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = <py_parsec.BlockCyclic 'dst' 64x64 tiles 16x16 float64>
+full = array([[0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],
+    ... 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.],
+       [0., 0., 0., ..., 0., 0., 0.]], shape=(64, 64))
+tol = {}
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92massert_matches^[[39;49;00m(matrix, full, **tol):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""Check the local tiles of ``matrix`` against the global array ``full``."""^[[39;49;00m^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m, n, tile ^[[95min^[[39;49;00m matrix.local_tiles():^[[90m^[[39;49;00m
+            block = full[m * matrix.mb:(m + ^[[94m1^[[39;49;00m) * matrix.mb, n * matrix.nb:(n + ^[[94m1^[[39;49;00m) * matrix.nb]^[[90m^[[39;49;00m
+>           np.testing.assert_allclose(tile[:block.shape[^[[94m0^[[39;49;00m], :block.shape[^[[94m1^[[39;49;00m]], block,^[[90m^[[39;49;00m
+                                       err_msg=^[[33mf^[[39;49;00m^[[33m"^[[39;49;00m^[[33mtile (^[[39;49;00m^[[33m{^[[39;49;00mm^[[33m}^[[39;49;00m^[[33m, ^[[39;49;00m^[[33m{^[[39;49;00mn^[[33m}^[[39;49;00m^[[33m) of ^[[39;49;00m^[[33m{^[[39;49;00mmatrix.name^[[33m}^[[39;49;00m^[[33m"^[[39;49;00m, **tol)^[[90m^[[39;49;00m
+^[[1m^[[31mE           AssertionError: ^[[0m
+^[[1m^[[31mE           Not equal to tolerance rtol=1e-07, atol=0^[[0m
+^[[1m^[[31mE           tile (0, 1) of dst^[[0m
+^[[1m^[[31mE           Mismatched elements: 10 / 256 (3.91%)^[[0m
+^[[1m^[[31mE           First 5 mismatches are at indices:^[[0m
+^[[1m^[[31mE            [10, 5]: 5.2150192399584e-310 (ACTUAL), 217.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [11, 4]: 0.0 (ACTUAL), 256.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [11, 5]: 7.4e-323 (ACTUAL), 257.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [12, 4]: 5.2150197581578e-310 (ACTUAL), 296.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [12, 5]: 5.21501981793814e-310 (ACTUAL), 297.0 (DESIRED)^[[0m
+^[[1m^[[31mE           Max absolute difference among violations: 417.^[[0m
+^[[1m^[[31mE           Max relative difference among violations: 1.^[[0m
+^[[1m^[[31mE            ACTUAL: array([[0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,^[[0m
+^[[1m^[[31mE                   0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,^[[0m
+^[[1m^[[31mE                   0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,...^[[0m
+^[[1m^[[31mE            DESIRED: array([[  0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,^[[0m
+^[[1m^[[31mE                     0.,   0.,   0.,   0.,   0.],^[[0m
+^[[1m^[[31mE                  [  0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,...^[[0m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/conftest.py^[[0m:66: AssertionError
+^[[31m^[[1m__________________________ test_dtd_then_ptg_then_dtd __________________________^[[0m
+
+ctx = <py_parsec.Context rank 1/2, 1 cores>
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92mtest_dtd_then_ptg_then_dtd^[[39;49;00m(ctx):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""DTD writes src, a PTG taskpool copies it to dst, DTD scales dst."""^[[39;49;00m^[[90m^[[39;49;00m
+        src = py_parsec.BlockCyclic(ctx, M, N, ^[[94m8^[[39;49;00m, ^[[94m8^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33msrc^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+        dst = py_parsec.BlockCyclic(ctx, M, N, ^[[94m10^[[39;49;00m, ^[[94m10^[[39;49;00m, P=^[[94m1^[[39;49;00m, name=^[[33m"^[[39;49;00m^[[33mdst^[[39;49;00m^[[33m"^[[39;49;00m)^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        fill = dtd.Taskpool()^[[90m^[[39;49;00m
+        ctx.add_taskpool(fill)^[[90m^[[39;49;00m
+        init = fill.task_class(^[[33m"^[[39;49;00m^[[33minit^[[39;49;00m^[[33m"^[[39;49;00m, dtd.Data(dtd.OUTPUT | dtd.AFFINITY, src), dtd.Value(^[[33m"^[[39;49;00m^[[33mi^[[39;49;00m^[[33m"^[[39;49;00m), dtd.Value(^[[33m"^[[39;49;00m^[[33mi^[[39;49;00m^[[33m"^[[39;49;00m))^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        ^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92minit_body^[[39;49;00m(tile, m, n):^[[90m^[[39;49;00m
+            rows = np.arange(m * ^[[94m8^[[39;49;00m, m * ^[[94m8^[[39;49;00m + ^[[94m8^[[39;49;00m)[:, ^[[94mNone^[[39;49;00m]^[[90m^[[39;49;00m
+            cols = np.arange(n * ^[[94m8^[[39;49;00m, n * ^[[94m8^[[39;49;00m + ^[[94m8^[[39;49;00m)[^[[94mNone^[[39;49;00m, :]^[[90m^[[39;49;00m
+            tile[:] = rows * N + cols^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        init.add_chore(py_parsec.DEV_CPU, init_body)^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(src.mt):^[[90m^[[39;49;00m
+            ^[[94mfor^[[39;49;00m n ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(src.nt):^[[90m^[[39;49;00m
+                fill.insert_task(init, (src, m, n), m, n)^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        copy = redistribute_new(src, dst)^[[90m^[[39;49;00m
+        ctx.add_taskpool(copy)^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+    ^[[90m^[[39;49;00m
+        scale = dtd.Taskpool()^[[90m^[[39;49;00m
+        ctx.add_taskpool(scale)^[[90m^[[39;49;00m
+        twice = scale.task_class(^[[33m"^[[39;49;00m^[[33mtwice^[[39;49;00m^[[33m"^[[39;49;00m, dtd.Data(dtd.INOUT | dtd.AFFINITY, dst))^[[90m^[[39;49;00m
+        twice.add_chore(py_parsec.DEV_CPU, ^[[94mlambda^[[39;49;00m tile: tile.^[[92m__imul__^[[39;49;00m(^[[94m2^[[39;49;00m))^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(dst.mt):^[[90m^[[39;49;00m
+            ^[[94mfor^[[39;49;00m n ^[[95min^[[39;49;00m ^[[96mrange^[[39;49;00m(dst.nt):^[[90m^[[39;49;00m
+                scale.insert_task(twice, (dst, m, n))^[[90m^[[39;49;00m
+        ctx.wait()^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m t ^[[95min^[[39;49;00m (fill, copy, scale):^[[90m^[[39;49;00m
+            t.free()^[[90m^[[39;49;00m
+>       assert_matches(dst, ^[[94m2^[[39;49;00m * global_matrix())^[[90m^[[39;49;00m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py^[[0m:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+matrix = <py_parsec.BlockCyclic 'dst' 50x40 tiles 10x10 float64>
+full = array([[0.000e+00, 2.000e+00, 4.000e+00, ..., 7.400e+01, 7.600e+01,
+        7.800e+01],
+       [8.000e+01, 8.200e+01, ...   3.918e+03],
+       [3.920e+03, 3.922e+03, 3.924e+03, ..., 3.994e+03, 3.996e+03,
+        3.998e+03]], shape=(50, 40))
+tol = {}
+
+    ^[[0m^[[94mdef^[[39;49;00m^[[90m ^[[39;49;00m^[[92massert_matches^[[39;49;00m(matrix, full, **tol):^[[90m^[[39;49;00m
+    ^[[90m    ^[[39;49;00m^[[33m"""Check the local tiles of ``matrix`` against the global array ``full``."""^[[39;49;00m^[[90m^[[39;49;00m
+        ^[[94mfor^[[39;49;00m m, n, tile ^[[95min^[[39;49;00m matrix.local_tiles():^[[90m^[[39;49;00m
+            block = full[m * matrix.mb:(m + ^[[94m1^[[39;49;00m) * matrix.mb, n * matrix.nb:(n + ^[[94m1^[[39;49;00m) * matrix.nb]^[[90m^[[39;49;00m
+>           np.testing.assert_allclose(tile[:block.shape[^[[94m0^[[39;49;00m], :block.shape[^[[94m1^[[39;49;00m]], block,^[[90m^[[39;49;00m
+                                       err_msg=^[[33mf^[[39;49;00m^[[33m"^[[39;49;00m^[[33mtile (^[[39;49;00m^[[33m{^[[39;49;00mm^[[33m}^[[39;49;00m^[[33m, ^[[39;49;00m^[[33m{^[[39;49;00mn^[[33m}^[[39;49;00m^[[33m) of ^[[39;49;00m^[[33m{^[[39;49;00mmatrix.name^[[33m}^[[39;49;00m^[[33m"^[[39;49;00m, **tol)^[[90m^[[39;49;00m
+^[[1m^[[31mE           AssertionError: ^[[0m
+^[[1m^[[31mE           Not equal to tolerance rtol=1e-07, atol=0^[[0m
+^[[1m^[[31mE           tile (0, 1) of dst^[[0m
+^[[1m^[[31mE           Mismatched elements: 38 / 100 (38%)^[[0m
+^[[1m^[[31mE           First 5 mismatches are at indices:^[[0m
+^[[1m^[[31mE            [0, 7]: 0.0 (ACTUAL), 34.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [0, 8]: 4.333325876e-314 (ACTUAL), 36.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [0, 9]: 1344.0 (ACTUAL), 38.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 6]: 0.0 (ACTUAL), 112.0 (DESIRED)^[[0m
+^[[1m^[[31mE            [1, 7]: 4.337979571e-314 (ACTUAL), 114.0 (DESIRED)^[[0m
+^[[1m^[[31mE           Max absolute difference among violations: 1306.^[[0m
+^[[1m^[[31mE           Max relative difference among violations: 34.36842105^[[0m
+^[[1m^[[31mE            ACTUAL: array([[2.000000e+001, 2.200000e+001, 2.400000e+001, 2.600000e+001,^[[0m
+^[[1m^[[31mE                   2.800000e+001, 3.000000e+001, 3.200000e+001, 0.000000e+000,^[[0m
+^[[1m^[[31mE                   4.333326e-314, 1.344000e+003],...^[[0m
+^[[1m^[[31mE            DESIRED: array([[ 20.,  22.,  24.,  26.,  28.,  30.,  32.,  34.,  36.,  38.],^[[0m
+^[[1m^[[31mE                  [100., 102., 104., 106., 108., 110., 112., 114., 116., 118.],^[[0m
+^[[1m^[[31mE                  [180., 182., 184., 186., 188., 190., 192., 194., 196., 198.],...^[[0m
+
+^[[1m^[[31m/Users/runner/work/py-parsec/py-parsec/tests/conftest.py^[[0m:66: AssertionError
+^[[36m^[[1m=========================== short test summary info ============================^[[0m
+^[[31mFAILED^[[0m ../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::^[[1mtest_redistribute_ptg_context_wait^[[0m - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+tile (0, 1) of dst
+Mismatched elements: 22 / 72 (30.6%)
+First 5 mismatches are at indices:
+ [0, 1]: 0.0 (ACTUAL), 7.0 (DESIRED)
+ [1, 0]: 0.0 (ACTUAL), 46.0 (DESIRED)
+ [1, 1]: 2.1689897856e-314 (ACTUAL), 47.0 (DESIRED)
+ [2, 0]: 2.5661161275356e-310 (ACTUAL), 86.0 (DESIRED)
+ [2, 1]: 5e-324 (ACTUAL), 87.0 (DESIRED)
+Max absolute difference among violations: 447.
+Max relative difference among violations: 1.
+ ACTUAL: array([[6.000000e+000, 0.000000e+000, 8.000000e+000, 9.000000e+000,
+        1.000000e+001, 1.100000e+001],
+       [0.000000e+000, 2.168990e-314, 4.800000e+001, 4.900000e+001,...
+ DESIRED: array([[  6.,   7.,   8.,   9.,  10.,  11.],
+       [ 46.,  47.,  48.,  49.,  50.,  51.],
+       [ 86.,  87.,  88.,  89.,  90.,  91.],...
+^[[31mFAILED^[[0m ../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::^[[1mtest_redistribute_ptg_taskpool_wait^[[0m - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+tile (0, 1) of dst
+Mismatched elements: 22 / 72 (30.6%)
+First 5 mismatches are at indices:
+ [0, 1]: 0.0 (ACTUAL), 7.0 (DESIRED)
+ [1, 0]: 0.0 (ACTUAL), 46.0 (DESIRED)
+ [1, 1]: 2.1689897856e-314 (ACTUAL), 47.0 (DESIRED)
+ [2, 0]: 2.5661161249317e-310 (ACTUAL), 86.0 (DESIRED)
+ [2, 1]: 5e-324 (ACTUAL), 87.0 (DESIRED)
+Max absolute difference among violations: 447.
+Max relative difference among violations: 1.
+ ACTUAL: array([[6.000000e+000, 0.000000e+000, 8.000000e+000, 9.000000e+000,
+        1.000000e+001, 1.100000e+001],
+       [0.000000e+000, 2.168990e-314, 4.800000e+001, 4.900000e+001,...
+ DESIRED: array([[  6.,   7.,   8.,   9.,  10.,  11.],
+       [ 46.,  47.,  48.,  49.,  50.,  51.],
+       [ 86.,  87.,  88.,  89.,  90.,  91.],...
+^[[31mFAILED^[[0m ../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::^[[1mtest_redistribute_ptg_submatrix^[[0m - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+tile (0, 1) of dst
+Mismatched elements: 10 / 256 (3.91%)
+First 5 mismatches are at indices:
+ [10, 5]: 5.2150192399584e-310 (ACTUAL), 217.0 (DESIRED)
+ [11, 4]: 0.0 (ACTUAL), 256.0 (DESIRED)
+ [11, 5]: 7.4e-323 (ACTUAL), 257.0 (DESIRED)
+ [12, 4]: 5.2150197581578e-310 (ACTUAL), 296.0 (DESIRED)
+ [12, 5]: 5.21501981793814e-310 (ACTUAL), 297.0 (DESIRED)
+Max absolute difference among violations: 417.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,
+        0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,
+        0.000000e+000, 0.000000e+000, 0.000000e+000, 0.000000e+000,...
+ DESIRED: array([[  0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,
+          0.,   0.,   0.,   0.,   0.],
+       [  0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,   0.,...
+^[[31mFAILED^[[0m ../../Users/runner/work/py-parsec/py-parsec/tests/test_redistribute.py::^[[1mtest_dtd_then_ptg_then_dtd^[[0m - AssertionError: 
+Not equal to tolerance rtol=1e-07, atol=0
+tile (0, 1) of dst
+Mismatched elements: 38 / 100 (38%)
+First 5 mismatches are at indices:
+ [0, 7]: 0.0 (ACTUAL), 34.0 (DESIRED)
+ [0, 8]: 4.333325876e-314 (ACTUAL), 36.0 (DESIRED)
+ [0, 9]: 1344.0 (ACTUAL), 38.0 (DESIRED)
+ [1, 6]: 0.0 (ACTUAL), 112.0 (DESIRED)
+ [1, 7]: 4.337979571e-314 (ACTUAL), 114.0 (DESIRED)
+Max absolute difference among violations: 1306.
+Max relative difference among violations: 34.36842105
+ ACTUAL: array([[2.000000e+001, 2.200000e+001, 2.400000e+001, 2.600000e+001,
+        2.800000e+001, 3.000000e+001, 3.200000e+001, 0.000000e+000,
+        4.333326e-314, 1.344000e+003],...
+ DESIRED: array([[ 20.,  22.,  24.,  26.,  28.,  30.,  32.,  34.,  36.,  38.],
+       [100., 102., 104., 106., 108., 110., 112., 114., 116., 118.],
+       [180., 182., 184., 186., 188., 190., 192., 194., 196., 198.],...
+^[[31m^[[31m^[[1m4 failed^[[0m, ^[[32m68 passed^[[0m, ^[[33m4 skipped^[[0m^[[31m in 0.45s^[[0m^[[0m
+--------------------------------------------------------------------------
+
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-sjc22-bm207-47fd675d-8542-47cc-9a17-43fde218ab7f-1E6E7E0B3D56-14463@1,0]
+   Exit code:    1
+--------------------------------------------------------------------------
+##[error]Process completed with exit code 1.
+Post job cleanup.
+[command]/opt/homebrew/bin/git version
+git version 2.56.1
+Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/91f863b5-5722-40c7-8310-0b41b8359384/.gitconfig'
+Temporarily overriding HOME='/Users/runner/work/_temp/91f863b5-5722-40c7-8310-0b41b8359384' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+[command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/py-parsec/py-parsec
+[command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+[command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+[command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+[command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+[command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+[command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+[command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Cleaning up orphan processes
+##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

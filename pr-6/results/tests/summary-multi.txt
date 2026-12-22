@@ -1,0 +1,10 @@
+multi auto n=2 cores=1 rc=0 |  2 72 passed, 4 skipped;
+multi auto n=2 cores=3 rc=0 |  2 72 passed, 4 skipped;
+multi auto n=4 cores=1 rc=0 |  4 72 passed, 4 skipped;
+example auto n=4 dtd_gemm.py rc=0 PASSED=4/4
+example auto n=4 redistribute.py rc=0 PASSED=4/4
+multi gcc14-cuda129 n=2 cores=1 rc=0 |  2 72 passed, 4 skipped;
+multi gcc14-cuda129 n=2 cores=3 rc=0 |  2 72 passed, 4 skipped;
+multi gcc14-cuda129 n=4 cores=1 rc=0 |  4 72 passed, 4 skipped;
+example gcc14-cuda129 n=4 dtd_gemm.py rc=0 PASSED=4/4
+example gcc14-cuda129 n=4 redistribute.py rc=0 PASSED=4/4

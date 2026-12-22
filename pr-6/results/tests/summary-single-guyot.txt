@@ -1,0 +1,3 @@
+single auto guyot DEV_CUDA devices=1 rc=0 | 76 passed in 4.99s
+single nompi-cuda guyot DEV_CUDA devices=1 rc=0 | 76 passed in 3.79s
+single gcc14-cuda129 guyot DEV_CUDA devices=1 rc=0 | 76 passed in 5.10s

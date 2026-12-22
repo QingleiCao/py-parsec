@@ -1,0 +1,39 @@
+Results printed to the console during the evaluation of PR #6 (2026-12-22), copied verbatim.
+Scripts in ../../scripts; venvs: bump2 = sdist of fcae451's tree (bundles ac8e5900e), bump = bundles bc057df44.
+
+## HIP, histamine3 (AMD Radeon VII, ROCm 6.4.3), one GPU via --gres=gpu:amd:1
+$ srun -w histamine3 -c 4 --gres=gpu:amd:1 scripts/single.sh DEV_HIP hip nompi-hip
+single hip histamine3 DEV_HIP devices=1 rc=0 | 76 passed in 4.12s
+single nompi-hip histamine3 DEV_HIP devices=1 rc=0 | 76 passed in 3.38s
+$ srun -w histamine3 -c 1 --gres=gpu:amd:1 scripts/hipcheck.sh bump/venv-hip      (bc057df44 build)
+HIP devices: 1
+
+## histamine2: no GPU driver (both pins see 0 devices)
+$ srun -w histamine2 scripts/hipcheck.sh bump/venv-hip bump2/venv-hip
+No devices found on histamine2 ... HIP devices: 0   (both)
+$ srun -w histamine2 bash -c 'ls -l /dev/kfd; rocm-smi'
+ls: cannot access '/dev/kfd': No such file or directory
+ERROR:root:Driver not initialized (amdgpu not found in modules)
+
+## Linux attempts to reproduce the macOS failure (test_redistribute.py on 2 ranks of one node)
+$ srun -w serotonin -c 4 scripts/stress.sh 20 bump2/venv-auto bump/venv-auto
+bump2/venv-auto: 0 of 20 runs failed
+bump/venv-auto: 0 of 20 runs failed
+$ srun -w serotonin -c 8 scripts/clang-try.sh          (bundled build with Clang 19.1.3, MPI, no GPU)
+bump2/venv-clang19: 0 of 10 runs failed
+$ srun -w serotonin -c 2 scripts/stress2.sh 10 bump2/venv-clang19 bump2/venv-auto bump/venv-auto
+  (both ranks on one CPU, sm without single-copy, oversubscription allowed, as on the CI runner)
+bump2/venv-clang19: 0 of 10 runs failed
+bump2/venv-auto: 0 of 10 runs failed
+bump/venv-auto: 0 of 10 runs failed
+$ srun -w serotonin -c 8 scripts/mpich-try.sh          (bundled build and runs with MPICH 5.0.1)
+venv-mpich: 0 of 10 runs failed
+
+## Spack, env results/spack/spack.yaml (parsec@git.ac8e5900e...=master)
+[+] 3xuns6x parsec ~cuda   built
+[+] f725wmv py-parsec@0.2.0 on it: spack test run -> 1 passed of 1 spec; sdist 0.2.0 tests -> 76 passed
+[x] jonu6mc parsec +cuda   failed: undefined references dtd_test_atomic_write_cuda_{init,verify,write},
+    dtd_test_atomic_write_matrix_check, memory_pressure_cuda_{inc,mix}
+
+## Slurm: the five bundled builds in parallel in one srun step (guyot, -c 40)
+srun rc=0 in 193s; all five installed (results/tests/summary-build.txt)

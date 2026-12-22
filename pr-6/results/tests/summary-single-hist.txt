@@ -1,0 +1,2 @@
+single hip histamine2 DEV_HIP devices=0 rc=0 | 76 passed in 1.97s
+single nompi-hip histamine2 DEV_HIP devices=0 rc=0 | 76 passed in 1.25s

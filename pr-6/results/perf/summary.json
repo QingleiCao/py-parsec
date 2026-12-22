@@ -1,0 +1,1398 @@
+{
+ "baseline": "f81532dbe",
+ "quiet_threshold": 1.5,
+ "n_records": 165,
+ "failed_records": 0,
+ "noisy_records": 23,
+ "others_cpus_median": 0.007,
+ "rounds": 5,
+ "commits": [
+  "f81532dbe",
+  "ac8e5900e",
+  "bc057df44"
+ ],
+ "all": {
+  "ovh-1core:c-1tile.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 2.85,
+    "min": 2.8,
+    "max": 3.03,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 2.97,
+    "min": 2.82,
+    "max": 3.26,
+    "ratio": 1.0421052631578949
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 3.07,
+    "min": 2.97,
+    "max": 3.79,
+    "ratio": 1.0771929824561404
+   }
+  },
+  "ovh-1core:c-1tile.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 4.94,
+    "min": 4.89,
+    "max": 5.12,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 4.51,
+    "min": 4.49,
+    "max": 5.05,
+    "ratio": 0.9129554655870444
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 4.74,
+    "min": 4.66,
+    "max": 5.83,
+    "ratio": 0.9595141700404858
+   }
+  },
+  "ovh-1core:c-3tiles.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 8.32,
+    "min": 8.28,
+    "max": 8.63,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 8.4,
+    "min": 8.3,
+    "max": 9.15,
+    "ratio": 1.0096153846153846
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 8.74,
+    "min": 8.44,
+    "max": 8.94,
+    "ratio": 1.0504807692307692
+   }
+  },
+  "ovh-1core:c-3tiles.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 15.16,
+    "min": 15.13,
+    "max": 15.42,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 13.65,
+    "min": 13.52,
+    "max": 14.47,
+    "ratio": 0.9003957783641161
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 14.49,
+    "min": 14.17,
+    "max": 14.92,
+    "ratio": 0.9558047493403694
+   }
+  },
+  "ovh-1core:c-values.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 3.27,
+    "min": 3.25,
+    "max": 3.48,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 3.21,
+    "min": 3.14,
+    "max": 3.43,
+    "ratio": 0.981651376146789
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 3.35,
+    "min": 3.23,
+    "max": 3.58,
+    "ratio": 1.0244648318042813
+   }
+  },
+  "ovh-1core:c-values.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 5.38,
+    "min": 5.36,
+    "max": 5.59,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 4.96,
+    "min": 4.88,
+    "max": 5.2,
+    "ratio": 0.9219330855018587
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 5.26,
+    "min": 5.14,
+    "max": 5.49,
+    "ratio": 0.9776951672862453
+   }
+  },
+  "ovh-1core:py-body.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 3.48,
+    "min": 3.45,
+    "max": 3.69,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 3.47,
+    "min": 3.44,
+    "max": 3.74,
+    "ratio": 0.9971264367816093
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 3.66,
+    "min": 3.56,
+    "max": 3.88,
+    "ratio": 1.0517241379310345
+   }
+  },
+  "ovh-1core:py-body.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 5.69,
+    "min": 5.67,
+    "max": 5.92,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 5.22,
+    "min": 5.15,
+    "max": 5.55,
+    "ratio": 0.9173989455184534
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 5.53,
+    "min": 5.49,
+    "max": 5.8,
+    "ratio": 0.9718804920913884
+   }
+  },
+  "ovh-1core-batch:c-1tile.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 2.42,
+    "min": 2.38,
+    "max": 2.56,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 2.42,
+    "min": 2.41,
+    "max": 2.51,
+    "ratio": 1.0
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 2.47,
+    "min": 2.46,
+    "max": 2.54,
+    "ratio": 1.0206611570247934
+   }
+  },
+  "ovh-1core-batch:c-1tile.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 4.48,
+    "min": 4.42,
+    "max": 4.82,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 3.92,
+    "min": 3.92,
+    "max": 4.1,
+    "ratio": 0.8749999999999999
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 4.16,
+    "min": 4.13,
+    "max": 4.29,
+    "ratio": 0.9285714285714285
+   }
+  },
+  "ovh-1core-batch:c-3tiles.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 7.56,
+    "min": 7.44,
+    "max": 7.7,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 7.57,
+    "min": 7.51,
+    "max": 7.7,
+    "ratio": 1.0013227513227514
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 7.9,
+    "min": 7.81,
+    "max": 8.54,
+    "ratio": 1.044973544973545
+   }
+  },
+  "ovh-1core-batch:c-3tiles.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 14.49,
+    "min": 14.26,
+    "max": 14.7,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 12.78,
+    "min": 12.64,
+    "max": 13.25,
+    "ratio": 0.8819875776397514
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 13.73,
+    "min": 13.58,
+    "max": 14.71,
+    "ratio": 0.9475500345065563
+   }
+  },
+  "ovh-1core-batch:c-values.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 2.88,
+    "min": 2.85,
+    "max": 2.96,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 2.78,
+    "min": 2.77,
+    "max": 2.97,
+    "ratio": 0.9652777777777778
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 2.88,
+    "min": 2.86,
+    "max": 2.94,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core-batch:c-values.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 5.01,
+    "min": 4.96,
+    "max": 5.13,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 4.53,
+    "min": 4.51,
+    "max": 5.6,
+    "ratio": 0.9041916167664672
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 4.78,
+    "min": 4.77,
+    "max": 4.9,
+    "ratio": 0.9540918163672656
+   }
+  },
+  "ovh-1core-batch:py-body.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 3.05,
+    "min": 3.02,
+    "max": 3.18,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 3.11,
+    "min": 3.02,
+    "max": 3.26,
+    "ratio": 1.019672131147541
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 3.27,
+    "min": 3.23,
+    "max": 3.72,
+    "ratio": 1.0721311475409836
+   }
+  },
+  "ovh-1core-batch:py-body.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 5.27,
+    "min": 5.21,
+    "max": 5.42,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 4.82,
+    "min": 4.76,
+    "max": 5.1,
+    "ratio": 0.9146110056925998
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 5.14,
+    "min": 5.11,
+    "max": 5.96,
+    "ratio": 0.9753320683111955
+   }
+  },
+  "ovh-8cores-pybody:py-body.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 7.35,
+    "min": 7.26,
+    "max": 7.68,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 7.47,
+    "min": 7.24,
+    "max": 7.66,
+    "ratio": 1.0163265306122449
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 7.47,
+    "min": 7.32,
+    "max": 7.65,
+    "ratio": 1.0163265306122449
+   }
+  },
+  "ovh-8cores-pybody:py-body.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 9.19,
+    "min": 9.13,
+    "max": 9.52,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 8.97,
+    "min": 8.7,
+    "max": 9.15,
+    "ratio": 0.9760609357997825
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 8.97,
+    "min": 8.8,
+    "max": 9.13,
+    "ratio": 0.9760609357997825
+   }
+  },
+  "ovh-8cores-pybody-batch:py-body.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 4.66,
+    "min": 4.61,
+    "max": 4.76,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 4.66,
+    "min": 4.64,
+    "max": 4.8,
+    "ratio": 1.0
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 4.66,
+    "min": 4.6,
+    "max": 4.71,
+    "ratio": 1.0
+   }
+  },
+  "ovh-8cores-pybody-batch:py-body.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 6.5,
+    "min": 6.47,
+    "max": 6.65,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 6.13,
+    "min": 6.09,
+    "max": 6.3,
+    "ratio": 0.943076923076923
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 6.13,
+    "min": 6.1,
+    "max": 6.25,
+    "ratio": 0.943076923076923
+   }
+  },
+  "c-c-1tile:c-1tile.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 1.91,
+    "min": 1.9,
+    "max": 1.99,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 1.96,
+    "min": 1.92,
+    "max": 1.99,
+    "ratio": 1.0261780104712042
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 2.0,
+    "min": 1.98,
+    "max": 2.29,
+    "ratio": 1.0471204188481675
+   }
+  },
+  "c-c-1tile:c-1tile.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 3.93,
+    "min": 3.91,
+    "max": 4.06,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 3.49,
+    "min": 3.45,
+    "max": 3.59,
+    "ratio": 0.8880407124681934
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 3.66,
+    "min": 3.65,
+    "max": 4.15,
+    "ratio": 0.9312977099236641
+   }
+  },
+  "c-c-3tiles:c-3tiles.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 6.46,
+    "min": 6.41,
+    "max": 6.66,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 6.63,
+    "min": 6.52,
+    "max": 6.95,
+    "ratio": 1.0263157894736843
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 6.92,
+    "min": 6.86,
+    "max": 7.05,
+    "ratio": 1.0712074303405572
+   }
+  },
+  "c-c-3tiles:c-3tiles.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 13.11,
+    "min": 13.04,
+    "max": 13.36,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 11.69,
+    "min": 11.49,
+    "max": 12.18,
+    "ratio": 0.8916857360793288
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 12.55,
+    "min": 12.46,
+    "max": 13.08,
+    "ratio": 0.9572845156369185
+   }
+  },
+  "c-c-values:c-values.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 1.96,
+    "min": 1.95,
+    "max": 1.98,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 2.02,
+    "min": 2.0,
+    "max": 2.05,
+    "ratio": 1.030612244897959
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 2.07,
+    "min": 2.07,
+    "max": 2.15,
+    "ratio": 1.0561224489795917
+   }
+  },
+  "c-c-values:c-values.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 3.91,
+    "min": 3.89,
+    "max": 3.97,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 3.56,
+    "min": 3.54,
+    "max": 3.59,
+    "ratio": 0.9104859335038363
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 3.84,
+    "min": 3.72,
+    "max": 4.1,
+    "ratio": 0.9820971867007672
+   }
+  },
+  "gemm-1x16-b256:gflops_best": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 444.31,
+    "min": 441.37,
+    "max": 446.9,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 441.44,
+    "min": 414.38,
+    "max": 445.17,
+    "ratio": 0.9935405460151696
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 441.5,
+    "min": 433.81,
+    "max": 444.99,
+    "ratio": 0.9936755868650267
+   }
+  },
+  "gemm-4x4-b256:gflops_best": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 410.96,
+    "min": 404.17,
+    "max": 419.37,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 411.98,
+    "min": 392.27,
+    "max": 417.55,
+    "ratio": 1.0024819933813511
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 410.08,
+    "min": 388.86,
+    "max": 429.83,
+    "ratio": 0.9978586723768736
+   }
+  },
+  "gemm-1x16-b128:gflops_best": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 136.0,
+    "min": 132.49,
+    "max": 139.13,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 137.74,
+    "min": 132.69,
+    "max": 141.6,
+    "ratio": 1.012794117647059
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 139.0,
+    "min": 127.59,
+    "max": 140.64,
+    "ratio": 1.0220588235294117
+   }
+  },
+  "gemm-4x4-b128:gflops_best": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 302.44,
+    "min": 295.77,
+    "max": 308.43,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 298.68,
+    "min": 275.18,
+    "max": 300.49,
+    "ratio": 0.9875677820394128
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 301.33,
+    "min": 295.22,
+    "max": 309.48,
+    "ratio": 0.9963298505488691
+   }
+  }
+ },
+ "quiet": {
+  "ovh-8cores-pybody:py-body.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 7.35,
+    "min": 7.26,
+    "max": 7.68,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 7.47,
+    "min": 7.24,
+    "max": 7.66,
+    "ratio": 1.0163265306122449
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 7.47,
+    "min": 7.32,
+    "max": 7.65,
+    "ratio": 1.0163265306122449
+   }
+  },
+  "ovh-8cores-pybody:py-body.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 9.19,
+    "min": 9.13,
+    "max": 9.52,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 8.97,
+    "min": 8.7,
+    "max": 9.15,
+    "ratio": 0.9760609357997825
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 8.97,
+    "min": 8.8,
+    "max": 9.13,
+    "ratio": 0.9760609357997825
+   }
+  },
+  "ovh-8cores-pybody-batch:py-body.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 4.66,
+    "min": 4.61,
+    "max": 4.76,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 4.66,
+    "min": 4.64,
+    "max": 4.8,
+    "ratio": 1.0
+   },
+   "ac8e5900e": {
+    "n": 4,
+    "median": 4.665,
+    "min": 4.66,
+    "max": 4.71,
+    "ratio": 1.0010729613733906
+   }
+  },
+  "ovh-8cores-pybody-batch:py-body.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 6.5,
+    "min": 6.47,
+    "max": 6.65,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 6.13,
+    "min": 6.09,
+    "max": 6.3,
+    "ratio": 0.943076923076923
+   },
+   "ac8e5900e": {
+    "n": 4,
+    "median": 6.12,
+    "min": 6.1,
+    "max": 6.16,
+    "ratio": 0.9415384615384615
+   }
+  },
+  "c-c-1tile:c-1tile.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 1.91,
+    "min": 1.9,
+    "max": 1.99,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 1.9649999999999999,
+    "min": 1.93,
+    "max": 1.99,
+    "ratio": 1.0287958115183247
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 2.0,
+    "min": 1.98,
+    "max": 2.29,
+    "ratio": 1.0471204188481675
+   }
+  },
+  "c-c-1tile:c-1tile.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 3.93,
+    "min": 3.91,
+    "max": 4.06,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 3.495,
+    "min": 3.45,
+    "max": 3.59,
+    "ratio": 0.8893129770992366
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 3.66,
+    "min": 3.65,
+    "max": 4.15,
+    "ratio": 0.9312977099236641
+   }
+  },
+  "c-c-3tiles:c-3tiles.insert_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 6.46,
+    "min": 6.41,
+    "max": 6.66,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 6.745,
+    "min": 6.52,
+    "max": 6.95,
+    "ratio": 1.0441176470588236
+   },
+   "ac8e5900e": {
+    "n": 4,
+    "median": 6.91,
+    "min": 6.86,
+    "max": 6.98,
+    "ratio": 1.0696594427244583
+   }
+  },
+  "c-c-3tiles:c-3tiles.total_us": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 13.11,
+    "min": 13.04,
+    "max": 13.36,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 11.745000000000001,
+    "min": 11.49,
+    "max": 12.18,
+    "ratio": 0.8958810068649887
+   },
+   "ac8e5900e": {
+    "n": 4,
+    "median": 12.530000000000001,
+    "min": 12.46,
+    "max": 12.55,
+    "ratio": 0.9557589626239513
+   }
+  },
+  "gemm-1x16-b256:gflops_best": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 444.31,
+    "min": 441.37,
+    "max": 446.9,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 442.99,
+    "min": 414.38,
+    "max": 445.17,
+    "ratio": 0.9970291013031443
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 441.5,
+    "min": 433.81,
+    "max": 444.99,
+    "ratio": 0.9936755868650267
+   }
+  },
+  "gemm-4x4-b256:gflops_best": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 410.96,
+    "min": 404.17,
+    "max": 419.37,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 411.98,
+    "min": 392.27,
+    "max": 417.55,
+    "ratio": 1.0024819933813511
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 410.08,
+    "min": 388.86,
+    "max": 429.83,
+    "ratio": 0.9978586723768736
+   }
+  },
+  "gemm-1x16-b128:gflops_best": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 136.0,
+    "min": 132.49,
+    "max": 139.13,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 137.74,
+    "min": 132.69,
+    "max": 141.6,
+    "ratio": 1.012794117647059
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 139.0,
+    "min": 127.59,
+    "max": 140.64,
+    "ratio": 1.0220588235294117
+   }
+  },
+  "gemm-4x4-b128:gflops_best": {
+   "f81532dbe": {
+    "n": 5,
+    "median": 302.44,
+    "min": 295.77,
+    "max": 308.43,
+    "ratio": 1.0
+   },
+   "bc057df44": {
+    "n": 5,
+    "median": 298.68,
+    "min": 275.18,
+    "max": 300.49,
+    "ratio": 0.9875677820394128
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 301.33,
+    "min": 295.22,
+    "max": 309.48,
+    "ratio": 0.9963298505488691
+   }
+  },
+  "ovh-1core-batch:c-1tile.insert_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 2.42,
+    "min": 2.41,
+    "max": 2.51,
+    "ratio": 1.004149377593361
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 2.47,
+    "min": 2.46,
+    "max": 2.54,
+    "ratio": 1.0248962655601659
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 2.41,
+    "min": 2.38,
+    "max": 2.42,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core-batch:c-1tile.total_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 3.92,
+    "min": 3.92,
+    "max": 4.1,
+    "ratio": 0.8799102132435466
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 4.16,
+    "min": 4.13,
+    "max": 4.29,
+    "ratio": 0.9337822671156004
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 4.455,
+    "min": 4.42,
+    "max": 4.48,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core-batch:c-3tiles.insert_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 7.59,
+    "min": 7.51,
+    "max": 7.7,
+    "ratio": 0.9986842105263158
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 7.9,
+    "min": 7.81,
+    "max": 8.54,
+    "ratio": 1.0394736842105263
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 7.6,
+    "min": 7.44,
+    "max": 7.7,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core-batch:c-3tiles.total_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 12.745000000000001,
+    "min": 12.64,
+    "max": 13.25,
+    "ratio": 0.8783597518952447
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 13.73,
+    "min": 13.58,
+    "max": 14.71,
+    "ratio": 0.9462439696760855
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 14.51,
+    "min": 14.26,
+    "max": 14.7,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core-batch:c-values.insert_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 2.78,
+    "min": 2.77,
+    "max": 2.79,
+    "ratio": 0.9686411149825783
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 2.88,
+    "min": 2.86,
+    "max": 2.94,
+    "ratio": 1.0034843205574913
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 2.87,
+    "min": 2.85,
+    "max": 2.96,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core-batch:c-values.total_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 4.52,
+    "min": 4.51,
+    "max": 4.75,
+    "ratio": 0.9058116232464929
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 4.78,
+    "min": 4.77,
+    "max": 4.9,
+    "ratio": 0.9579158316633266
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 4.99,
+    "min": 4.96,
+    "max": 5.13,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core-batch:py-body.insert_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 3.0949999999999998,
+    "min": 3.02,
+    "max": 3.26,
+    "ratio": 1.0180921052631577
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 3.27,
+    "min": 3.23,
+    "max": 3.72,
+    "ratio": 1.075657894736842
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 3.04,
+    "min": 3.02,
+    "max": 3.05,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core-batch:py-body.total_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 4.805,
+    "min": 4.76,
+    "max": 5.1,
+    "ratio": 0.9134980988593155
+   },
+   "ac8e5900e": {
+    "n": 5,
+    "median": 5.14,
+    "min": 5.11,
+    "max": 5.96,
+    "ratio": 0.9771863117870723
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 5.26,
+    "min": 5.21,
+    "max": 5.31,
+    "ratio": 1.0
+   }
+  },
+  "c-c-values:c-values.insert_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 2.025,
+    "min": 2.0,
+    "max": 2.05,
+    "ratio": 1.0358056265984654
+   },
+   "ac8e5900e": {
+    "n": 4,
+    "median": 2.07,
+    "min": 2.07,
+    "max": 2.08,
+    "ratio": 1.0588235294117645
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 1.955,
+    "min": 1.95,
+    "max": 1.96,
+    "ratio": 1.0
+   }
+  },
+  "c-c-values:c-values.total_us": {
+   "bc057df44": {
+    "n": 4,
+    "median": 3.56,
+    "min": 3.54,
+    "max": 3.59,
+    "ratio": 0.9104859335038363
+   },
+   "ac8e5900e": {
+    "n": 4,
+    "median": 3.7800000000000002,
+    "min": 3.72,
+    "max": 3.85,
+    "ratio": 0.9667519181585678
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 3.91,
+    "min": 3.89,
+    "max": 3.92,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core:c-1tile.insert_us": {
+   "ac8e5900e": {
+    "n": 4,
+    "median": 3.05,
+    "min": 2.97,
+    "max": 3.19,
+    "ratio": 1.0720562390158173
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 2.935,
+    "min": 2.82,
+    "max": 3.03,
+    "ratio": 1.0316344463971883
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 2.8449999999999998,
+    "min": 2.8,
+    "max": 2.89,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core:c-1tile.total_us": {
+   "ac8e5900e": {
+    "n": 4,
+    "median": 4.725,
+    "min": 4.66,
+    "max": 4.88,
+    "ratio": 0.9584178498985801
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 4.5,
+    "min": 4.49,
+    "max": 4.57,
+    "ratio": 0.9127789046653144
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 4.93,
+    "min": 4.89,
+    "max": 4.99,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core:c-3tiles.insert_us": {
+   "ac8e5900e": {
+    "n": 4,
+    "median": 8.7,
+    "min": 8.44,
+    "max": 8.84,
+    "ratio": 1.046301864101022
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 8.4,
+    "min": 8.3,
+    "max": 8.48,
+    "ratio": 1.010222489476849
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 8.315000000000001,
+    "min": 8.28,
+    "max": 8.38,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core:c-3tiles.total_us": {
+   "ac8e5900e": {
+    "n": 4,
+    "median": 14.445,
+    "min": 14.17,
+    "max": 14.59,
+    "ratio": 0.9528364116094987
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 13.635,
+    "min": 13.52,
+    "max": 13.78,
+    "ratio": 0.8994063324538258
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 15.16,
+    "min": 15.13,
+    "max": 15.4,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core:c-values.insert_us": {
+   "ac8e5900e": {
+    "n": 4,
+    "median": 3.315,
+    "min": 3.23,
+    "max": 3.58,
+    "ratio": 1.0168711656441718
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 3.2,
+    "min": 3.14,
+    "max": 3.43,
+    "ratio": 0.98159509202454
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 3.26,
+    "min": 3.25,
+    "max": 3.31,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core:c-values.total_us": {
+   "ac8e5900e": {
+    "n": 4,
+    "median": 5.22,
+    "min": 5.14,
+    "max": 5.49,
+    "ratio": 0.9711627906976744
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 4.945,
+    "min": 4.88,
+    "max": 5.19,
+    "ratio": 0.92
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 5.375,
+    "min": 5.36,
+    "max": 5.41,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core:py-body.insert_us": {
+   "ac8e5900e": {
+    "n": 4,
+    "median": 3.6500000000000004,
+    "min": 3.56,
+    "max": 3.8,
+    "ratio": 1.0518731988472625
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 3.47,
+    "min": 3.44,
+    "max": 3.48,
+    "ratio": 1.0000000000000002
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 3.4699999999999998,
+    "min": 3.45,
+    "max": 3.49,
+    "ratio": 1.0
+   }
+  },
+  "ovh-1core:py-body.total_us": {
+   "ac8e5900e": {
+    "n": 4,
+    "median": 5.515000000000001,
+    "min": 5.49,
+    "max": 5.68,
+    "ratio": 0.9709507042253522
+   },
+   "bc057df44": {
+    "n": 4,
+    "median": 5.21,
+    "min": 5.15,
+    "max": 5.23,
+    "ratio": 0.9172535211267606
+   },
+   "f81532dbe": {
+    "n": 4,
+    "median": 5.68,
+    "min": 5.67,
+    "max": 5.7,
+    "ratio": 1.0
+   }
+  }
+ }
+}

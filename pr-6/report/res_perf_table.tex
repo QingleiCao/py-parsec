@@ -1,0 +1,33 @@
+\begin{tabular}{llrrrrr}
+\toprule
+& & \multicolumn{3}{c}{median} & \multicolumn{2}{c}{speed vs.\ \sha{f81532dbe}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Measure & & \sha{f81532dbe} & \sha{bc057df44} & \sha{ac8e5900e} & \sha{bc057df44} & \sha{ac8e5900e} \\
+\midrule
+\multicolumn{7}{l}{\emph{Insertion, 1 core} (\textmu s per task)} \\
+& C, 1 tile & 1.91 & 1.96 & 2.00 & 0.974 & 0.955 \\
+& C, 3 tiles & 6.46 & 6.63 & 6.92 & 0.974 & 0.934 \\
+& insert\_task, 1 tile & 2.85 & 2.97 & 3.07 & 0.960 & 0.928 \\
+& insert\_task, 3 tiles & 8.32 & 8.40 & 8.74 & 0.990 & 0.952 \\
+& insert\_task, Python body & 3.48 & 3.47 & 3.66 & 1.003 & 0.951 \\
+& insert\_tasks, 1 tile & 2.42 & 2.42 & 2.47 & 1.000 & 0.980 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Insert + complete, 1 core} (\textmu s per task)} \\
+& C, 1 tile & 3.93 & 3.49 & 3.66 & 1.126 & 1.074 \\
+& C, 3 tiles & 13.11 & 11.69 & 12.55 & 1.121 & 1.045 \\
+& insert\_task, 1 tile & 4.94 & 4.51 & 4.74 & 1.095 & 1.042 \\
+& insert\_task, 3 tiles & 15.16 & 13.65 & 14.49 & 1.111 & 1.046 \\
+& insert\_task, Python body & 5.69 & 5.22 & 5.53 & 1.090 & 1.029 \\
+& insert\_tasks, 1 tile & 4.48 & 3.92 & 4.16 & 1.143 & 1.077 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Python body, 8 workers} (\textmu s per task)} \\
+& insert\_task & 9.19 & 8.97 & 8.97 & 1.025 & 1.025 \\
+& insert\_tasks & 6.50 & 6.13 & 6.13 & 1.060 & 1.060 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{GEMM 4096} (GFlop/s)} \\
+& 1 rank $\times$ 16, tile 256 & 444 & 441 & 442 & 0.994 & 0.994 \\
+& 1 rank $\times$ 16, tile 128 & 136 & 138 & 139 & 1.013 & 1.022 \\
+& 4 ranks $\times$ 4, tile 256 & 411 & 412 & 410 & 1.002 & 0.998 \\
+& 4 ranks $\times$ 4, tile 128 & 302 & 299 & 301 & 0.988 & 0.996 \\
+\bottomrule
+\end{tabular}

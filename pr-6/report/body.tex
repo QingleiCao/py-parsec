@@ -1,0 +1,163 @@
+\begin{center}\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{10.6cm}}
+\toprule
+Pull request & \fpr{\PRNUM} (branch \texttt{\BRANCH}), ``Bundle PaRSEC master \sha{ac8e5900e}'' \\
+Evaluated commit (head) & \sha{\HEADSHA}, which bundles PaRSEC \sha{ac8e5900e} (\texttt{ICLDisco/parsec} master, 2026-12-21) \\
+Baseline commit & \sha{\BASESHA} (\texttt{main}, py-parsec 0.2.0), which bundles PaRSEC \sha{f81532dbe} (2026-11-25) \\
+Earlier revision of the PR & bundled PaRSEC \sha{bc057df44} (2026-12-07), CI green on 2026-12-08 \\
+Report & \REVDATE \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Summary}
+
+py-parsec's sdist bundles PaRSEC \sha{f81532dbe}, which does not compile with CUDA 12.8 or 12.9 and GCC~14, and cannot link GPU support without MPI.
+This PR moves the bundled PaRSEC to today's master \sha{ac8e5900e}, which has both fixes (\upr{877}, \upr{861}).
+It also drops the rule that left the GPUs out of a build without MPI, configures PaRSEC without the Slurm job's variables (a second build in one Slurm step hung), and updates the Spack notes.
+On the cluster (Linux), every bundled build and test passes, and the per-task cost and GEMM throughput stay within a few percent of the baseline.
+\textbf{On macOS with MPI, four redistribution tests return wrong data on two ranks with \sha{ac8e5900e}}, while they passed with \sha{bc057df44}. CI reproduces it, Linux does not. The PR should not be merged with this PaRSEC commit until that is resolved (Section~\ref{sec:limits}).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}l>{\raggedright\arraybackslash}X l}
+\toprule
+Check & Status & Result & Evidence \\
+\midrule
+Tests on the cluster (Linux) & pass & 5 bundled variants on 3 nodes: 76/76 on one process; MPI on 2 and 4 ranks over 2 nodes: 72 passed, 4 skipped per rank; examples PASSED & \S\ref{sec:tests} \\
+CI (GitHub, 7 jobs) & \textbf{regression} & macOS~15 with MPI: 4 PTG redistribution tests wrong on 2 ranks (3 of 3 attempts); the other 6 jobs pass & \S\ref{sec:macos} \\
+Spack & partial & \texttt{parsec\textasciitilde cuda} at \sha{ac8e5900e} builds and py-parsec 0.2.0 passes on it; \texttt{+cuda} fails in PaRSEC's own tests (upstream) & \S\ref{sec:spack} \\
+Performance & small changes & per task on 1 core: insertion \INSMIN--\INSMAX\,\% more time, insertion plus completion \TOTMIN--\TOTMAX\,\% less; GEMM rate $\GEMMMIN$ to $+\GEMMMAX$\,\% & \S\ref{sec:perf} \\
+Numerical accuracy & not affected & no numerical code changes; GEMM \texttt{--check} and the exact redistribution tests cover it & \S\ref{sec:tests} \\
+Profiling & not run & the differences are small and no claim rests on a breakdown & \S\ref{sec:perf} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Top risks} (Section~\ref{sec:limits}):
+(1) wrong redistribution results on macOS with MPI, cause unknown;
+(2) Spack builds of \texttt{parsec+cuda} at current master fail, which this PR cannot fix;
+(3) inserting a task takes \INSMIN--\INSMAX\,\% more time than with the baseline PaRSEC.
+
+\section{Background and motivation}
+
+The sdist of py-parsec carries a pinned PaRSEC commit and builds it when no installed PaRSEC is found.
+Two bugs of the bundled commit \sha{f81532dbe} limited that build: PaRSEC's batched CUDA copy did not compile with CUDA 12.8/12.9 and GCC~14 (fixed by \upr{877}), and a GPU build without MPI did not link (fixed by \upr{861}); py-parsec worked around the second by leaving the GPUs out.
+Both fixes are in PaRSEC master since 2026-12-03. The PR first moved the pin to \sha{bc057df44} (2026-12-07); this revision moves it to \sha{ac8e5900e} (2026-12-21), 115 commits later, most of them in DTD, remote dependencies and the PTG compiler.
+
+\section{Design and implementation}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Commit & Change \\
+\midrule
+\sha{fa2aa1d} & Bundle \sha{bc057df44}; remove \texttt{GPU\_NEEDS\_MPI} from \texttt{build\_support/parsec\_bundle.py}, so a build without MPI keeps CUDA, HIP or Level Zero; drop the documented limits. \\
+\sha{92eb7bb} & Run PaRSEC's CMake configure and build without \texttt{SLURM\_*}, \texttt{PMIX\_*}, \texttt{PMI\_*} (\texttt{\_without\_job\_env()}). PaRSEC's configure runs a small MPI program on its own; in a Slurm step only the first such program gets through. \\
+\sha{07afce1}, \sha{fcae451} & Spack README: master of 2026-12-03 and later does not build under Spack with CUDA; give the commit to use meanwhile. \\
+\sha{af84bb3} & Bundle \sha{ac8e5900e}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent The bindings needed no change. They include PaRSEC internals (\texttt{parsec\_internal.h}, \texttt{insert\_function\_internal.h}, \texttt{remote\_dep.h}, and through them \texttt{runtime.h}, \texttt{data\_internal.h}, \texttt{arena.h}); between \sha{bc057df44} and \sha{ac8e5900e} these eight headers gained 850 lines and lost 94. They access fields by name, so a moved field only requires a rebuild and a removed one fails to compile. They treat \texttt{parsec\_dtd\_tile\_t} as opaque, and \texttt{build\_info()} refuses a \texttt{libparsec} of another build at import.
+
+\section{Correctness}
+\label{sec:tests}
+
+The runs below use the sdist of \sha{\HEADSHA} (bundling \sha{ac8e5900e}), built by \texttt{pip} on the ICL cluster; where a comparison says ``each pin'', the same tests also ran on the build of \sha{bc057df44}. GPU runs cap PaRSEC at 20\,\% of one device.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.6cm}X}
+\toprule
+Build (bundled PaRSEC features) & Node & Result \\
+\midrule
+default (MPI, CUDA 12.6) & guyot (A100) & 76 passed; 1 CUDA device used \\
+\texttt{PY\_PARSEC\_MPI=off} (CUDA without MPI) & guyot; serotonin (no GPU) & 76 passed on both; 1 CUDA device on guyot. Before this PR the GPUs were left out \\
+GCC 14 with CUDA 12.9 (MPI, CUDA) & guyot & 76 passed; did not compile before \upr{877} \\
+\texttt{PY\_PARSEC\_HIP=on} (MPI, HIP) & histamine3 (Radeon VII) & 76 passed; 1 HIP device \\
+HIP without MPI & histamine3 & 76 passed; 1 HIP device \\
+default and GCC 14/CUDA 12.9, MPI & guyot + serotonin & 2 ranks (1 and 3 cores) and 4 ranks: 72 passed, 4 skipped on every rank; \texttt{dtd\_gemm.py --check} and \texttt{redistribute.py} on 4 ranks: PASSED on all ranks \\
+five builds in parallel in one Slurm step & guyot & all five finish (193\,s), three of them running PaRSEC's MPI check; before \sha{92eb7bb}, two of three hung \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent The four tests skipped under MPI start a separate Python process, which an MPI launcher does not allow. histamine2 has lost its GPU driver (no \texttt{/dev/kfd}); its runs saw no device with either pin, so the HIP runs were moved to histamine3.
+
+\subsection{macOS with MPI}
+\label{sec:macos}
+
+The GitHub CI job ``Bundled PaRSEC, macos-15, with MPI'' (Apple silicon, Homebrew Open MPI 5.0.11, hwloc 2.16) fails on \sha{af84bb3} in both attempts of run 50965610175 and on \sha{\HEADSHA} in run 50970616101: on 2 ranks, \texttt{test\_redistribute\_ptg\_context\_wait}, \texttt{\_taskpool\_wait}, \texttt{\_submatrix} and \texttt{test\_dtd\_then\_ptg\_then\_dtd} find wrong values in tiles (0,0)--(0,2) of the destination (for example 46 of 72 elements of a $12\times6$ tile; the wrong values are zeros and denormals, so part of a received tile was never written). The same tests pass on one process, on every Linux job, and on macOS with MPI with \sha{bc057df44} (run 47995722599, 2026-12-08). The regression is therefore in one of the 115 PaRSEC commits between the two pins; the PTG and remote-dependency work of 2026-12-14 (\sha{eb3964074}, \sha{905ec3897}, \sha{aaace7a13}, \sha{103a53cf7}) changes how a dependency's data is described and received, and is the first suspect. This is a hypothesis: no bisection was run. A second hypothesis explains why only macOS fails: its CI runner is Apple silicon, whose weakly ordered memory exposes races that x86 hides, and master has fixed such races in DTD in the same period (\upr{929}).
+
+It does not reproduce on Linux: \texttt{test\_redistribute.py} on 2 ranks of one node passed 20 of 20 times with each pin (Open MPI 5.0.5, GCC), 10 of 10 with Clang 19, 10 of 10 with MPICH 5.0.1, and 10 of 10 with both ranks on one CPU and shared memory without single-copy (\texttt{btl\_sm\_single\_copy\_mechanism=none}, as on the CI runner). Open MPI 5.0.11 was not tried on Linux, and no ARM machine was available.
+
+\subsection{Spack}
+\label{sec:spack}
+
+With the cluster's Spack (1.2.0.dev0), \texttt{parsec@git.ac8e5900e\dots=master\textasciitilde cuda} builds (master links its benchmark with libm since 2026-12-11), and \texttt{py-parsec@0.2.0} on it passes \texttt{spack test run} and its 76 tests.
+\texttt{+cuda} still fails: Spack builds PaRSEC's tests, and the CUDA tests \texttt{dtd\_test\_atomic\_write\_cuda}, \texttt{dtd\_test\_atomic\_write\_matrix} (fixed by \ppr{54}) and \texttt{dtd\_test\_cuda\_memory\_pressure}, \texttt{dtd\_test\_late\_recv\_gpu} (added on 2026-12-12 and 2026-12-17, not covered by \ppr{54}) need a CUDA compiler that Spack does not provide. The PR's Spack README says so and names the commit to use with CUDA meanwhile.
+
+\section{Performance}
+\label{sec:perf}
+
+The question is whether the new PaRSEC changes what py-parsec costs. Three PaRSEC commits (\sha{f81532dbe}, \sha{bc057df44}, \sha{ac8e5900e}) were built with the bundled build's options without GPUs (Release, shared, MPI, GCC~11.5), and the same py-parsec sdist was built against each. The benchmarks are \texttt{benchmarks/overhead.py} (best of 3 per run; insertion and insertion plus completion of 200\,000 independent tasks), its C counterpart \texttt{benchmarks/c\_overhead.c}, and \texttt{examples/dtd\_gemm.py} ($4096^3$, best of 3). They ran on b04 (2$\times$Xeon E5-2650~v3, 18 of 20 cores allocated) in \NROUNDS\ rounds; each round ran every benchmark for every build, in an order rotated from round to round.
+The node also ran an ICLDisco CI runner. In the median run other processes used less than 0.1 CPU; \NNOISY\ of the \NRECORDS\ runs, all in the first two rounds, saw more than one CPU of other load even after a retry. Leaving those \NNOISY\ runs out changes no speed ratio of Figure~\ref{fig:perf} by more than 0.02 (\texttt{results/perf/summary.txt} gives the comparison for runs under \QUIETCPU\ CPU).
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{../figures/fig_perf.pdf}
+\caption{With \sha{ac8e5900e}, py-parsec is within a few percent of the baseline PaRSEC: inserting a task is slightly slower, inserting and completing it slightly faster, and GEMM unchanged within the run-to-run spread. Speed relative to the median of \sha{f81532dbe} (above 1 is faster); markers are medians over \NROUNDS\ rounds, bars span the fastest and slowest round. Per-task rows: 1 core unless noted; ``C'' is the C benchmark, the others insert from Python.}
+\label{fig:perf}
+\end{figure}
+
+On one core, inserting a task takes \INSMIN--\INSMAX\,\% more time with \sha{ac8e5900e} than with the baseline, from C as from Python, so the cost is PaRSEC's and not the binding's; with \sha{bc057df44} the difference was $\PINSMIN$ to $+\PINSMAX$\,\%. Inserting and completing a task takes \TOTMIN--\TOTMAX\,\% less time than with the baseline, against \PTOTMIN--\PTOTMAX\,\% less with \sha{bc057df44} (same rows): completion became cheaper between \sha{f81532dbe} and \sha{bc057df44}, and about half of that gain is lost since. With 8 workers and Python bodies, both later commits take \WMIN\,\% (\texttt{insert\_task}) and \WMAX\,\% (\texttt{insert\_tasks}) less time than the baseline. Between the two pins, DTD gained atomics and memory barriers on its insertion and completion paths (\sha{403e78ef5}, \sha{f39525870}, \sha{07c2556e1}, and \upr{929} for weakly ordered CPUs) and carries copy versions on the wire (\sha{5bc39764e}); these are the likely source, a hypothesis not checked by profiling. GEMM with tiles of 128 and 256 is unchanged: every range of \sha{ac8e5900e} in Figure~\ref{fig:perf} contains 1.
+
+\section{Limitations and conclusions}
+\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Do not merge with \sha{ac8e5900e} yet.} On macOS with MPI it gives wrong redistribution results. Options: bisect the 115 commits on macOS (CI on a scratch branch, about 7 runs) and fix PaRSEC; or keep the pin at \sha{bc057df44}, which passes everywhere, for py-parsec 0.2.1.
+\item The macOS failure was not reproduced on Linux (x86), so its cause is unknown; Open MPI 5.0.11 and the weakly ordered ARM memory of the runner are the untested differences.
+\item Spack with CUDA needs PaRSEC's CUDA tests to build without a CUDA compiler (\ppr{54} plus the two tests added since).
+\item Not evaluated: Level Zero (no DPC++ on the cluster); macOS beyond CI; GPU performance (the benchmarks run on CPUs).
+\item Performance: insertion-bound workloads pay \INSMIN--\INSMAX\,\% more time per task than with the baseline and give back about half of the completion gain of \sha{bc057df44}; end-to-end GEMM is unchanged. Measured on one Haswell node.
+\item Separate finding, unchanged: \texttt{benchmarks/c\_overhead.c} documents a compile command without \texttt{-lm}, which no longer links.
+\end{itemize}
+
+\clearpage
+\appendix
+\section{Reproduction}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Item & Value \\
+\midrule
+Nodes & guyot: 8$\times$A100-SXM4-80GB, driver 580.65; histamine3: AMD EPYC 7302, Radeon VII, ROCm 6.4.3; serotonin: Ryzen 9 7950X, no GPU; b04 (benchmarks): 2$\times$Xeon E5-2650 v3, 31\,GB, Rocky 9, kernel 6.1 \\
+Software & Python 3.11.9, NumPy 2.4.6 (OpenBLAS 0.3.31), Open MPI 5.0.5, hwloc 2.11.1, CMake 3.30.5, GCC 11.5 (PaRSEC), GCC 12.4 (MPI wrappers, extensions); CUDA 12.6 (default build) and 12.9.1 with GCC 14.2; Spack 1.2.0.dev0 \\
+Bundled build & \texttt{-DCMAKE\_BUILD\_TYPE=Release -DBUILD\_SHARED\_LIBS=ON -DBUILD\_TESTING=OFF -DSUPPORT\_FORTRAN=OFF -DPARSEC\_WITH\_DEVEL\_HEADERS=ON}, features per \texttt{PY\_PARSEC\_*} \\
+Benchmark builds & same, with \texttt{-DPARSEC\_DIST\_WITH\_MPI=ON} and all GPU options \texttt{OFF}; py-parsec from the sdist with \texttt{PARSEC\_ROOT} and \texttt{PY\_PARSEC\_BUILD\_PARSEC=0} \\
+Environment & \texttt{OMPI\_MCA\_pml=ob1 OMPI\_MCA\_btl=self,sm,tcp}, one BLAS thread, \texttt{PARSEC\_MCA\_device\_cuda\_memory\_use=20}; MPI tests with \texttt{PY\_PARSEC\_TEST\_CORES}=1 or 3 \\
+Benchmark commands & \texttt{overhead.py --tasks 200000 --repeat 3 --cores 1} (and \texttt{--batch}); \texttt{--cores 8 --cases py-body}; \texttt{c\_overhead 1 200000} \{\texttt{c-1tile}, \texttt{c-3tiles}, \texttt{c-values}\}; \texttt{dtd\_gemm.py -M 4096 --runs 3 -b} \{256, 128\} with \texttt{-c 16} on 1 rank and \texttt{mpiexec -n 4 --map-by slot:PE=4 --bind-to core \dots\ -c 4} \\
+Interference & other CPU = node busy time from \texttt{/proc/stat} minus the run's own CPU time; runs above 1 CPU retried once, then marked \\
+Data and scripts & \texttt{pr-6/} on branch \texttt{tech-reports} of \texttt{QingleiCao/py-parsec}: \texttt{results/} (raw runs, summaries, test logs), \texttt{scripts/} (builds, \texttt{bench.py}, \texttt{analyze.py}, stress tests), \texttt{report/} and \texttt{figures/} (sources) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Additional results}
+
+All measures, medians over \NROUNDS\ rounds, and speed relative to \sha{f81532dbe} (time ratio inverted, so that above 1 is faster). The comparison for runs under \QUIETCPU\ CPU of other load is in \texttt{results/perf/summary.txt}.
+
+\begin{center}\small
+\input{res_perf_table.tex}
+\end{center}
+
+\section{Revision log}
+
+\begin{tabularx}{\linewidth}{llX}
+\toprule
+Date & Evaluated & Change \\
+\midrule
+2026-12-22 & \sha{fcae451} & First report. PR opened on 2026-12-08 with \sha{bc057df44}, without a report; this revision moves to \sha{ac8e5900e} and narrows the Spack note. Everything re-run on the new head. \\
+\bottomrule
+\end{tabularx}
