@@ -1,0 +1,65 @@
+name: Bisect macOS MPI redistribution
+
+# Scratch workflow of branch bisect-macos-mpi (not for main): builds py-parsec with the
+# bundled PaRSEC at each commit of the matrix, on macOS with Homebrew's Open MPI, and runs
+# the redistribution tests on 2 ranks three times. A job fails when any run fails.
+
+on:
+  push:
+    branches: [bisect-macos-mpi]
+
+env:
+  OMPI_MCA_rmaps_base_oversubscribe: "yes"
+  OMPI_MCA_btl_vader_single_copy_mechanism: none
+  OPENBLAS_NUM_THREADS: "1"
+
+jobs:
+  redistribute:
+    name: PaRSEC ${{ matrix.parsec }}
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        parsec:
+          - 8273dad1b1f663d3ca892764cd9c263830df2bc2
+          - 1102c1b25e362bf8c56e41b260899b0291497fd1
+          - eea0a7fce8ea0a135f8c41eb85fe2376009444a2
+          - 8f9f63640102351d576a35894b2b870d005808e7
+          - 5e5032fbfcd1a55eca26bb7d9f0e71b46702a110
+          - bc057df446107e14b6800c9e0686c439f7ff220f
+          - ac8e5900e43483d6acaa6297d05d917e7ef8d0fc
+    steps:
+      - uses: actions/checkout@v4   # without the submodule: PaRSEC comes from the matrix
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MPI
+        run: brew install open-mpi
+      - name: Fetch PaRSEC ${{ matrix.parsec }}
+        run: |
+          git -C third_party/parsec init -q
+          git -C third_party/parsec fetch -q --depth 1 https://github.com/ICLDisco/parsec.git ${{ matrix.parsec }}
+          git -C third_party/parsec checkout -q FETCH_HEAD
+          git -C third_party/parsec log -1 --format='%H %cI %s'
+      - name: Build py-parsec with the bundled PaRSEC
+        env:
+          PY_PARSEC_BUILD_PARSEC: "1"
+          PY_PARSEC_MPI: "on"
+        run: python -m pip install -v ".[test]"
+      - name: Check the build
+        run: |
+          cd /tmp
+          python -c "import py_parsec as p; i = p.build_info(); print(i); assert i['mpi'] == 'yes' and i['bundled'] == 'yes'"
+      - name: Redistribution tests on 2 ranks, three times
+        env:
+          PY_PARSEC_TEST_CORES: "1"
+        run: |
+          cd /tmp
+          bad=0
+          for i in 1 2 3; do
+            if ! mpiexec -n 2 python -m pytest -q -p no:cacheprovider "$GITHUB_WORKSPACE/tests/test_redistribute.py"; then
+              bad=$((bad + 1))
+            fi
+          done
+          echo "RESULT ${{ matrix.parsec }}: $bad of 3 runs failed"
+          test $bad -eq 0
