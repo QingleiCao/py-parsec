@@ -21,13 +21,11 @@ jobs:
       fail-fast: false
       matrix:
         parsec:
-          - 8273dad1b1f663d3ca892764cd9c263830df2bc2
-          - 1102c1b25e362bf8c56e41b260899b0291497fd1
-          - eea0a7fce8ea0a135f8c41eb85fe2376009444a2
-          - 8f9f63640102351d576a35894b2b870d005808e7
-          - 5e5032fbfcd1a55eca26bb7d9f0e71b46702a110
-          - bc057df446107e14b6800c9e0686c439f7ff220f
-          - ac8e5900e43483d6acaa6297d05d917e7ef8d0fc
+          - b0dd8d71182026c7cea759d264b9f475b6cb9be9
+          - 070bbc79f82692d170ab84f9553e45686b1b3a33
+          - 9f1d3a23d2c254641518cd06fd43c627e42a3588
+          - 2fb677a242e18ef614d9e5b481cf5ee2203df98e
+          - eb39640741c35b97f5ee7ed23a2e5f23ecf662b5
     steps:
       - uses: actions/checkout@v4   # without the submodule: PaRSEC comes from the matrix
       - uses: actions/setup-python@v5
