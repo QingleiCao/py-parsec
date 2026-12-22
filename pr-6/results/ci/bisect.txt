@@ -1,0 +1,36 @@
+Bisection of the macOS-with-MPI redistribution failure, 2026-12-22.
+Workflow: scripts/bisect-macos.yml, on scratch branch bisect-macos-mpi of QingleiCao/py-parsec
+(macos-15 runner, Homebrew Open MPI 5.0.11; bundled PaRSEC at the given commit, built from source;
+tests/test_redistribute.py on 2 ranks, 3 runs per job). FP# = position among the 31 first-parent
+commits of ICLDisco/parsec master between bc057df44 (FP#0) and ac8e5900e (FP#31).
+
+Round 1, run 51050425782 (commit c7ba619 of the scratch branch)
+  bc057df44  FP#0   0 of 3 failed   (control, good)
+  8273dad1b  FP#5   0 of 3 failed
+  1102c1b25  FP#10  0 of 3 failed
+  eea0a7fce  FP#15  0 of 3 failed
+  8f9f63640  FP#20  3 of 3 failed
+  5e5032fbf  FP#25  3 of 3 failed
+  ac8e5900e  FP#31  3 of 3 failed   (control, bad)
+
+Round 2, run 51051213918 (797b147)
+  b0dd8d711  FP#16  0 of 3 failed
+  070bbc79f  FP#17  0 of 3 failed
+  9f1d3a23d  FP#18  3 of 3 failed   merge of ICLDisco/parsec#892, whose first commit is eb3964074
+  2fb677a24  FP#19  3 of 3 failed
+  eb3964074  (#892, parent b0dd8d711)  3 of 3 failed
+  => first bad commit: eb3964074 "PTG, remote_dep: describe a dependency in a spec; split the
+     remote description into local and wire" (2026-12-14); its parent b0dd8d711 passes.
+
+Cause, run 51051955990 (790f933): bison
+  ac8e5900e  bison 3.8.2 (Homebrew)   0 of 3 failed
+  ac8e5900e  bison 2.3 (system)       3 of 3 failed
+  eb3964074  bison 3.8.2 (Homebrew)   0 of 3 failed
+  Without bison >= 3, PaRSEC's CMake ("Could NOT find BISON: Found unsuitable version 2.3")
+  unpacks the PTG parser from contrib/pregen_flex_bison.tar, last regenerated in 1fa7751bc
+  (2026-12-03). parsec.y changed after it in 7a260d572, 5aae648fa (2026-12-05; harmless here,
+  bc057df44 passes) and eb3964074, aaace7a13, 103a53cf7 (2026-12-14, #892). At ac8e5900e the
+  archive's parsec.y.c has no "has_count" (parsec.y: 1). cmake_modules/pregen_flex_bison.cmake
+  only refuses the archive when parsec.y has uncommitted changes (git status), so a committed
+  change newer than the archive goes unnoticed. Linux hosts here have bison 3.7.4, which is why
+  the failure never reproduced on Linux.

@@ -16,7 +16,7 @@ py-parsec's sdist bundles PaRSEC \sha{f81532dbe}, which does not compile with CU
 This PR moves the bundled PaRSEC to today's master \sha{ac8e5900e}, which has both fixes (\upr{877}, \upr{861}).
 It also drops the rule that left the GPUs out of a build without MPI, configures PaRSEC without the Slurm job's variables (a second build in one Slurm step hung), and updates the Spack notes.
 On the cluster (Linux), every bundled build and test passes, and the per-task cost and GEMM throughput stay within a few percent of the baseline.
-\textbf{On macOS with MPI, four redistribution tests return wrong data on two ranks with \sha{ac8e5900e}}, while they passed with \sha{bc057df44}. CI reproduces it, Linux does not. The PR should not be merged with this PaRSEC commit until that is resolved (Section~\ref{sec:limits}).
+\textbf{On macOS with MPI, four redistribution tests return wrong data on two ranks with \sha{ac8e5900e}}, while they passed with \sha{bc057df44}. Bisection on macOS CI traced it to PaRSEC \sha{eb3964074} (\upr{892}), and the cause is in PaRSEC's build: without bison~3 (macOS has 2.3), PaRSEC compiles its PTG parser from pre-generated files that predate that commit, so PTG code is generated wrong. With bison~3.8 the same commits pass. The PR should not be merged with this PaRSEC commit as it stands (Section~\ref{sec:limits}).
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}l>{\raggedright\arraybackslash}X l}
@@ -24,7 +24,7 @@ On the cluster (Linux), every bundled build and test passes, and the per-task co
 Check & Status & Result & Evidence \\
 \midrule
 Tests on the cluster (Linux) & pass & 5 bundled variants on 3 nodes: 76/76 on one process; MPI on 2 and 4 ranks over 2 nodes: 72 passed, 4 skipped per rank; examples PASSED & \S\ref{sec:tests} \\
-CI (GitHub, 7 jobs) & \textbf{regression} & macOS~15 with MPI: 4 PTG redistribution tests wrong on 2 ranks (3 of 3 attempts); the other 6 jobs pass & \S\ref{sec:macos} \\
+CI (GitHub, 7 jobs) & \textbf{regression} & macOS~15 with MPI: 4 PTG redistribution tests wrong on 2 ranks (3 of 3 attempts); cause: a stale pre-generated PTG parser, used without bison~3; the other 6 jobs pass & \S\ref{sec:macos} \\
 Spack & partial & \texttt{parsec\textasciitilde cuda} at \sha{ac8e5900e} builds and py-parsec 0.2.0 passes on it; \texttt{+cuda} fails in PaRSEC's own tests (upstream) & \S\ref{sec:spack} \\
 Performance & small changes & per task on 1 core: insertion \INSMIN--\INSMAX\,\% more time, insertion plus completion \TOTMIN--\TOTMAX\,\% less; GEMM rate $\GEMMMIN$ to $+\GEMMMAX$\,\% & \S\ref{sec:perf} \\
 Numerical accuracy & not affected & no numerical code changes; GEMM \texttt{--check} and the exact redistribution tests cover it & \S\ref{sec:tests} \\
@@ -34,7 +34,7 @@ Profiling & not run & the differences are small and no claim rests on a breakdow
 \end{center}
 
 \noindent\textbf{Top risks} (Section~\ref{sec:limits}):
-(1) wrong redistribution results on macOS with MPI, cause unknown;
+(1) wherever bison~3 is missing (macOS by default), the bundled build of \sha{ac8e5900e} generates wrong PTG code without any warning;
 (2) Spack builds of \texttt{parsec+cuda} at current master fail, which this PR cannot fix;
 (3) inserting a task takes \INSMIN--\INSMAX\,\% more time than with the baseline PaRSEC.
 
@@ -87,9 +87,25 @@ five builds in parallel in one Slurm step & guyot & all five finish (193\,s), th
 \subsection{macOS with MPI}
 \label{sec:macos}
 
-The GitHub CI job ``Bundled PaRSEC, macos-15, with MPI'' (Apple silicon, Homebrew Open MPI 5.0.11, hwloc 2.16) fails on \sha{af84bb3} in both attempts of run 50965610175 and on \sha{\HEADSHA} in run 50970616101: on 2 ranks, \texttt{test\_redistribute\_ptg\_context\_wait}, \texttt{\_taskpool\_wait}, \texttt{\_submatrix} and \texttt{test\_dtd\_then\_ptg\_then\_dtd} find wrong values in tiles (0,0)--(0,2) of the destination (for example 46 of 72 elements of a $12\times6$ tile; the wrong values are zeros and denormals, so part of a received tile was never written). The same tests pass on one process, on every Linux job, and on macOS with MPI with \sha{bc057df44} (run 47995722599, 2026-12-08). The regression is therefore in one of the 115 PaRSEC commits between the two pins; the PTG and remote-dependency work of 2026-12-14 (\sha{eb3964074}, \sha{905ec3897}, \sha{aaace7a13}, \sha{103a53cf7}) changes how a dependency's data is described and received, and is the first suspect. This is a hypothesis: no bisection was run. A second hypothesis explains why only macOS fails: its CI runner is Apple silicon, whose weakly ordered memory exposes races that x86 hides, and master has fixed such races in DTD in the same period (\upr{929}).
+The GitHub CI job ``Bundled PaRSEC, macos-15, with MPI'' (Apple silicon, Homebrew Open MPI 5.0.11) fails on \sha{af84bb3} in both attempts of run 50965610175 and on \sha{\HEADSHA} in run 50970616101: on 2 ranks, \texttt{test\_redistribute\_ptg\_context\_wait}, \texttt{\_taskpool\_wait}, \texttt{\_submatrix} and \texttt{test\_dtd\_then\_ptg\_then\_dtd} find wrong values in tiles (0,0)--(0,2) of the destination (for example 46 of 72 elements of a $12\times6$ tile are zeros or denormals: part of a received tile was never written). The tests pass on one process, on every Linux job, and on macOS with \sha{bc057df44} (run 47995722599, same Open MPI 5.0.11). Only PTG tests fail; the DTD redistribution test passes.
 
-It does not reproduce on Linux: \texttt{test\_redistribute.py} on 2 ranks of one node passed 20 of 20 times with each pin (Open MPI 5.0.5, GCC), 10 of 10 with Clang 19, 10 of 10 with MPICH 5.0.1, and 10 of 10 with both ranks on one CPU and shared memory without single-copy (\texttt{btl\_sm\_single\_copy\_mechanism=none}, as on the CI runner). Open MPI 5.0.11 was not tried on Linux, and no ARM machine was available.
+\textbf{Bisection.} A scratch-branch workflow (\texttt{scripts/bisect-macos.yml}) built the bundled PaRSEC at chosen \texttt{master} commits on the same runner and ran \texttt{test\_redistribute.py} on 2 ranks three times each. Every job either failed all three runs or none, and both endpoints reproduced (\sha{bc057df44} passes, \sha{ac8e5900e} fails). Two rounds over the 31 first-parent commits, then into the merge of \upr{892}, give \textbf{\sha{eb3964074}} (``PTG, remote\_dep: describe a dependency in a spec; split the remote description into local and wire'', 2026-12-14) as the first bad commit: it fails, and its parent \sha{b0dd8d711} passes.
+
+\textbf{Cause.} \sha{eb3964074} changes the PTG grammar (\texttt{parsec.y}): the parser now records whether a dependency sets \texttt{count} and \texttt{displ}. CMake finds macOS's bison 2.3 too old (``Could NOT find BISON: Found unsuitable version 2.3''), and PaRSEC then unpacks its parser from \texttt{contrib/pregen\_flex\_bison.tar}, last regenerated in \sha{1fa7751bc} (2026-12-03). Its \texttt{parsec.y.c} has no \texttt{has\_count}, so on macOS the generated PTG code never marks those fields as set and takes the wrong defaults. \texttt{cmake\_modules/pregen\_flex\_bison.cmake} refuses the archive only when \texttt{parsec.y} has uncommitted changes, so a committed change newer than the archive goes unnoticed. The Linux hosts here have bison 3.7.4, which regenerates the parser: hence no Linux reproduction.
+
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+PaRSEC & bison seen by PaRSEC's CMake & Parser from & 2-rank redistribution, 3 runs \\
+\midrule
+\sha{ac8e5900e} & 2.3 (system) & pre-generated archive & 3 failed \\
+\sha{ac8e5900e} & 3.8.2 (Homebrew) & \texttt{parsec.y} & 0 failed \\
+\sha{eb3964074} & 3.8.2 (Homebrew) & \texttt{parsec.y} & 0 failed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Run IDs and every bisection step are in \texttt{results/ci/bisect.txt}. The weak-memory-ordering hypothesis of revision~1 is withdrawn.
 
 \subsection{Spack}
 \label{sec:spack}
@@ -115,8 +131,7 @@ On one core, inserting a task takes \INSMIN--\INSMAX\,\% more time with \sha{ac8
 \label{sec:limits}
 
 \begin{itemize}
-\item \textbf{Do not merge with \sha{ac8e5900e} yet.} On macOS with MPI it gives wrong redistribution results. Options: bisect the 115 commits on macOS (CI on a scratch branch, about 7 runs) and fix PaRSEC; or keep the pin at \sha{bc057df44}, which passes everywhere, for py-parsec 0.2.1.
-\item The macOS failure was not reproduced on Linux (x86), so its cause is unknown; Open MPI 5.0.11 and the weakly ordered ARM memory of the runner are the untested differences.
+\item \textbf{Do not merge with \sha{ac8e5900e} as it stands.} Wherever bison~3 is missing, the bundled build compiles PaRSEC's PTG parser from a stale archive and gives wrong PTG results without warning. Fixes: in PaRSEC, regenerate \texttt{contrib/pregen\_flex\_bison.tar} and make \texttt{pregen\_flex\_bison.cmake} detect an archive older than \texttt{parsec.y} (for example from a hash of the grammar stored with it); in py-parsec, have the bundled build require bison~3, and install it in the macOS CI job; or keep \sha{bc057df44} for 0.2.1.
 \item Spack with CUDA needs PaRSEC's CUDA tests to build without a CUDA compiler (\ppr{54} plus the two tests added since).
 \item Not evaluated: Level Zero (no DPC++ on the cluster); macOS beyond CI; GPU performance (the benchmarks run on CPUs).
 \item Performance: insertion-bound workloads pay \INSMIN--\INSMAX\,\% more time per task than with the baseline and give back about half of the completion gain of \sha{bc057df44}; end-to-end GEMM is unchanged. Measured on one Haswell node.
@@ -159,5 +174,6 @@ All measures, medians over \NROUNDS\ rounds, and speed relative to \sha{f81532db
 Date & Evaluated & Change \\
 \midrule
 2026-12-22 & \sha{fcae451} & First report. PR opened on 2026-12-08 with \sha{bc057df44}, without a report; this revision moves to \sha{ac8e5900e} and narrows the Spack note. Everything re-run on the new head. \\
+2026-12-22 & \sha{fcae451} & Revision 2: bisection of the macOS failure on CI and its cause (Section~\ref{sec:macos}); summary, risks and conclusions updated; the ARM memory-ordering hypothesis withdrawn. No code change, so tests and benchmarks are reused unchanged. \\
 \bottomrule
 \end{tabularx}
