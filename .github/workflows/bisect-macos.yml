@@ -15,17 +15,15 @@ env:
 
 jobs:
   redistribute:
-    name: PaRSEC ${{ matrix.parsec }}
+    name: PaRSEC ${{ matrix.parsec }}, ${{ matrix.bison }} bison
     runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
-        parsec:
-          - b0dd8d71182026c7cea759d264b9f475b6cb9be9
-          - 070bbc79f82692d170ab84f9553e45686b1b3a33
-          - 9f1d3a23d2c254641518cd06fd43c627e42a3588
-          - 2fb677a242e18ef614d9e5b481cf5ee2203df98e
-          - eb39640741c35b97f5ee7ed23a2e5f23ecf662b5
+        include:
+          - {parsec: ac8e5900e43483d6acaa6297d05d917e7ef8d0fc, bison: homebrew}
+          - {parsec: ac8e5900e43483d6acaa6297d05d917e7ef8d0fc, bison: system}
+          - {parsec: eb39640741c35b97f5ee7ed23a2e5f23ecf662b5, bison: homebrew}
     steps:
       - uses: actions/checkout@v4   # without the submodule: PaRSEC comes from the matrix
       - uses: actions/setup-python@v5
@@ -33,6 +31,11 @@ jobs:
           python-version: "3.12"
       - name: Install MPI
         run: brew install open-mpi
+      - name: Install bison 3 (Homebrew)
+        if: matrix.bison == 'homebrew'
+        run: |
+          brew install bison
+          echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
       - name: Fetch PaRSEC ${{ matrix.parsec }}
         run: |
           git -C third_party/parsec init -q
@@ -43,7 +46,10 @@ jobs:
         env:
           PY_PARSEC_BUILD_PARSEC: "1"
           PY_PARSEC_MPI: "on"
-        run: python -m pip install -v ".[test]"
+        run: |
+          bison --version | head -1
+          python -m pip install -v ".[test]" 2>&1 | tee /tmp/pip.log
+          grep -E "BISON|parsec.y.c" /tmp/pip.log || true
       - name: Check the build
         run: |
           cd /tmp
