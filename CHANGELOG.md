@@ -6,7 +6,7 @@ change the API.
 
 ## Unreleased
 
-- The bundled PaRSEC moves to `master` commit bc057df44 (2026-12-07), which
+- The bundled PaRSEC moves to `master` commit ac8e5900e (2026-12-21), which
   builds with CUDA 12.8 or 12.9 and GCC 14 (ICLDisco/parsec#877) and links
   GPU support without MPI (ICLDisco/parsec#861): the bundled build no longer
   leaves the GPUs out when it finds no MPI.
