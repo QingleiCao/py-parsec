@@ -13,7 +13,7 @@ change the API.
 - The bundled build requires bison 3 and flex 2.6. Without them, PaRSEC
   builds its PTG parser from pre-generated files that predate its grammar at
   the bundled commit, and PTG code built that way gives wrong results (found
-  on macOS, which ships bison 2.3; QingleiCao/parsec#71).
+  on macOS, which ships bison 2.3; ICLDisco/parsec#951).
 - The bundled build configures PaRSEC without the variables of the Slurm job.
   PaRSEC's configuration runs a small MPI program, and inside a Slurm step
   only the first such program gets through; a second build in the same step,

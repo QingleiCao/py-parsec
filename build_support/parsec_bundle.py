@@ -170,7 +170,7 @@ def find_cmake():
 # Without bison 3 or flex 2.6, PaRSEC takes the parser of its PTG compiler from
 # contrib/pregen_flex_bison.tar, which at the bundled commit predates its grammar:
 # PTG code built that way ignores the count and displacement of a dependency, and
-# gives wrong results (QingleiCao/parsec#71). So the bundled build requires both.
+# gives wrong results (ICLDisco/parsec#951). So the bundled build requires both.
 PARSER_TOOLS = (("bison", "BISON_EXECUTABLE", (3, 0)), ("flex", "FLEX_EXECUTABLE", (2, 6)))
 
 
