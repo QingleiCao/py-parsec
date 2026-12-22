@@ -2,8 +2,8 @@
 
 Bundle PaRSEC master `ac8e5900e`: CUDA 12.8/12.9 with GCC 14, GPUs without MPI.
 
-- **Report:** [`py-parsec-pr6-technical-report.pdf`](py-parsec-pr6-technical-report.pdf), revision 3, 2026-12-22 (revision 2 added the bisection of the macOS failure and its cause; revision 3 the fix, evaluated at dd374e0).
-- **Evaluated:** branch `bump-parsec`, head `dd374e0` (bundles PaRSEC `ac8e5900e`). **Baseline:** `main` `77bdd26` (py-parsec 0.2.0, bundles PaRSEC `f81532dbe`).
+- **Report:** [`py-parsec-pr6-technical-report.pdf`](py-parsec-pr6-technical-report.pdf), revision 4, 2026-12-22 (revision 2 added the bisection of the macOS failure and its cause; revision 3 the fix, tested at dd374e0; revision 4 the move of the PaRSEC fix to ICLDisco/parsec#951 and a corrected commit in the CI history).
+- **Evaluated:** branch `bump-parsec`, head `4b5c56a` (bundles PaRSEC `ac8e5900e`). **Baseline:** `main` `77bdd26` (py-parsec 0.2.0, bundles PaRSEC `f81532dbe`).
 
 ## Contents
 
