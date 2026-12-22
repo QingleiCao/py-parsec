@@ -24,3 +24,14 @@ run 50970616101 head fcae451 attempt 1 failure 2026-12-22T04:17:02Z
   success Bundled PaRSEC, ubuntu-24.04, without MPI
   success Bundled PaRSEC, macos-15, without MPI
 attempt 1 macOS-MPI: failure
+
+run 51056397430 head dd374e0 attempt 1 success 2026-12-22T12:22:53Z
+  success Python 3.13, PaRSEC Release
+  success Python 3.10, PaRSEC Debug
+  success sdist
+  success Bundled PaRSEC, macos-15, with MPI
+  success Bundled PaRSEC, macos-15, without MPI
+  success Bundled PaRSEC, ubuntu-24.04, with MPI
+  success Bundled PaRSEC, ubuntu-24.04, without MPI
+
+run 51055515003 (scratch branch, commit 2fa9266): PaRSEC ec7957893 (QingleiCao/parsec#71) with macOS bison 2.3: 0 of 3 failed; master e444c7805 with bison 2.3: 3 of 3 failed

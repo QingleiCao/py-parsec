@@ -16,7 +16,7 @@ py-parsec's sdist bundles PaRSEC \sha{f81532dbe}, which does not compile with CU
 This PR moves the bundled PaRSEC to today's master \sha{ac8e5900e}, which has both fixes (\upr{877}, \upr{861}).
 It also drops the rule that left the GPUs out of a build without MPI, configures PaRSEC without the Slurm job's variables (a second build in one Slurm step hung), and updates the Spack notes.
 On the cluster (Linux), every bundled build and test passes, and the per-task cost and GEMM throughput stay within a few percent of the baseline.
-\textbf{On macOS with MPI, four redistribution tests return wrong data on two ranks with \sha{ac8e5900e}}, while they passed with \sha{bc057df44}. Bisection on macOS CI traced it to PaRSEC \sha{eb3964074} (\upr{892}), and the cause is in PaRSEC's build: without bison~3 (macOS has 2.3), PaRSEC compiles its PTG parser from pre-generated files that predate that commit, so PTG code is generated wrong. With bison~3.8 the same commits pass. The PR should not be merged with this PaRSEC commit as it stands (Section~\ref{sec:limits}).
+\textbf{On macOS with MPI, four redistribution tests return wrong data on two ranks with \sha{ac8e5900e}}, while they passed with \sha{bc057df44}. Bisection on macOS CI traced it to PaRSEC \sha{eb3964074} (\upr{892}), and the cause is in PaRSEC's build: without bison~3 (macOS has 2.3), PaRSEC compiles its PTG parser from pre-generated files that predate that commit, so PTG code is generated wrong. With bison~3.8 the same commits pass. This revision makes the bundled build require bison~3 and flex~2.6, stopping with instructions otherwise, and installs bison in the macOS CI jobs: all 7 CI jobs pass. The fix in PaRSEC itself is \ppr{71}.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}l>{\raggedright\arraybackslash}X l}
@@ -24,7 +24,7 @@ On the cluster (Linux), every bundled build and test passes, and the per-task co
 Check & Status & Result & Evidence \\
 \midrule
 Tests on the cluster (Linux) & pass & 5 bundled variants on 3 nodes: 76/76 on one process; MPI on 2 and 4 ranks over 2 nodes: 72 passed, 4 skipped per rank; examples PASSED & \S\ref{sec:tests} \\
-CI (GitHub, 7 jobs) & \textbf{regression} & macOS~15 with MPI: 4 PTG redistribution tests wrong on 2 ranks (3 of 3 attempts); cause: a stale pre-generated PTG parser, used without bison~3; the other 6 jobs pass & \S\ref{sec:macos} \\
+CI (GitHub, 7 jobs) & pass & 7 of 7 on \sha{\HEADSHA}; macOS with MPI failed on \sha{fcae451} (stale PTG parser without bison~3) and passes with Homebrew's bison 3.8.2 & \S\ref{sec:macos} \\
 Spack & partial & \texttt{parsec\textasciitilde cuda} at \sha{ac8e5900e} builds and py-parsec 0.2.0 passes on it; \texttt{+cuda} fails in PaRSEC's own tests (upstream) & \S\ref{sec:spack} \\
 Performance & small changes & per task on 1 core: insertion \INSMIN--\INSMAX\,\% more time, insertion plus completion \TOTMIN--\TOTMAX\,\% less; GEMM rate $\GEMMMIN$ to $+\GEMMMAX$\,\% & \S\ref{sec:perf} \\
 Numerical accuracy & not affected & no numerical code changes; GEMM \texttt{--check} and the exact redistribution tests cover it & \S\ref{sec:tests} \\
@@ -34,7 +34,7 @@ Profiling & not run & the differences are small and no claim rests on a breakdow
 \end{center}
 
 \noindent\textbf{Top risks} (Section~\ref{sec:limits}):
-(1) wherever bison~3 is missing (macOS by default), the bundled build of \sha{ac8e5900e} generates wrong PTG code without any warning;
+(1) building the bundled PaRSEC now requires bison~3 and flex~2.6 (macOS users: \texttt{brew install bison}), without which it would generate wrong PTG code;
 (2) Spack builds of \texttt{parsec+cuda} at current master fail, which this PR cannot fix;
 (3) inserting a task takes \INSMIN--\INSMAX\,\% more time than with the baseline PaRSEC.
 
@@ -55,6 +55,7 @@ Commit & Change \\
 \sha{92eb7bb} & Run PaRSEC's CMake configure and build without \texttt{SLURM\_*}, \texttt{PMIX\_*}, \texttt{PMI\_*} (\texttt{\_without\_job\_env()}). PaRSEC's configure runs a small MPI program on its own; in a Slurm step only the first such program gets through. \\
 \sha{07afce1}, \sha{fcae451} & Spack README: master of 2026-12-03 and later does not build under Spack with CUDA; give the commit to use meanwhile. \\
 \sha{af84bb3} & Bundle \sha{ac8e5900e}. \\
+\sha{dd374e0} & Require bison~3 and flex~2.6 before configuring the bundled PaRSEC (\texttt{\_parser\_tools\_problem()}, on the \texttt{PATH} or as named in \texttt{PARSEC\_CMAKE\_ARGS}); macOS CI installs Homebrew's bison; README and CHANGELOG. \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -64,7 +65,7 @@ Commit & Change \\
 \section{Correctness}
 \label{sec:tests}
 
-The runs below use the sdist of \sha{\HEADSHA} (bundling \sha{ac8e5900e}), built by \texttt{pip} on the ICL cluster; where a comparison says ``each pin'', the same tests also ran on the build of \sha{bc057df44}. GPU runs cap PaRSEC at 20\,\% of one device.
+The cluster runs below used the sdist of \sha{fcae451} (bundling \sha{ac8e5900e}), built by \texttt{pip}; the only later commit, \sha{dd374e0}, adds a check that runs before PaRSEC is configured, so with bison~3 present (bison 3.7.4 here) the build is the same, and its own tests are the last two rows; where a comparison says ``each pin'', the same tests also ran on the build of \sha{bc057df44}. GPU runs cap PaRSEC at 20\,\% of one device.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.6cm}X}
@@ -78,6 +79,8 @@ GCC 14 with CUDA 12.9 (MPI, CUDA) & guyot & 76 passed; did not compile before \u
 HIP without MPI & histamine3 & 76 passed; 1 HIP device \\
 default and GCC 14/CUDA 12.9, MPI & guyot + serotonin & 2 ranks (1 and 3 cores) and 4 ranks: 72 passed, 4 skipped on every rank; \texttt{dtd\_gemm.py --check} and \texttt{redistribute.py} on 4 ranks: PASSED on all ranks \\
 five builds in parallel in one Slurm step & guyot & all five finish (193\,s), three of them running PaRSEC's MPI check; before \sha{92eb7bb}, two of three hung \\
+\sha{\HEADSHA}, default build (bison 3.7.4) & b05 & 76 passed; redistribution tests on 2 ranks pass \\
+\sha{\HEADSHA} with a bison 2.3 first on the \texttt{PATH} & methane & \texttt{pip} stops after 7\,s with the message, before CMake runs; the check also reports a missing bison or flex, and accepts a bison named in \texttt{PARSEC\_CMAKE\_ARGS} \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -107,6 +110,8 @@ PaRSEC & bison seen by PaRSEC's CMake & Parser from & 2-rank redistribution, 3 r
 
 \noindent Run IDs and every bisection step are in \texttt{results/ci/bisect.txt}. The weak-memory-ordering hypothesis of revision~1 is withdrawn.
 
+\textbf{Fix.} \sha{\HEADSHA} requires bison~3 and flex~2.6 for the bundled build, and the macOS CI jobs install Homebrew's bison; run 51056397430 passes all 7 jobs, macOS with MPI included (76 passed on one process, 72 passed and 4 skipped on each of 2 ranks, examples PASSED). In PaRSEC, \ppr{71} regenerates the archive and makes the build refuse an archive older than its sources; with it, macOS's own bison 2.3 also passes (run 51055515003).
+
 \subsection{Spack}
 \label{sec:spack}
 
@@ -131,7 +136,7 @@ On one core, inserting a task takes \INSMIN--\INSMAX\,\% more time with \sha{ac8
 \label{sec:limits}
 
 \begin{itemize}
-\item \textbf{Do not merge with \sha{ac8e5900e} as it stands.} Wherever bison~3 is missing, the bundled build compiles PaRSEC's PTG parser from a stale archive and gives wrong PTG results without warning. Fixes: in PaRSEC, regenerate \texttt{contrib/pregen\_flex\_bison.tar} and make \texttt{pregen\_flex\_bison.cmake} detect an archive older than \texttt{parsec.y} (for example from a hash of the grammar stored with it); in py-parsec, have the bundled build require bison~3, and install it in the macOS CI job; or keep \sha{bc057df44} for 0.2.1.
+\item \textbf{New build requirement.} Building the bundled PaRSEC now needs bison~3 and flex~2.6: without them, PaRSEC at \sha{ac8e5900e} would compile its PTG parser from a stale archive and give wrong PTG results. Most Linux systems have both; macOS needs \texttt{brew install bison}. Once \ppr{71} (or an equivalent) is in PaRSEC, PaRSEC itself refuses a stale archive, and the requirement could be relaxed.
 \item Spack with CUDA needs PaRSEC's CUDA tests to build without a CUDA compiler (\ppr{54} plus the two tests added since).
 \item Not evaluated: Level Zero (no DPC++ on the cluster); macOS beyond CI; GPU performance (the benchmarks run on CPUs).
 \item Performance: insertion-bound workloads pay \INSMIN--\INSMAX\,\% more time per task than with the baseline and give back about half of the completion gain of \sha{bc057df44}; end-to-end GEMM is unchanged. Measured on one Haswell node.
@@ -175,5 +180,6 @@ Date & Evaluated & Change \\
 \midrule
 2026-12-22 & \sha{fcae451} & First report. PR opened on 2026-12-08 with \sha{bc057df44}, without a report; this revision moves to \sha{ac8e5900e} and narrows the Spack note. Everything re-run on the new head. \\
 2026-12-22 & \sha{fcae451} & Revision 2: bisection of the macOS failure on CI and its cause (Section~\ref{sec:macos}); summary, risks and conclusions updated; the ARM memory-ordering hypothesis withdrawn. No code change, so tests and benchmarks are reused unchanged. \\
+2026-12-22 & \sha{dd374e0} & Revision 3: the bison/flex requirement and the macOS CI fix (\sha{dd374e0}); CI green; tests of the check added. Cluster tests, benchmarks and Spack results reused: the new commit only adds a check before PaRSEC is configured, so it cannot change a build with bison~3. \\
 \bottomrule
 \end{tabularx}
