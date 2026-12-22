@@ -1,8 +1,11 @@
 \input{../common/preamble.tex}
 \renewcommand{\fpr}[1]{QingleiCao/py-parsec\##1}
 \newcommand{\ppr}[1]{QingleiCao/parsec\##1}
+% \input inside a table: the primitive, so that a \bottomrule may follow it
+\makeatletter\newcommand{\tinput}[1]{\@@input #1 }\makeatother
 \input{meta.tex}
 \input{res_macros.tex}
+\input{res_cause_macros.tex}
 \title{\vspace{-1.2cm}Bundle PaRSEC master \sha{ac8e5900e}: technical report for \fpr{6}}
 \author{}
 \date{\vspace{-1.2cm}}

@@ -1,0 +1,6 @@
+ac8-phfix b=512 CHECK kernels: 3072 of 3072  relative error: 8.01e-15  CORRECT
+ac8-phfix b=1024 CHECK kernels: 3072 of 3072  relative error: 9.56e-15  CORRECT
+ac8-phfix b=2048 CHECK kernels: 3072 of 3072  relative error: 1.74e-14  CORRECT
+ac8-noopfix b=512 CHECK kernels: 3072 of 3072  relative error: 8.01e-15  CORRECT
+ac8-noopfix b=1024 CHECK kernels: 3072 of 3072  relative error: 9.56e-15  CORRECT
+ac8-noopfix b=2048 CHECK kernels: 3072 of 3072  relative error: 1.74e-14  CORRECT

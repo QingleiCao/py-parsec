@@ -1,0 +1,25 @@
+== c-1tile {'f81532dbe': [7173.4, 7861.3, 84.2], 'bc057df44': [7645.9, 8203.3, 89.0], 'ac8e5900e': [8051.1, 8861.9, 102.2], 'e444c7805': [8205.8, 9305.4, 110.3]}
+  b5a25874f instr   +234 locks  +12.9 cycles   +771  2026-12-02 Let NEW buffers go away after their last reader, on the device too (#8
+  3f8efde62 instr   +191 locks   +0.1 cycles     -9  2026-12-02 dtd: implement PARSEC_ATOMIC_WRITE (#824)
+  c035f0960 instr     +5 locks   -4.1 cycles   -348  2026-12-04 Fix the lost and late receive buffers behind the new_copy:mp flakes (#
+  dc18bdbbe instr   +114 locks   -4.3 cycles   -389  2026-12-07 dtd: count insertions for the insertion window per execution stream (#
+  18e2ed68e instr   +102 locks   -2.0 cycles   +264  2026-12-09 runtime: batch task-count decrements per execution stream (#856)
+  9ae52c665 instr    +42 locks   +2.1 cycles   +268  2026-12-10 DTD: serve the successors of a device task from the copy it wrote (fix
+  0d7484c5f instr    -94 locks   -7.9 cycles   -710  2026-12-10 data: cheaper release of data copies, and only through PARSEC_DATA_COP
+  b0dd8d711 instr   +114 locks   +1.9 cycles   +317  2026-12-13 GPU: fix hangs and lost updates when the device runs short of memory (
+  8f9f63640 instr    +79 locks  +14.9 cycles   +483  2026-12-14 DTD: fix intermittent multi-rank failures on weakly ordered CPUs (#929
+  505a63120 instr    +42 locks   +3.9 cycles    -48  2026-12-17 dtd: route a late flush through the latest-copy path of late successor
+  510af9b87 instr   +118 locks   +8.0 cycles   +275  2026-12-21 DTD: submit a directly inserted CPU task like a CPU chore, and fix the
+== c-3tiles {'f81532dbe': [22766.8, 26206.8, 279.2], 'bc057df44': [24258.8, 28012.5, 290.1], 'ac8e5900e': [25750.7, 30402.3, 333.3], 'e444c7805': [26279.2, 31605.0, 357.4]}
+  b5a25874f instr   +685 locks  +39.0 cycles  +1916  2026-12-02 Let NEW buffers go away after their last reader, on the device too (#8
+  3f8efde62 instr   +705 locks   -0.1 cycles   +949  2026-12-02 dtd: implement PARSEC_ATOMIC_WRITE (#824)
+  c035f0960 instr     -5 locks  -15.8 cycles   -541  2026-12-04 Fix the lost and late receive buffers behind the new_copy:mp flakes (#
+  dc18bdbbe instr   +286 locks  -11.8 cycles  -1116  2026-12-07 dtd: count insertions for the insertion window per execution stream (#
+  18e2ed68e instr   +310 locks   -6.0 cycles   +669  2026-12-09 runtime: batch task-count decrements per execution stream (#856)
+  9ae52c665 instr   +173 locks   +5.9 cycles   -218  2026-12-10 DTD: serve the successors of a device task from the copy it wrote (fix
+  0d7484c5f instr   -415 locks  -31.9 cycles  -1719  2026-12-10 data: cheaper release of data copies, and only through PARSEC_DATA_COP
+  eea0a7fce instr   +356 locks   +0.0 cycles   +142  2026-12-12 DTD: hand the successors of a reader what the reader was handed, and g
+  b0dd8d711 instr   +487 locks  +10.0 cycles   +853  2026-12-13 GPU: fix hangs and lost updates when the device runs short of memory (
+  8f9f63640 instr   +266 locks  +52.8 cycles  +1761  2026-12-14 DTD: fix intermittent multi-rank failures on weakly ordered CPUs (#929
+  505a63120 instr   +129 locks  +12.0 cycles   -708  2026-12-17 dtd: route a late flush through the latest-copy path of late successor
+  510af9b87 instr   +352 locks  +24.1 cycles   +998  2026-12-21 DTD: submit a directly inserted CPU task like a CPU chore, and fix the

@@ -1,0 +1,16 @@
+commit,tile,verdict,relative_error,time_s
+f81532dbe b=512 CHECK kernels: 3072 of 3072  relative error: 8.01e-15  CORRECT
+f81532dbe b=1024 CHECK kernels: 3072 of 3072  relative error: 9.56e-15  CORRECT
+f81532dbe b=2048 CHECK kernels: 3072 of 3072  relative error: 1.74e-14  CORRECT
+bc057df44 b=512 CHECK kernels: 3072 of 3072  relative error: 8.01e-15  CORRECT
+bc057df44 b=1024 CHECK kernels: 3072 of 3072  relative error: 9.56e-15  CORRECT
+bc057df44 b=2048 CHECK kernels: 3072 of 3072  relative error: 1.74e-14  CORRECT
+ac8e5900e b=512 CHECK kernels: 3072 of 3072  relative error: 8.01e-15  CORRECT
+ac8e5900e b=1024 CHECK kernels: 3072 of 3072  relative error: 9.56e-15  CORRECT
+ac8e5900e b=2048 CHECK kernels: 3072 of 3072  relative error: 1.74e-14  CORRECT
+ac8-flushfix b=512 CHECK kernels: 3072 of 3072  relative error: 8.01e-15  CORRECT
+ac8-flushfix b=1024 CHECK kernels: 3072 of 3072  relative error: 9.56e-15  CORRECT
+ac8-flushfix b=2048 CHECK kernels: 3072 of 3072  relative error: 1.74e-14  CORRECT
+ac8-both b=512 CHECK kernels: 3072 of 3072  relative error: 8.01e-15  CORRECT
+ac8-both b=1024 CHECK kernels: 3072 of 3072  relative error: 9.56e-15  CORRECT
+ac8-both b=2048 CHECK kernels: 3072 of 3072  relative error: 1.74e-14  CORRECT

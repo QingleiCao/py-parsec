@@ -1,0 +1,116 @@
+== default window, c-1tile: medians per task; % vs f81532dbe
+  insert   f81532dbe  n=12 ns=  1950.6 ( +0.0%) [1895,2379] instr=   3838 ucycles=   3215 locks=  39.7
+  insert   bc057df44  n=12 ns=  1961.4 ( +0.6%) [1909,2163] instr=   4061 ucycles=   3175 locks=  37.7
+  insert   bc0-light  n=12 ns=  1920.0 ( -1.6%) [1883,2106] instr=   4042 ucycles=   3091 locks=  34.8
+  insert   2fb677a24  n=12 ns=  2003.1 ( +2.7%) [1971,2242] instr=   4182 ucycles=   3207 locks=  37.7
+  insert   8f9f63640  n=12 ns=  2030.7 ( +4.1%) [1993,2111] instr=   4230 ucycles=   3314 locks=  40.8
+  insert   ac8e5900e  n=12 ns=  2033.7 ( +4.3%) [1983,2124] instr=   4262 ucycles=   3342 locks=  40.5
+  insert   ac8-light  n=12 ns=  1992.1 ( +2.1%) [1941,2694] instr=   4239 ucycles=   3192 locks=  36.6
+  insert   e444c7805  n=12 ns=  2086.2 ( +7.0%) [2017,2202] instr=   4235 ucycles=   3502 locks=  44.9
+  flush    f81532dbe  n=12 ns=  2155.4 ( +0.0%) [2026,2514] instr=   3039 ucycles=   3904 locks=  44.1
+  flush    bc057df44  n=12 ns=  1570.3 (-27.1%) [1500,2069] instr=   2969 ucycles=   3985 locks=  51.8
+  flush    bc0-light  n=12 ns=  1491.6 (-30.8%) [1447,1642] instr=   3024 ucycles=   3741 locks=  45.1
+  flush    2fb677a24  n=12 ns=  1543.4 (-28.4%) [1505,1709] instr=   3071 ucycles=   3878 locks=  45.6
+  flush    8f9f63640  n=12 ns=  1689.7 (-21.6%) [1652,1890] instr=   3183 ucycles=   4248 locks=  57.1
+  flush    ac8e5900e  n=12 ns=  1719.4 (-20.2%) [1650,1925] instr=   3284 ucycles=   4284 locks=  60.9
+  flush    ac8-light  n=12 ns=  1593.0 (-26.1%) [1503,2037] instr=   3279 ucycles=   3889 locks=  44.8
+  flush    e444c7805  n=12 ns=  1809.6 (-16.0%) [1688,1896] instr=   3325 ucycles=   4602 locks=  65.1
+  total    f81532dbe  n=12 ns=  4100.3 ( +0.0%) [3978,4907] instr=   6934 ucycles=   7177 locks=  84.2
+  total    bc057df44  n=12 ns=  3554.5 (-13.3%) [3466,4248] instr=   7006 ucycles=   7183 locks=  90.6
+  total    bc0-light  n=12 ns=  3436.2 (-16.2%) [3378,3762] instr=   7102 ucycles=   6871 locks=  80.1
+  total    2fb677a24  n=12 ns=  3569.4 (-12.9%) [3519,3968] instr=   7283 ucycles=   7099 locks=  83.7
+  total    8f9f63640  n=12 ns=  3751.4 ( -8.5%) [3690,4014] instr=   7464 ucycles=   7594 locks=  98.0
+  total    ac8e5900e  n=12 ns=  3757.4 ( -8.4%) [3696,4059] instr=   7600 ucycles=   7679 locks= 101.7
+  total    ac8-light  n=12 ns=  3575.3 (-12.8%) [3506,4740] instr=   7576 ucycles=   7069 locks=  81.6
+  total    e444c7805  n=12 ns=  3880.8 ( -5.4%) [3769,4083] instr=   7621 ucycles=   8077 locks= 110.8
+== default window, c-3tiles: medians per task; % vs f81532dbe
+  insert   f81532dbe  n=12 ns=  6577.8 ( +0.0%) [6515,6790] instr=  12905 ucycles=  11169 locks= 131.8
+  insert   bc057df44  n=12 ns=  6655.5 ( +1.2%) [6618,7489] instr=  13367 ucycles=  11307 locks= 127.2
+  insert   bc0-light  n=12 ns=  6582.3 ( +0.1%) [6529,7002] instr=  13464 ucycles=  11131 locks= 118.4
+  insert   2fb677a24  n=12 ns=  6889.1 ( +4.7%) [6859,7460] instr=  14271 ucycles=  11841 locks= 130.3
+  insert   8f9f63640  n=12 ns=  7000.9 ( +6.4%) [6974,7641] instr=  14360 ucycles=  12006 locks= 143.0
+  insert   ac8e5900e  n=12 ns=  7057.4 ( +7.3%) [7015,7475] instr=  14424 ucycles=  12105 locks= 143.0
+  insert   ac8-light  n=12 ns=  6987.1 ( +6.2%) [6908,8650] instr=  14434 ucycles=  11793 locks= 130.1
+  insert   e444c7805  n=12 ns=  7226.6 ( +9.9%) [7163,7425] instr=  14532 ucycles=  12563 locks= 155.4
+  flush    f81532dbe  n=12 ns=  6786.5 ( +0.0%) [6659,7398] instr=   9310 ucycles=  13242 locks= 146.0
+  flush    bc057df44  n=12 ns=  5138.9 (-24.3%) [5081,6411] instr=   9209 ucycles=  13110 locks= 162.7
+  flush    bc0-light  n=12 ns=  5232.1 (-22.9%) [4898,5722] instr=   9222 ucycles=  12830 locks= 145.4
+  flush    2fb677a24  n=12 ns=  5082.1 (-25.1%) [4950,5604] instr=   9435 ucycles=  12967 locks= 137.1
+  flush    8f9f63640  n=12 ns=  5587.4 (-17.7%) [5462,6194] instr=   9608 ucycles=  14183 locks= 176.9
+  flush    ac8e5900e  n=12 ns=  5612.9 (-17.3%) [5556,6297] instr=   9821 ucycles=  14350 locks= 189.0
+  flush    ac8-light  n=12 ns=  5247.6 (-22.7%) [5084,6362] instr=   9775 ucycles=  13117 locks= 139.2
+  flush    e444c7805  n=12 ns=  5937.5 (-12.5%) [5715,6491] instr=  10023 ucycles=  15146 locks= 201.0
+  total    f81532dbe  n=12 ns= 13429.0 ( +0.0%) [13202,14129] instr=  22282 ucycles=  24329 locks= 278.2
+  total    bc057df44  n=12 ns= 11882.6 (-11.5%) [11712,13917] instr=  22644 ucycles=  24405 locks= 290.4
+  total    bc0-light  n=12 ns= 11846.9 (-11.8%) [11496,12684] instr=  22654 ucycles=  23899 locks= 264.3
+  total    2fb677a24  n=12 ns= 12247.9 ( -8.8%) [11838,12527] instr=  23741 ucycles=  25057 locks= 268.1
+  total    8f9f63640  n=12 ns= 12633.8 ( -5.9%) [12455,13598] instr=  24020 ucycles=  26175 locks= 320.2
+  total    ac8e5900e  n=12 ns= 12754.7 ( -5.0%) [12582,13427] instr=  24289 ucycles=  26473 locks= 332.5
+  total    ac8-light  n=12 ns= 12295.1 ( -8.4%) [12008,15023] instr=  24232 ucycles=  24897 locks= 269.7
+  total    e444c7805  n=12 ns= 13320.4 ( -0.8%) [12950,13682] instr=  24603 ucycles=  27788 locks= 356.9
+== no window, c-1tile: medians per task; % vs f81532dbe
+  insert   f81532dbe  n=12 ns=  1663.0 ( +0.0%) [1602,1825] instr=   2827 ucycles=   2415 locks=  31.1
+  insert   bc057df44  n=12 ns=  1695.2 ( +1.9%) [1634,1738] instr=   3017 ucycles=   2451 locks=  29.0
+  insert   bc0-light  n=12 ns=  1655.5 ( -0.5%) [1595,1725] instr=   3013 ucycles=   2396 locks=  26.1
+  insert   2fb677a24  n=12 ns=  1694.8 ( +1.9%) [1642,1741] instr=   3044 ucycles=   2452 locks=  29.1
+  insert   8f9f63640  n=12 ns=  1716.6 ( +3.2%) [1666,1933] instr=   3070 ucycles=   2500 locks=  31.1
+  insert   ac8e5900e  n=12 ns=  1726.9 ( +3.8%) [1670,1848] instr=   3061 ucycles=   2542 locks=  31.1
+  insert   ac8-light  n=12 ns=  1708.3 ( +2.7%) [1644,1778] instr=   3058 ucycles=   2434 locks=  28.1
+  insert   e444c7805  n=12 ns=  1735.6 ( +4.4%) [1683,1792] instr=   3063 ucycles=   2551 locks=  31.0
+  execute  f81532dbe  n=12 ns=   410.1 ( +0.0%) [407,507] instr=   1180 ucycles=   1054 locks=   9.0
+  execute  bc057df44  n=12 ns=   393.0 ( -4.2%) [389,493] instr=   1195 ucycles=   1009 locks=   9.0
+  execute  bc0-light  n=12 ns=   387.1 ( -5.6%) [384,452] instr=   1194 ucycles=    997 locks=   9.0
+  execute  2fb677a24  n=12 ns=   427.1 ( +4.1%) [422,529] instr=   1314 ucycles=   1096 locks=   9.0
+  execute  8f9f63640  n=12 ns=   433.9 ( +5.8%) [430,544] instr=   1310 ucycles=   1113 locks=  10.1
+  execute  ac8e5900e  n=12 ns=   399.5 ( -2.6%) [396,488] instr=   1343 ucycles=   1031 locks=  10.0
+  execute  ac8-light  n=12 ns=   387.9 ( -5.4%) [386,454] instr=   1337 ucycles=    998 locks=   9.0
+  execute  e444c7805  n=12 ns=   447.0 ( +9.0%) [444,514] instr=   1424 ucycles=   1151 locks=  14.0
+  flush    f81532dbe  n=12 ns=  2204.2 ( +0.0%) [2170,2427] instr=   3150 ucycles=   4279 locks=  44.0
+  flush    bc057df44  n=12 ns=  2427.3 (+10.1%) [2373,2727] instr=   3415 ucycles=   4801 locks=  51.0
+  flush    bc0-light  n=12 ns=  2399.4 ( +8.9%) [2352,2680] instr=   3407 ucycles=   4725 locks=  46.0
+  flush    2fb677a24  n=12 ns=  2449.6 (+11.1%) [2395,2774] instr=   3514 ucycles=   4870 locks=  45.1
+  flush    8f9f63640  n=12 ns=  2617.1 (+18.7%) [2557,2983] instr=   3569 ucycles=   5300 locks=  57.0
+  flush    ac8e5900e  n=12 ns=  2628.9 (+19.3%) [2575,2905] instr=   3647 ucycles=   5342 locks=  61.1
+  flush    ac8-light  n=12 ns=  2491.8 (+13.1%) [2445,2756] instr=   3631 ucycles=   4960 locks=  46.0
+  flush    e444c7805  n=12 ns=  2728.7 (+23.8%) [2687,3042] instr=   3736 ucycles=   5593 locks=  65.0
+  total    f81532dbe  n=12 ns=  4339.1 ( +0.0%) [4224,4698] instr=   7157 ucycles=   7761 locks=  84.2
+  total    bc057df44  n=12 ns=  4533.4 ( +4.5%) [4447,4958] instr=   7627 ucycles=   8240 locks=  89.0
+  total    bc0-light  n=12 ns=  4468.9 ( +3.0%) [4389,4727] instr=   7618 ucycles=   8114 locks=  81.1
+  total    2fb677a24  n=12 ns=  4587.1 ( +5.7%) [4513,4945] instr=   7873 ucycles=   8391 locks=  83.2
+  total    8f9f63640  n=12 ns=  4792.8 (+10.5%) [4709,5224] instr=   7945 ucycles=   8855 locks=  98.2
+  total    ac8e5900e  n=12 ns=  4818.8 (+11.1%) [4693,5091] instr=   8052 ucycles=   8883 locks= 102.1
+  total    ac8-light  n=12 ns=  4631.8 ( +6.7%) [4548,4866] instr=   8024 ucycles=   8368 locks=  83.1
+  total    e444c7805  n=12 ns=  4948.8 (+14.1%) [4860,5248] instr=   8229 ucycles=   9291 locks= 110.1
+== no window, c-3tiles: medians per task; % vs f81532dbe
+  insert   f81532dbe  n=12 ns=  5456.0 ( +0.0%) [5366,5591] instr=   8999 ucycles=   8147 locks= 100.1
+  insert   bc057df44  n=12 ns=  5538.4 ( +1.5%) [5412,5711] instr=   9691 ucycles=   8272 locks=  94.1
+  insert   bc0-light  n=12 ns=  5441.0 ( -0.3%) [5340,5548] instr=   9684 ucycles=   8015 locks=  86.1
+  insert   2fb677a24  n=12 ns=  5613.6 ( +2.9%) [5515,6052] instr=   9788 ucycles=   8399 locks=  94.1
+  insert   8f9f63640  n=12 ns=  5695.8 ( +4.4%) [5592,6428] instr=   9899 ucycles=   8589 locks= 102.1
+  insert   ac8e5900e  n=12 ns=  5742.6 ( +5.3%) [5593,5791] instr=   9880 ucycles=   8627 locks= 102.1
+  insert   ac8-light  n=12 ns=  5633.9 ( +3.3%) [5557,5768] instr=   9872 ucycles=   8361 locks=  94.1
+  insert   e444c7805  n=12 ns=  5750.1 ( +5.4%) [5621,5987] instr=   9879 ucycles=   8675 locks= 102.1
+  execute  f81532dbe  n=12 ns=  1513.1 ( +0.0%) [1487,1901] instr=   4152 ucycles=   3869 locks=  33.0
+  execute  bc057df44  n=12 ns=  1494.0 ( -1.3%) [1486,1958] instr=   4144 ucycles=   3841 locks=  33.0
+  execute  bc0-light  n=12 ns=  1519.3 ( +0.4%) [1494,1932] instr=   4145 ucycles=   3891 locks=  33.0
+  execute  2fb677a24  n=12 ns=  1707.3 (+12.8%) [1673,2099] instr=   4748 ucycles=   4351 locks=  37.1
+  execute  8f9f63640  n=12 ns=  1727.5 (+14.2%) [1719,2144] instr=   4753 ucycles=   4453 locks=  42.1
+  execute  ac8e5900e  n=12 ns=  1700.7 (+12.4%) [1693,2136] instr=   4845 ucycles=   4380 locks=  42.0
+  execute  ac8-light  n=12 ns=  1684.0 (+11.3%) [1671,2172] instr=   4843 ucycles=   4332 locks=  37.0
+  execute  e444c7805  n=12 ns=  1875.2 (+23.9%) [1862,2369] instr=   5096 ucycles=   4826 locks=  54.1
+  flush    f81532dbe  n=12 ns=  7181.4 ( +0.0%) [7021,8571] instr=   9615 ucycles=  14132 locks= 146.1
+  flush    bc057df44  n=12 ns=  7832.9 ( +9.1%) [7765,8693] instr=  10414 ucycles=  15896 locks= 163.1
+  flush    bc0-light  n=12 ns=  7851.1 ( +9.3%) [7630,8731] instr=  10399 ucycles=  15736 locks= 148.1
+  flush    2fb677a24  n=12 ns=  7950.6 (+10.7%) [7576,8919] instr=  10631 ucycles=  15894 locks= 137.1
+  flush    8f9f63640  n=12 ns=  8312.2 (+15.7%) [8130,9388] instr=  10793 ucycles=  17153 locks= 177.2
+  flush    ac8e5900e  n=12 ns=  8381.8 (+16.7%) [8316,9387] instr=  11026 ucycles=  17343 locks= 189.2
+  flush    ac8-light  n=12 ns=  7988.8 (+11.2%) [7864,9112] instr=  10981 ucycles=  16215 locks= 142.2
+  flush    e444c7805  n=12 ns=  8710.9 (+21.3%) [8598,9887] instr=  11304 ucycles=  18149 locks= 201.2
+  total    f81532dbe  n=12 ns= 14221.4 ( +0.0%) [13967,15904] instr=  22769 ucycles=  26221 locks= 279.2
+  total    bc057df44  n=12 ns= 14964.3 ( +5.2%) [14780,16073] instr=  24249 ucycles=  27938 locks= 290.2
+  total    bc0-light  n=12 ns= 14803.0 ( +4.1%) [14570,16048] instr=  24230 ucycles=  27513 locks= 267.2
+  total    2fb677a24  n=12 ns= 15527.8 ( +9.2%) [14869,16534] instr=  25168 ucycles=  28813 locks= 268.3
+  total    8f9f63640  n=12 ns= 15770.7 (+10.9%) [15565,17211] instr=  25446 ucycles=  30159 locks= 321.3
+  total    ac8e5900e  n=12 ns= 15853.2 (+11.5%) [15749,17244] instr=  25752 ucycles=  30355 locks= 333.3
+  total    ac8-light  n=12 ns= 15315.2 ( +7.7%) [15189,16846] instr=  25695 ucycles=  28891 locks= 273.3
+  total    e444c7805  n=12 ns= 16435.8 (+15.6%) [16222,18144] instr=  26281 ucycles=  31605 locks= 357.3

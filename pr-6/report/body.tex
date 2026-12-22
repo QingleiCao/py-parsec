@@ -15,8 +15,11 @@ Report & \REVDATE \\
 py-parsec's sdist bundles PaRSEC \sha{f81532dbe}, which does not compile with CUDA 12.8 or 12.9 and GCC~14, and cannot link GPU support without MPI.
 This PR moves the bundled PaRSEC to today's master \sha{ac8e5900e}, which has both fixes (\upr{877}, \upr{861}).
 It also drops the rule that left the GPUs out of a build without MPI, configures PaRSEC without the Slurm job's variables (a second build in one Slurm step hung), and updates the Spack notes.
-On the cluster (Linux), every bundled build and test passes, and the per-task cost and GEMM throughput stay within a few percent of the baseline.
-\textbf{On macOS with MPI, four redistribution tests return wrong data on two ranks with \sha{ac8e5900e}}, while they passed with \sha{bc057df44}. Bisection on macOS CI traced it to PaRSEC \sha{eb3964074} (\upr{892}), and the cause is in PaRSEC's build: without bison~3 (macOS has 2.3), PaRSEC compiles its PTG parser from pre-generated files that predate that commit, so PTG code is generated wrong. With bison~3.8 the same commits pass. This PR now makes the bundled build require bison~3 and flex~2.6, stopping with instructions otherwise, and installs bison in the macOS CI jobs: all 7 CI jobs pass. The fix in PaRSEC itself is \upr{951}.
+On the cluster (Linux), every bundled build and test passes, and on CPUs the per-task cost and GEMM throughput stay within a few percent of the baseline.
+
+\textbf{On a GPU, DTD GEMM is \GPUS--\GPUM\,\% slower} with 512 and 1024 tiles when the same tiles are read again after a flush: since \sha{5bc39764e} (\upr{931}), two internal tasks that write nothing mark the host copy as newer, and PaRSEC sends unchanged tiles to the GPU again. Results stay correct. The fix belongs in PaRSEC and is not in this PR (Section~\ref{sec:gpu}).
+
+\textbf{On macOS with MPI, four redistribution tests returned wrong data on two ranks with \sha{ac8e5900e}; this is fixed here.} Bisection on macOS CI traced it to PaRSEC \sha{eb3964074} (\upr{892}), and the cause is in PaRSEC's build: without bison~3 (macOS has 2.3), PaRSEC compiles its PTG parser from pre-generated files that predate that commit, so PTG code is generated wrong. With bison~3.8 the same commits pass. This PR now makes the bundled build require bison~3 and flex~2.6, stopping with instructions otherwise, and installs bison in the macOS CI jobs: all 7 CI jobs pass. The fix in PaRSEC itself is \upr{951}.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm}l>{\raggedright\arraybackslash}X l}
@@ -26,17 +29,18 @@ Check & Status & Result & Evidence \\
 Tests on the cluster (Linux) & pass & 5 bundled variants on 3 nodes: 76/76 on one process; MPI on 2 and 4 ranks over 2 nodes: 72 passed, 4 skipped per rank; examples PASSED & \S\ref{sec:tests} \\
 CI (GitHub, 7 jobs) & pass & 7 of 7 on \sha{dd374e0} (the head \sha{\HEADSHA} changes only a comment and a CHANGELOG line); macOS with MPI failed on \sha{fcae451} (stale PTG parser without bison~3) and passes with Homebrew's bison 3.8.2 & \S\ref{sec:macos} \\
 Spack & partial & \texttt{parsec\textasciitilde cuda} at \sha{ac8e5900e} builds and py-parsec 0.2.0 passes on it; \texttt{+cuda} fails in PaRSEC's own tests (upstream) & \S\ref{sec:spack} \\
-Performance & small changes & per task on 1 core: insertion \INSMIN--\INSMAX\,\% more time, insertion plus completion \TOTMIN--\TOTMAX\,\% less; GEMM rate $\GEMMMIN$ to $+\GEMMMAX$\,\% & \S\ref{sec:perf} \\
+Performance, CPU & small changes & per task on 1 core: insertion \INSMIN--\INSMAX\,\% more time, insertion plus completion \TOTMIN--\TOTMAX\,\% less; GEMM rate $\GEMMMIN$ to $+\GEMMMAX$\,\% & \S\ref{sec:perf} \\
+Performance, GPU & \textbf{regression} & V100, DTD GEMM on reused tiles: \GPUS\,\% slower with tile 512, \GPUM\,\% with 1024, unchanged with 2048 & \S\ref{sec:gpu} \\
 Numerical accuracy & not affected & no numerical code changes; GEMM \texttt{--check} and the exact redistribution tests cover it & \S\ref{sec:tests} \\
-Profiling & not run & the differences are small and no claim rests on a breakdown & \S\ref{sec:perf} \\
+Profiling & done & both slowdowns traced to PaRSEC commits (71 builds, hardware counters, transfer counts) and tested by experiment & \S\ref{sec:cpucause}, \ref{sec:gpu} \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \noindent\textbf{Top risks} (Section~\ref{sec:limits}):
-(1) building the bundled PaRSEC now requires bison~3 and flex~2.6 (macOS users: \texttt{brew install bison}), without which it would generate wrong PTG code;
-(2) Spack builds of \texttt{parsec+cuda} at current master fail, which this PR cannot fix;
-(3) inserting a task takes \INSMIN--\INSMAX\,\% more time than with the baseline PaRSEC.
+(1) GPU programs that reuse tiles across flushes or taskpools lose up to \GPUM\,\% until PaRSEC is fixed;
+(2) building the bundled PaRSEC now requires bison~3 and flex~2.6 (macOS users: \texttt{brew install bison}), without which it would generate wrong PTG code;
+(3) Spack builds of \texttt{parsec+cuda} at current master fail, which this PR cannot fix.
 
 \section{Background and motivation}
 
@@ -122,16 +126,84 @@ With the cluster's Spack (1.2.0.dev0), \texttt{parsec@git.ac8e5900e\dots=master\
 \section{Performance}
 \label{sec:perf}
 
-The question is whether the new PaRSEC changes what py-parsec costs. Three PaRSEC commits (\sha{f81532dbe}, \sha{bc057df44}, \sha{ac8e5900e}) were built with the bundled build's options without GPUs (Release, shared, MPI, GCC~11.5), and the same py-parsec sdist was built against each. The benchmarks are \texttt{benchmarks/overhead.py} (best of 3 per run; insertion and insertion plus completion of 200\,000 independent tasks), its C counterpart \texttt{benchmarks/c\_overhead.c}, and \texttt{examples/dtd\_gemm.py} ($4096^3$, best of 3). They ran on b04 (2$\times$Xeon E5-2650~v3, 18 of 20 cores allocated) in \NROUNDS\ rounds; each round ran every benchmark for every build, in an order rotated from round to round.
+\subsection{CPU}
+
+The question is whether the new PaRSEC changes what py-parsec costs. Three PaRSEC commits (\sha{f81532dbe}, \sha{bc057df44}, \sha{ac8e5900e}) were built with the bundled build's options without GPUs (Release, shared, MPI, GCC~11.5), and the same py-parsec sdist was built against each. The benchmarks are \texttt{benchmarks/overhead.py} (best of 3 per run; 200\,000 independent tasks, timed when the insertion returns and when the wait returns), its C counterpart \texttt{benchmarks/c\_overhead.c}, and \texttt{examples/dtd\_gemm.py} ($4096^3$, best of 3). They ran on b04 (2$\times$Xeon E5-2650~v3, 18 of 20 cores allocated) in \NROUNDS\ rounds; each round ran every benchmark for every build, in an order rotated from round to round.
 The node also ran an ICLDisco CI runner. In the median run other processes used less than 0.1 CPU; \NNOISY\ of the \NRECORDS\ runs, all in the first two rounds, saw more than one CPU of other load even after a retry. Leaving those \NNOISY\ runs out changes no speed ratio of Figure~\ref{fig:perf} by more than 0.02 (\texttt{results/perf/summary.txt} gives the comparison for runs under \QUIETCPU\ CPU).
 
 \begin{figure}[h]
 \centering\includegraphics[width=\linewidth]{../figures/fig_perf.pdf}
-\caption{With \sha{ac8e5900e}, py-parsec is within a few percent of the baseline PaRSEC: inserting a task is slightly slower, inserting and completing it slightly faster, and GEMM unchanged within the run-to-run spread. Speed relative to the median of \sha{f81532dbe} (above 1 is faster); markers are medians over \NROUNDS\ rounds, bars span the fastest and slowest round. Per-task rows: 1 core unless noted; ``C'' is the C benchmark, the others insert from Python.}
+\caption{With \sha{ac8e5900e}, py-parsec is within a few percent of the baseline PaRSEC: the insertion takes slightly longer, insertion plus completion slightly less, and GEMM is unchanged within the run-to-run spread. Speed relative to the median of \sha{f81532dbe} (above 1 is faster); markers are medians over \NROUNDS\ rounds, bars span the fastest and slowest round. Per-task rows: 1 core unless noted; ``C'' is the C benchmark, the others insert from Python.}
 \label{fig:perf}
 \end{figure}
 
-On one core, inserting a task takes \INSMIN--\INSMAX\,\% more time with \sha{ac8e5900e} than with the baseline, from C as from Python, so the cost is PaRSEC's and not the binding's; with \sha{bc057df44} the difference was $\PINSMIN$ to $+\PINSMAX$\,\%. Inserting and completing a task takes \TOTMIN--\TOTMAX\,\% less time than with the baseline, against \PTOTMIN--\PTOTMAX\,\% less with \sha{bc057df44} (same rows): completion became cheaper between \sha{f81532dbe} and \sha{bc057df44}, and about half of that gain is lost since. With 8 workers and Python bodies, both later commits take \WMIN\,\% (\texttt{insert\_task}) and \WMAX\,\% (\texttt{insert\_tasks}) less time than the baseline. Between the two pins, DTD gained atomics and memory barriers on its insertion and completion paths (\sha{403e78ef5}, \sha{f39525870}, \sha{07c2556e1}, and \upr{929} for weakly ordered CPUs) and carries copy versions on the wire (\sha{5bc39764e}); these are the likely source, a hypothesis not checked by profiling. GEMM with tiles of 128 and 256 is unchanged: every range of \sha{ac8e5900e} in Figure~\ref{fig:perf} contains 1.
+\noindent\textbf{What the two times mean.} With PaRSEC's default insertion window (8000 tasks), the inserting thread runs almost all tasks itself before the insertion returns. ``Insertion'' therefore includes running the tasks, and ``completion'' is mostly the flush of 200\,000 tiles. Revision~4 read these times as the cost of inserting and of completing a task; that was wrong.
+
+On one core, the insertion time per task is \INSMIN--\INSMAX\,\% higher with \sha{ac8e5900e} than with the baseline in the rows of Figure~\ref{fig:perf} (0--7.7\,\% over all rows), from C as from Python, so the cost is PaRSEC's and not the binding's; with \sha{bc057df44} the difference was $\PINSMIN$ to $+\PINSMAX$\,\%. Insertion plus completion takes \TOTMIN--\TOTMAX\,\% less time than with the baseline (1.8--7.1\,\% over all rows), against \PTOTMIN--\PTOTMAX\,\% less with \sha{bc057df44}. With 8 workers and Python bodies, both later commits take \WMIN\,\% (\texttt{insert\_task}) and \WMAX\,\% (\texttt{insert\_tasks}) less time than the baseline. GEMM with tiles of 128 and 256 is unchanged: every range of \sha{ac8e5900e} in Figure~\ref{fig:perf} contains 1.
+
+\subsection{Where the CPU time goes}
+\label{sec:cpucause}
+
+All 71 first-parent commits from \sha{f81532dbe} to \sha{e444c7805} were built and run with hardware counters around the insertion, the execution and the flush (\texttt{phase3.c}, one core, three nodes); the commits that matter were then compared in \NCPU\ interleaved runs.
+
+\begin{center}\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l rrrrr @{\hspace{10pt}} rrrrr}
+\toprule
+ & \multicolumn{5}{c}{1 tile per task} & \multicolumn{5}{c}{3 tiles per task} \\
+\cmidrule(r{8pt}){2-6}\cmidrule{7-11}
+ & insert & flush & total & instr. & locked & insert & flush & total & instr. & locked \\
+PaRSEC & ns & ns & ns & & & ns & ns & ns & & \\
+\midrule
+\tinput{res_cpu_cause.tex}
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.94\linewidth}{\footnotesize Medians per task over \NCPU\ runs on b04, b05 and a00 (identical Haswell nodes), default window. ``locked'': locked instructions, full fences included. ``light barriers'': an experiment, not in this PR, that makes PaRSEC's read and write barriers release/acquire fences on x86.}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Faster than the baseline because of \upr{873}} (\sha{b5a25874f}): the flush stopped taking page faults (0.28 to 0.02 per task with 1 tile), and its kernel time fell from about 1430 to 110 cycles per task.
+\item \textbf{Slower since \sha{bc057df44} by \LOSSONE\,ns (1 tile) and \LOSSTHREE\,ns (3 tiles)}. The largest single step is \upr{929} (\sha{8f9f63640}), which fixes races on weakly ordered CPUs: \STEPONE\ and \STEPTHREE\,ns.
+\item \textbf{Part of that is avoidable on x86.} PaRSEC falls back to \texttt{atomic-gcc.h} here, which defines no read or write barrier, so \texttt{atomic.h} uses a full fence for each. Full fences per task grew from \FENCEOLDONE\ to \FENCENEWONE\ (1 tile) and from \FENCEOLDTHREE\ to \FENCENEWTHREE\ (3 tiles), which is nearly all of the added locked instructions. Release/acquire fences, which need no instruction on x86, make \sha{ac8e5900e} \REMEDYONE\ and \REMEDYTHREE\,ns faster.
+\item \textbf{The rest} is spread over several fixes: with light barriers in both builds, \RESTONE\ and \RESTTHREE\,ns remain, with \INSTRUPONE\,\% more instructions (Appendix~\ref{sec:commits}).
+\end{itemize}
+
+\subsection{GPU}
+\label{sec:gpu}
+
+PaRSEC's \texttt{dtd\_test\_simple\_gemm} ($C \leftarrow C + AB$, double precision; the source is identical at all commits) ran six times over the same matrices in one process, on one V100 of leconte with 20 hardware threads. The first pass is not timed and the second is dropped as warm-up. PaRSEC's authors note that this test is not meant to rate GEMM; here it only compares PaRSEC versions.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+$n$, tile (GFlop/s) & \sha{f81532dbe} & \sha{bc057df44} & \sha{ac8e5900e} \\
+\midrule
+\tinput{res_gpu_pins.tex}
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.94\linewidth}{\footnotesize Medians [quartiles] over 8 interleaved rounds (GEMM: $n=\NGPU$; empty kernels: $n=48$, 8 workers); percentages against \sha{f81532dbe}. For the empty kernels lower is better.}
+\end{center}
+
+\noindent The cost of a GPU task itself barely changes: at most 6\,\% on the V100, and about 3\,\% on a Radeon VII (4.7--5.7\,$\mu$s per task). GEMM loses \GPUS--\GPUM\,\% with small tiles. The result is correct at every pin (relative error below $2\times10^{-14}$, all kernels counted).
+
+\textbf{Which commit.} Of the \SWEEPN\ commits between the two pins of this PR, every one before \sha{5bc39764e} (\upr{931}, ``DTD: carry copy versions on the wire'') is fast and every later one slow (Figure~\ref{fig:gpu}a): the median drops from \SWEEPBEFORE\ to \SWEEPAFTER\,GFlop/s.
+
+\textbf{Why.} A device re-reads a tile when another copy has a higher version number. \sha{5bc39764e} moved the increment for tasks that write on the host from the submission of user CPU bodies to \texttt{output\_data\_of\_dtd\_task}, which every DTD task goes through. Two internal tasks are declared as writers (\texttt{PARSEC\_INOUT}) but write nothing: the placeholder \texttt{Fake\_FIRST\_OUT}, inserted when the first access to a tile is a read, and the flush task when the data is already at home. Each now makes the host copy look newer than the GPU's identical one. In this GEMM, $A$ and $B$ (1\,GB) are sent again in every pass: 6.5\,GB instead of 1.5\,GB over six passes.
+
+\textbf{Test.} Sparing both tasks the increment restores 1.5\,GB and the speed; sparing only one changes nothing, because the other still increments (Figure~\ref{fig:gpu}b, five builds interleaved; values in Appendix~\ref{sec:variants}). With 2048 tiles the extra transfers cost no measurable time.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{../figures/fig_gpu_cause.pdf}
+\caption{One PaRSEC commit slows GPU GEMM, because two tasks that write nothing cause unchanged tiles to be sent again. (a)~Rate at each commit between the PR's two pins, $n=8192$, tile 1024 (8 values each). (b)~\sha{ac8e5900e} with either or both tasks spared the version increment, $n=8192$ (20 values each), and the data sent to the GPU over six passes with tile 1024. Markers are medians, bars quartiles; one V100.}
+\label{fig:gpu}
+\end{figure}
+
+\noindent\textbf{What it means for py-parsec.} py-parsec ships no GPU kernel; a program is affected if it adds its own C chore for CUDA or HIP and reads the same tiles again after a wait, since py-parsec's waits flush. This follows from the cause and was not measured through py-parsec. The increment is still there in PaRSEC master \sha{7441f0568} (read, not run), and \sha{e444c7805} is as slow as \sha{ac8e5900e}. The change tested here is an experiment: it was checked on one process only and needs PaRSEC's multi-rank tests before it can be a fix.
 
 \section{Limitations and conclusions}
 \label{sec:limits}
@@ -139,9 +211,11 @@ On one core, inserting a task takes \INSMIN--\INSMAX\,\% more time with \sha{ac8
 \begin{itemize}
 \item \textbf{New build requirement.} Building the bundled PaRSEC now needs bison~3 and flex~2.6: without them, PaRSEC at \sha{ac8e5900e} would compile its PTG parser from a stale archive and give wrong PTG results. Most Linux systems have both; macOS needs \texttt{brew install bison}. Once \upr{951} (or an equivalent) is in PaRSEC, PaRSEC itself refuses a stale archive, and the requirement could be relaxed.
 \item Spack with CUDA needs PaRSEC's CUDA tests to build without a CUDA compiler (\ppr{54} plus the two tests added since).
-\item Not evaluated: Level Zero (no DPC++ on the cluster); macOS beyond CI; GPU performance (the benchmarks run on CPUs).
-\item Performance: insertion-bound workloads pay \INSMIN--\INSMAX\,\% more time per task than with the baseline and give back about half of the completion gain of \sha{bc057df44}; end-to-end GEMM is unchanged. Measured on one Haswell node.
-\item Separate finding, unchanged: \texttt{benchmarks/c\_overhead.c} documents a compile command without \texttt{-lm}, which no longer links.
+\item \textbf{GPU regression} of \GPUS--\GPUM\,\% for DTD programs that read the same tiles again after a flush, with tiles up to 1024 (Section~\ref{sec:gpu}); present in PaRSEC master too. Pinning a commit before \sha{5bc39764e} would avoid it but lose the later fixes of races and late flushes (\upr{935}, \upr{936}).
+\item GPU limits of the evidence: one GPU, one process, one benchmark. The full study ran on a V100; on an A100, single runs with tile 1024 show the same drop (9.4--10.6 against 6.0--6.5\,TFlop/s). GEMM was not run on AMD: ROCm 6.4's rocBLAS has no kernels for the Radeon VII.
+\item Not evaluated: Level Zero (no DPC++ on the cluster); macOS beyond CI; several GPUs or ranks.
+\item CPU cost: programs bound by insertion pay \INSMIN--\INSMAX\,\% more time per task than with the baseline; part of it is avoidable with lighter barriers on x86 (Section~\ref{sec:cpucause}). End-to-end GEMM is unchanged. Measured on Haswell nodes.
+\item Separate findings, left unchanged: \texttt{benchmarks/c\_overhead.c} documents a compile command without \texttt{-lm}, which no longer links; PaRSEC's \texttt{parsec.pc} lists CMake target names (\texttt{-lCUDA::cudart\_static\_deps}) in GPU builds, at all three pins, so \texttt{pkg-config} users cannot link.
 \end{itemize}
 
 \clearpage
@@ -159,6 +233,9 @@ Bundled build & \texttt{-DCMAKE\_BUILD\_TYPE=Release -DBUILD\_SHARED\_LIBS=ON -D
 Benchmark builds & same, with \texttt{-DPARSEC\_DIST\_WITH\_MPI=ON} and all GPU options \texttt{OFF}; py-parsec from the sdist with \texttt{PARSEC\_ROOT} and \texttt{PY\_PARSEC\_BUILD\_PARSEC=0} \\
 Environment & \texttt{OMPI\_MCA\_pml=ob1 OMPI\_MCA\_btl=self,sm,tcp}, one BLAS thread, \texttt{PARSEC\_MCA\_device\_cuda\_memory\_use=20}; MPI tests with \texttt{PY\_PARSEC\_TEST\_CORES}=1 or 3 \\
 Benchmark commands & \texttt{overhead.py --tasks 200000 --repeat 3 --cores 1} (and \texttt{--batch}); \texttt{--cores 8 --cases py-body}; \texttt{c\_overhead 1 200000} \{\texttt{c-1tile}, \texttt{c-3tiles}, \texttt{c-values}\}; \texttt{dtd\_gemm.py -M 4096 --runs 3 -b} \{256, 128\} with \texttt{-c 16} on 1 rank and \texttt{mpiexec -n 4 --map-by slot:PE=4 --bind-to core \dots\ -c 4} \\
+CPU cause & \texttt{scripts/cause/}: \texttt{build-one.sh} per commit, \texttt{measure.sh} (71 commits), \texttt{build-variant.sh} with \texttt{patches/light-barriers.py}, \texttt{compare.sh barriers 4 \dots}; \texttt{phase3 1 200000} \{\texttt{c-1tile}, \texttt{c-3tiles}\} with \texttt{PARSEC\_MCA\_dtd\_window\_size} 8000 and $10^8$ \\
+GPU nodes & leconte: 8$\times$V100-SXM2-32GB, 2$\times$Xeon E5-2698 v4, driver 580.65, CUDA 12.6 (shared: other jobs ran on other GPUs and cores); histamine3 as above, 5 rounds of empty kernels \\
+GPU commands & \texttt{build-gpu.sh}, \texttt{gpu-sweep.sh TAG ROUNDS COMMIT\dots}; \texttt{dtd\_test\_simple\_gemm -M $n$ -N $n$ -K $n$ -m $b$ -n $b$ -k $b$ -t 5}; \texttt{gpu\_noop 8 50000 256} \{1, 3\} \texttt{8192}; \texttt{PARSEC\_MCA\_device\_cuda\_memory\_use=40}. Transfers: \texttt{PARSEC\_MCA\_device\_show\_statistics=1}. Experiment: \texttt{patches/noop-tasks-keep-version.py}. Result check: \texttt{add-check.py} \\
 Interference & other CPU = node busy time from \texttt{/proc/stat} minus the run's own CPU time; runs above 1 CPU retried once, then marked \\
 Data and scripts & \texttt{pr-6/} on branch \texttt{tech-reports} of \texttt{QingleiCao/py-parsec}: \texttt{results/} (raw runs, summaries, test logs), \texttt{scripts/} (builds, \texttt{bench.py}, \texttt{analyze.py}, stress tests), \texttt{report/} and \texttt{figures/} (sources) \\
 \bottomrule
@@ -173,6 +250,39 @@ All measures, medians over \NROUNDS\ rounds, and speed relative to \sha{f81532db
 \input{res_perf_table.tex}
 \end{center}
 
+\section{The GPU experiment}
+\label{sec:variants}
+
+Medians of 20 values over 5 interleaved rounds on one V100; percentages against \sha{8bd668a17}, the parent of \sha{5bc39764e}. The lower three rows are \sha{ac8e5900e} with an experimental change. All results are correct (relative error below $2\times10^{-14}$).
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+PaRSEC & sent to GPU & $n=8192$, tile 512 & $n=8192$, tile 1024 & $n=16384$, tile 2048 \\
+ & (tile 1024) & GFlop/s & GFlop/s & GFlop/s \\
+\midrule
+\tinput{res_gpu_variants.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Commits that change the per-task cost}
+\label{sec:commits}
+
+First-parent commits from \sha{f81532dbe} to \sha{ac8e5900e} that change a task's total by more than 1.2\,\% of its instructions or by more than 1.5 locked instructions (medians of three nodes, insertion window disabled). Instructions and locked instructions repeat closely from run to run; cycles are noisier.
+
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}\footnotesize
+\begin{tabular}{ll rrr rrr}
+\toprule
+ & & \multicolumn{3}{c}{1 tile per task} & \multicolumn{3}{c}{3 tiles per task} \\
+Commit & Pull request & instr. & locked & cycles & instr. & locked & cycles \\
+\midrule
+\tinput{res_attrib.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+
 \section{Revision log}
 
 \begin{tabularx}{\linewidth}{llX}
@@ -183,5 +293,6 @@ Date & Evaluated & Change \\
 2026-12-22 & \sha{fcae451} & Revision 2: bisection of the macOS failure on CI and its cause (Section~\ref{sec:macos}); summary, risks and conclusions updated; the ARM memory-ordering hypothesis withdrawn. No code change, so tests and benchmarks are reused unchanged. \\
 2026-12-22 & \sha{dd374e0} & Revision 3: the bison/flex requirement and the macOS CI fix (\sha{dd374e0}); CI green; tests of the check added. Cluster tests, benchmarks and Spack results reused: the new commit only adds a check before PaRSEC is configured, so it cannot change a build with bison~3. \\
 2026-12-22 & \sha{4b5c56a} & Revision 4: the PaRSEC fix moved from \ppr{71} to \upr{951}. Corrects Section~\ref{sec:macos}: revision~3 named \sha{dd374e0} as the commit that failed in run 50970616101; it was \sha{fcae451}. All results reused: the new commit changes no code. \\
+2026-12-22 & \sha{4b5c56a} & Revision 5: GPU performance measured and its regression explained; the CPU cost traced to commits. Corrects revision~4 on two points: what the insertion and completion times mean, and the suspected cause, which wrongly included \sha{5bc39764e} for the CPU. No commit was added; tests and CPU benchmarks reused. \\
 \bottomrule
 \end{tabularx}
