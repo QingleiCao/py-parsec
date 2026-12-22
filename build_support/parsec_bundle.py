@@ -167,6 +167,30 @@ def find_cmake():
     return cmake if _version(out) >= CMAKE_MIN else None
 
 
+# Without bison 3 or flex 2.6, PaRSEC takes the parser of its PTG compiler from
+# contrib/pregen_flex_bison.tar, which at the bundled commit predates its grammar:
+# PTG code built that way ignores the count and displacement of a dependency, and
+# gives wrong results (QingleiCao/parsec#71). So the bundled build requires both.
+PARSER_TOOLS = (("bison", "BISON_EXECUTABLE", (3, 0)), ("flex", "FLEX_EXECUTABLE", (2, 6)))
+
+
+def _parser_tools_problem(user_options):
+    """(tool, what was found) for the first of bison and flex that is missing or
+    too old, None when both will do. PARSEC_CMAKE_ARGS may name them, as CMake would."""
+    for name, option, minimum in PARSER_TOOLS:
+        exe = user_options.get(option) or shutil.which(name)
+        found = (0, 0)
+        if exe:
+            try:
+                found = _version(subprocess.run([exe, "--version"], capture_output=True,
+                                                text=True).stdout)
+            except OSError:
+                pass
+        if found < minimum:
+            return name, f"{exe}, version {found[0]}.{found[1]}" if exe else "not found"
+    return None
+
+
 def _native_tool():
     return shutil.which("ninja") or shutil.which("make") or shutil.which("gmake")
 
@@ -342,6 +366,16 @@ def build_bundled(work):
         m = re.match(r"-D(\w+)(?::\w+)?=(.*)$", a)
         if m:
             user_options[m.group(1)] = m.group(2)
+    problem = _parser_tools_problem(user_options)
+    if problem:
+        raise SystemExit(
+            "py-parsec: building the bundled PaRSEC needs bison 3 or later and flex 2.6 or later, "
+            f"to generate the parser of its PTG compiler ({problem[0]}: {problem[1]}). Without "
+            "them PaRSEC uses pre-generated files that are out of date at the bundled commit, and "
+            "builds wrong PTG code. Install them (macOS: 'brew install bison', then put "
+            "\"$(brew --prefix bison)/bin\" first on the PATH; Debian or Ubuntu: 'apt install bison "
+            "flex'; conda: 'conda install bison flex'), or name them with "
+            "PARSEC_CMAKE_ARGS='-DBISON_EXECUTABLE=... -DFLEX_EXECUTABLE=...'.")
     args = [f"-DCMAKE_INSTALL_PREFIX={prefix}", "-DCMAKE_INSTALL_LIBDIR=lib",
             "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=ON", "-DBUILD_TESTING=OFF",
             "-DPARSEC_WITH_DEVEL_HEADERS=ON", "-DSUPPORT_FORTRAN=OFF"]

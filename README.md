@@ -61,6 +61,12 @@ taskpools working on the same data (`redistribute.py`).
 - Python 3.10 or later and NumPy.
 - A C compiler. `pip` installs Cython, and CMake 3.21 or later when the
   machine has none.
+- To build the bundled PaRSEC: bison 3 or later and flex 2.6 or later, which
+  generate the parser of PaRSEC's PTG compiler. macOS ships bison 2.3:
+  `brew install bison`, then put `$(brew --prefix bison)/bin` first on the
+  `PATH`. Without them PaRSEC would fall back to pre-generated files that are
+  out of date at the bundled commit and build wrong PTG code, so the build
+  stops instead.
 - PaRSEC is optional: when no installed PaRSEC is found, `pip` builds the one
   bundled with py-parsec (a pinned `master` commit) and ships it inside the
   package. An installed PaRSEC must be from `master`, 2026-11-07 or later

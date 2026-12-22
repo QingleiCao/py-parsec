@@ -143,6 +143,11 @@ jobs:
       - name: Install MPI
         if: matrix.mpi == 'yes' && runner.os == 'macOS'
         run: brew install open-mpi
+      - name: Install bison 3 (macOS ships 2.3)
+        if: runner.os == 'macOS'
+        run: |
+          brew install bison
+          echo "$(brew --prefix bison)/bin" >> "$GITHUB_PATH"
       - name: Install py-parsec from the sdist
         run: |
           python -m pip install --upgrade pip
