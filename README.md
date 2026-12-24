@@ -62,7 +62,8 @@ taskpools working on the same data (`redistribute.py`).
 - A C compiler. `pip` installs Cython, and CMake 3.21 or later when the
   machine has none.
 - PaRSEC is optional: when no installed PaRSEC is found, `pip` builds the one
-  bundled with py-parsec (release 5.0.2612) and ships it inside the package.
+  bundled with py-parsec (`master` commit 1dac47eea, 2026-12-24, shortly after
+  release 5.0.2612) and ships it inside the package.
   An installed PaRSEC should be release 5.0.2612 or later (older `master`
   commits, from 2026-11-07 on, still work), built as a shared library
   (`-DBUILD_SHARED_LIBS=ON`) with its development headers
@@ -121,6 +122,10 @@ PARSEC_CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Debug -DPARSEC_DEBUG_PARANOID=ON" pip inst
   `libparsec` keeps the paths of the MPI, CUDA, HIP and hwloc libraries it
   was built with, and a CUDA build needs the NVIDIA driver library
   (`libcuda.so.1`) wherever it is imported.
+- With CUDA, PaRSEC moves short data between the host and the GPU with GDRCopy
+  when CMake finds it (on the default paths, or in `GDRCOPY_ROOT`); it needs
+  the `gdrdrv` driver at run time and does without when there is none.
+  `PARSEC_CMAKE_ARGS=-DPARSEC_GPU_WITH_GDRCOPY=OFF` leaves it out.
 - `pip` caches the package it builds, for its version, whatever the
   environment was. After changing what the build would find (loading MPI,
   setting a variable above), reinstall with
