@@ -179,7 +179,10 @@ cdef extern from "pyparsec.h" nogil:
                                   parsec_data_collection_t * const *dcs,
                                   const parsec_data_key_t *keys)
     int pyparsec_dtd_unpack(parsec_task_t *task, int nb_args, void * const *outs)
-    void pyparsec_tiled_matrix_free(parsec_tiled_matrix_t *desc, int dtd_registered)
+    int pyparsec_register_memory(parsec_data_collection_t *dc, size_t nbytes)
+    int pyparsec_storage_in_use(void *storage)
+    int pyparsec_memory_registered(parsec_data_collection_t *dc)
+    int pyparsec_tiled_matrix_free(parsec_tiled_matrix_t *desc, int dtd_registered, void *storage)
     parsec_task_class_t *pyparsec_dtd_create_task_class(const char *name, int nb_params,
                                                         const int *sizes, const int *ops)
     parsec_hook_return_t pyparsec_noop_chore(parsec_execution_stream_t *es, parsec_task_t *task)

@@ -15,6 +15,16 @@ change the API.
   when it finds no MPI. It also fixes a GPU that kept using its old copy of a
   tile after the runtime wrote a new value into the tile on the host
   (ICLDisco/parsec#953).
+- `BlockCyclic` registers its storage with the devices, which PaRSEC 5 leaves
+  to the application: a PTG taskpool does not use a GPU its matrices are not
+  registered with. The new `device_registered` property of a matrix tells
+  whether it is.
+- `release()` no longer destroys a matrix while a taskpool made with it
+  (`redistribute_new()`, or a C taskpool wrapped with the matrix in
+  `keepalive`) is not freed: PaRSEC's redistribution reads its matrices when
+  it is freed, so freeing that taskpool afterwards read freed memory and
+  could crash. The matrix can no longer be used after `release()`, and its
+  memory goes once the taskpool is freed.
 - The bundled build configures PaRSEC without the variables of the Slurm job.
   PaRSEC's configuration runs a small MPI program, and inside a Slurm step
   only the first such program gets through; a second build in the same step,

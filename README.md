@@ -220,10 +220,16 @@ a 2D block-cyclic tiled matrix (float32, float64, complex64, complex128,
 int32, int8 or uint8) over a `P x Q` process grid. Its local tiles are
 allocated and zeroed; `A.tile(m, n)` and `A.local_tiles()` give them as
 `(mb, nb)` Fortran-ordered NumPy arrays that share the PaRSEC storage. The
-same matrix can be used by DTD and PTG taskpools. A matrix and its storage
+same matrix can be used by DTD and PTG taskpools. The storage is registered
+with the GPUs of the context, which PaRSEC 5 leaves to the application: a
+PTG taskpool does not use a GPU its matrices are not registered with
+(`A.device_registered` tells). A matrix and its storage
 live as long as the matrix object or one of its tile arrays; `A.release()`
 frees them earlier, once no taskpool that used the matrix has work that no
-wait has completed (it raises `RuntimeError` otherwise). Once the context is finalized, the tile arrays still
+wait has completed (it raises `RuntimeError` otherwise). While a taskpool
+made with the matrix (`redistribute_new`, or a C taskpool wrapped with the
+matrix in `keepalive`) is not freed, a released matrix keeps its memory:
+free the taskpool first. Once the context is finalized, the tile arrays still
 hold their data (to read results after a `with` block), but the matrix can
 no longer be used by tasks.
 
