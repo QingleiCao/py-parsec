@@ -1,9 +1,9 @@
 # Technical report for QingleiCao/py-parsec#6
 
-Bundle PaRSEC 5.0.2612, register matrix storage with the GPUs, fix a crash after `release()`.
+Bundle PaRSEC `master` `1dac47eea` (5.0), register matrix storage with the GPUs, fix a crash after `release()`.
 
-- **Report:** [`py-parsec-pr6-technical-report.pdf`](py-parsec-pr6-technical-report.pdf), final version, 2026-12-24. It replaces revisions 1 to 5, which covered earlier states of the PR and are in this branch's history. Its data (`pr6-data.csv`) and test programs are attached to the PDF.
-- **Evaluated:** branch `bump-parsec`, head `e09d666` (bundles PaRSEC 5.0.2612, `27dc1f90c`). **Baseline:** `main` `77bdd26` (py-parsec 0.2.0, bundles PaRSEC `f81532dbe`).
+- **Report:** [`py-parsec-pr6-technical-report.pdf`](py-parsec-pr6-technical-report.pdf), final version, 2026-12-24. It replaces revisions 1 to 5, and a version for `e09d666` (PaRSEC 5.0.2612), which covered earlier states of the PR and are in this branch's history. Its data (`pr6-data.csv`) and test programs are attached to the PDF.
+- **Evaluated:** branch `bump-parsec`, head `2283156` (bundles PaRSEC `master` `1dac47eea`, 2026-12-24). **Baseline:** `main` `77bdd26` (py-parsec 0.2.0, bundles PaRSEC `f81532dbe`).
 
 ## Contents of the earlier revisions
 
