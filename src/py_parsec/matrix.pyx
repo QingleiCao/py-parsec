@@ -15,6 +15,8 @@ from libc.stdint cimport uint64_t, uintptr_t
 from libc.stdlib cimport calloc, free
 from libc.string cimport memset
 
+import warnings
+
 import numpy as np
 cimport numpy as cnp
 
@@ -87,6 +89,7 @@ cdef class TiledMatrix:
         self.uid = _next_uid
         _next_uid += 1
         self._desc = NULL
+        self._parked = NULL
         self._storage = NULL
         self._free_storage = NULL
         self._context = None
@@ -99,12 +102,17 @@ cdef class TiledMatrix:
         # to the data any more. Nothing here calls PaRSEC: the release is queued
         # on the context. Once the context is finalized, fini() has already
         # released the PaRSEC side, and only the storage is left to free.
-        if self._desc != NULL and self._context is not None and self._context._ctx != NULL:
-            self._context.defer(make_collection_release(self._desc, self._dtd_registered,
+        cdef parsec_tiled_matrix_t *desc = self._desc if self._desc != NULL else self._parked
+        if ((desc != NULL or self._storage != NULL)
+                and self._context is not None and self._context._ctx != NULL):
+            self._context.defer(make_collection_release(desc, self._dtd_registered,
                                                         self._storage, self._free_storage))
             self._storage = NULL
         self._desc = NULL
-        self.free_storage()
+        self._parked = NULL
+        if self._storage != NULL:
+            self._free_storage(self._storage)
+            self._storage = NULL
 
     cdef parsec_tiled_matrix_t *ptr(self) except NULL:
         if self._desc == NULL:
@@ -128,16 +136,26 @@ cdef class TiledMatrix:
 
     cdef detach(self):
         """Release the PaRSEC side of the matrix, keeping its storage."""
-        if self._desc != NULL:
-            c.pyparsec_tiled_matrix_free(self._desc, self._dtd_registered)
+        cdef parsec_tiled_matrix_t *desc = self._desc if self._desc != NULL else self._parked
+        if desc != NULL:
+            c.pyparsec_tiled_matrix_free(desc, self._dtd_registered, self._storage)
             self._desc = NULL
+            self._parked = NULL
             self._dtd_registered = False
             self._dtd_used_by = 0
 
     cdef free_storage(self):
-        if self._storage != NULL:
-            self._free_storage(self._storage)
-            self._storage = NULL
+        """Free the storage of a detached matrix, unless a taskpool that is
+        not freed yet still has it registered with a device (a C taskpool
+        wrapped without the matrix in ``keepalive``): it is then freed with
+        this object."""
+        if self._storage == NULL:
+            return
+        if (self._context is not None and self._context._ctx != NULL
+                and c.pyparsec_storage_in_use(self._storage)):
+            return
+        self._free_storage(self._storage)
+        self._storage = NULL
 
     def _detach(self):
         # Context.fini(): the tile arrays taken from a matrix that is still
@@ -151,21 +169,37 @@ cdef class TiledMatrix:
 
         Raises RuntimeError while a taskpool that used the matrix has work
         that no wait has completed: wait for it first.
+
+        While a taskpool made with the matrix (``redistribute_new()``, or a C
+        taskpool wrapped with the matrix in ``keepalive``) is not freed, the
+        matrix can no longer be used but its memory is not freed yet: PaRSEC
+        may read the matrix when it frees the taskpool. The memory is freed
+        when the matrix is no longer referenced, or by another ``release()``
+        after the taskpool is freed.
         """
         cdef Context ctx = self._context
         cdef Taskpool tp
-        if self._desc != NULL and ctx is not None and ctx._ctx != NULL:
+        cdef bint kept = False
+        if (self._desc != NULL or self._parked != NULL) and ctx is not None and ctx._ctx != NULL:
             ctx.check_caller()
+            ctx.drain()     # frees the taskpools Python has collected
             for tp in list(ctx._taskpools):
-                if tp.uses(self):
+                if self._desc != NULL and tp.uses(self):
                     raise RuntimeError(f"matrix {self.name} is used by a taskpool whose work no wait "
                                        "has completed: wait for it (or for the context) first")
+                if tp.keeps(self):
+                    kept = True
+        if kept:
+            if self._desc != NULL:
+                self._parked = self._desc
+                self._desc = NULL
+            return
         self.detach()
         self.free_storage()
 
     @property
     def released(self):
-        """True once the storage has been freed."""
+        """True once the matrix has been released."""
         return self._desc == NULL
 
     @property
@@ -226,6 +260,14 @@ cdef class TiledMatrix:
     def nodes(self):
         """Number of processes the collection is distributed over."""
         return self.ptr().super.nodes
+
+    @property
+    def device_registered(self):
+        """True if every device can use the local storage of the matrix: it
+        is registered with the devices that register memory (the GPUs). A PTG
+        taskpool leaves out a device the storage is not registered with.
+        :class:`BlockCyclic` registers its storage when it allocates it."""
+        return bool(c.pyparsec_memory_registered(self.dc()))
 
     cdef int check_tile(self, int m, int n) except -1:
         cdef parsec_tiled_matrix_t *desc = self.ptr()
@@ -305,7 +347,7 @@ cdef class BlockCyclic(TiledMatrix):
     def __cinit__(self, Context context not None, int m, int n, int mb, int nb,
                   dtype=np.float64, P=None, int kp=1, int kq=1, int ip=0, int jq=0,
                   name="matrix"):
-        cdef int mtype, p, q, nodes = context.nb_nodes
+        cdef int mtype, p, q, rc, nodes = context.nb_nodes
         cdef size_t nbytes
 
         self._bc = NULL
@@ -346,6 +388,12 @@ cdef class BlockCyclic(TiledMatrix):
                 raise MemoryError(f"cannot allocate {nbytes} bytes for {name}")
             memset(self._storage, 0, nbytes)
             self._bc.mat = self._storage
+            # PaRSEC 5 leaves this to the application: a PTG taskpool only
+            # uses the devices its collections are registered with.
+            rc = c.pyparsec_register_memory(&self._desc.super, nbytes)
+            if rc != c.PARSEC_SUCCESS:
+                warnings.warn(f"the storage of {name} could not be registered with every device "
+                              f"(PaRSEC error {rc}): tasks may not use the GPUs for it", RuntimeWarning)
         context.register_collection(self)
 
 

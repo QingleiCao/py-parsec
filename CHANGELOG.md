@@ -4,6 +4,38 @@ All notable changes to py-parsec are listed here. The project follows
 [semantic versioning](https://semver.org); until 1.0, minor versions may
 change the API.
 
+## 0.3.0 (2026-12-24)
+
+- The bundled PaRSEC moves to `master` commit 1dac47eea (2026-12-24), shortly
+  after PaRSEC's release 5.0.2612. An installed PaRSEC should be that release
+  or later (older `master` commits, from 2026-11-07 on, still work). PaRSEC 5
+  is not binary compatible with PaRSEC 4: reinstall py-parsec after upgrading
+  an installed PaRSEC. The bundled PaRSEC now builds with CUDA 12.8 or 12.9
+  and GCC 14 (ICLDisco/parsec#877) and links GPU support without MPI
+  (ICLDisco/parsec#861): the bundled build no longer leaves the GPUs out when
+  it finds no MPI. It also fixes a GPU that kept using its old copy of a tile
+  after the runtime wrote a new value into the tile on the host
+  (ICLDisco/parsec#953).
+- Since the release, PaRSEC lets its worker threads finish GPU tasks instead
+  of the thread that manages the GPU, which makes short GPU tasks faster
+  (ICLDisco/parsec#959; `PARSEC_MCA_device_shift_completion=0` restores the
+  old way), and moves short data between the host and NVIDIA GPUs with
+  GDRCopy when the build finds it.
+- `BlockCyclic` registers its storage with the devices, which PaRSEC 5 leaves
+  to the application: a PTG taskpool does not use a GPU its matrices are not
+  registered with. The new `device_registered` property of a matrix tells
+  whether it is.
+- `release()` no longer destroys a matrix while a taskpool made with it
+  (`redistribute_new()`, or a C taskpool wrapped with the matrix in
+  `keepalive`) is not freed: PaRSEC's redistribution reads its matrices when
+  it is freed, so freeing that taskpool afterwards read freed memory and
+  could crash. The matrix can no longer be used after `release()`, and its
+  memory goes once the taskpool is freed.
+- The bundled build configures PaRSEC without the variables of the Slurm job.
+  PaRSEC's configuration runs a small MPI program, and inside a Slurm step
+  only the first such program gets through; a second build in the same step,
+  or one after another MPI program, hung.
+
 ## 0.2.0 (2026-11-29)
 
 - `pip install python-parsec` no longer needs an installed PaRSEC: when none

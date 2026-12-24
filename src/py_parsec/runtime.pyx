@@ -498,12 +498,19 @@ cdef class CollectionRelease(Deferred):
     """The release of a matrix collected by Python, run later by Context.drain()."""
 
     cdef run(self):
+        cdef bint in_use
         if self.desc != NULL:
-            c.pyparsec_tiled_matrix_free(self.desc, self.dtd_registered)
+            in_use = c.pyparsec_tiled_matrix_free(self.desc, self.dtd_registered, self.storage)
             self.desc = NULL
-        if self.storage != NULL:
+        else:
+            in_use = c.pyparsec_storage_in_use(self.storage)
+        # Storage a taskpool still has registered with a device cannot be
+        # freed: it is left allocated. A taskpool keeps the matrices of its
+        # ``keepalive`` alive until it is freed, so this only happens to a C
+        # taskpool wrapped without them.
+        if self.storage != NULL and not in_use:
             self.free_storage(self.storage)
-            self.storage = NULL
+        self.storage = NULL
 
 
 cdef CollectionRelease make_collection_release(c.parsec_tiled_matrix_t *desc, bint dtd_registered,
@@ -657,6 +664,18 @@ cdef class Taskpool:
         """True if work of this taskpool that no wait has completed may use
         ``matrix``."""
         if not self._pending:
+            return False
+        for obj in self._keepalive:
+            if obj is matrix:
+                return True
+        return False
+
+    cdef bint keeps(self, object matrix):
+        """True if this taskpool, not freed yet, was made with ``matrix``:
+        PaRSEC may read the matrix when it frees the taskpool (the
+        redistribution does), and holds until then the registration of its
+        storage with the devices."""
+        if self._tp == NULL:
             return False
         for obj in self._keepalive:
             if obj is matrix:

@@ -348,15 +348,69 @@ pyparsec_local_tile(parsec_data_collection_t *dc, int m, int n)
     return (NULL == copy) ? NULL : parsec_data_copy_get_ptr(copy);
 }
 
-/* Release the PaRSEC side of a tiled matrix allocated with calloc(): its DTD
- * tile table if it has one, its data descriptors, and the structure itself.
- * The storage of the tiles is not touched. */
-static inline void
-pyparsec_tiled_matrix_free(parsec_tiled_matrix_t *desc, int dtd_registered)
+/* Since PaRSEC 5 the application registers the storage of a collection with
+ * the devices: a PTG taskpool leaves out a device its collections are not
+ * registered with, and a GPU moves registered (pinned) memory faster. nbytes
+ * is the size of the local allocation. Returns PARSEC_SUCCESS when there is
+ * nothing to register: no storage, no device that registers memory, or a
+ * PaRSEC from before the call existed. */
+static inline int
+pyparsec_register_memory(parsec_data_collection_t *dc, size_t nbytes)
 {
+#if defined(PARSEC_HAVE_DC_MEMORY_REGISTRATION)
+    if( 0 == nbytes ) return PARSEC_SUCCESS;
+    return parsec_data_collection_register_memory(dc, nbytes, PARSEC_DEVICES_ALL);
+#else
+    (void)dc; (void)nbytes;
+    return PARSEC_SUCCESS;
+#endif
+}
+
+/* Unregister a storage from the devices, by its address: its descriptor may
+ * be gone. Returns 1 if it must not be freed yet, because a PTG taskpool that
+ * is not freed still holds its registration, and 0 otherwise. */
+static inline int
+pyparsec_storage_in_use(void *storage)
+{
+#if defined(PARSEC_HAVE_DC_MEMORY_REGISTRATION)
+    if( NULL == storage ) return 0;
+    return PARSEC_ERR_BUSY == parsec_device_memory_unregister_devices(storage, PARSEC_DEVICES_ALL);
+#else
+    (void)storage;
+    return 0;
+#endif
+}
+
+/* 1 if every device can use the local storage of the collection: it is
+ * registered with the devices that register memory. */
+static inline int
+pyparsec_memory_registered(parsec_data_collection_t *dc)
+{
+#if defined(PARSEC_HAVE_DC_MEMORY_REGISTRATION)
+    parsec_device_module_t *device;
+    uint32_t i;
+    for( i = 0; i < parsec_nb_devices; i++ ) {
+        if( NULL == (device = parsec_mca_device_get(i)) ) continue;
+        if( 1 != parsec_data_collection_memory_is_registered(dc, device) ) return 0;
+    }
+#else
+    (void)dc;
+#endif
+    return 1;
+}
+
+/* Release the PaRSEC side of a tiled matrix allocated with calloc(): the
+ * registration of its storage with the devices, its DTD tile table if it has
+ * one, its data descriptors, and the structure itself. The storage of the
+ * tiles is not freed; the result tells if it can be (pyparsec_storage_in_use). */
+static inline int
+pyparsec_tiled_matrix_free(parsec_tiled_matrix_t *desc, int dtd_registered, void *storage)
+{
+    int in_use = pyparsec_storage_in_use(storage);
     if( dtd_registered ) parsec_dtd_data_collection_fini(&desc->super);
     parsec_tiled_matrix_destroy(desc);
     free(desc);
+    return in_use;
 }
 
 static inline size_t

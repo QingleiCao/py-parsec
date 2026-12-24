@@ -4,6 +4,7 @@
 """PTG and DTD taskpools on the same context and the same data."""
 
 import gc
+import warnings
 
 import numpy as np
 import pytest
@@ -181,3 +182,38 @@ def test_release_refused_while_a_ptg_taskpool_uses_the_matrix(ctx):
     ctx.wait()
     dst.release()
     src.release()
+
+
+@pytest.mark.parametrize("collected", [False, True], ids=["freed", "collected"])
+def test_matrix_released_before_its_ptg_taskpool(ctx, collected):
+    """PaRSEC reads the matrices of a redistribution when it frees the
+    taskpool, which also holds until then the registration of their storage
+    with the devices: a matrix released before that keeps its memory until
+    the taskpool is freed, by free() or after Python has collected it."""
+    for _ in range(3):      # the memory of one round is taken again by the next
+        src = py_parsec.BlockCyclic(ctx, M, N, 8, 8, name="src")
+        dst = py_parsec.BlockCyclic(ctx, M, N, 12, 6, P=1, name="dst")
+        scatter(src, global_matrix())
+        tp = redistribute_new(src, dst)
+        ctx.add_taskpool(tp)
+        ctx.wait()
+        assert_matches(dst, global_matrix())
+        src.release()
+        dst.release()
+        assert src.released and dst.released
+        with pytest.raises(RuntimeError, match="released"):
+            src.tile(0, 0)
+        if collected:
+            del tp
+            gc.collect()
+        else:
+            tp.free()
+        src.release()       # frees it now; dst goes with its object
+        del src, dst
+        gc.collect()
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")  # a registration left behind would be in the way
+        again = py_parsec.BlockCyclic(ctx, M, N, 8, 8, name="again")
+    if again.nb_local_tiles:
+        assert again.device_registered
+    again.release()

@@ -41,6 +41,7 @@ class PyParsec(PythonPackage):
 
     # The bindings read PaRSEC structures directly and use interfaces that
     # PaRSEC added on master after its 4.0.2411 release, from 2026-11-07 on.
+    # PaRSEC 5.0.2612 has them: require it once Spack's parsec lists it.
     depends_on("parsec@master+shared")
     # The modules include mpi.h; PaRSEC in Spack is always built with MPI.
     depends_on("mpi")

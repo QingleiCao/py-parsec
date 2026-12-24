@@ -62,10 +62,11 @@ taskpools working on the same data (`redistribute.py`).
 - A C compiler. `pip` installs Cython, and CMake 3.21 or later when the
   machine has none.
 - PaRSEC is optional: when no installed PaRSEC is found, `pip` builds the one
-  bundled with py-parsec (a pinned `master` commit) and ships it inside the
-  package. An installed PaRSEC must be from `master`, 2026-11-07 or later
-  (4.1.0 development version, which includes ICLDisco/parsec#840), built as a
-  shared library (`-DBUILD_SHARED_LIBS=ON`) with its development headers
+  bundled with py-parsec (`master` commit 1dac47eea, 2026-12-24, shortly after
+  release 5.0.2612) and ships it inside the package.
+  An installed PaRSEC should be release 5.0.2612 or later (older `master`
+  commits, from 2026-11-07 on, still work), built as a shared library
+  (`-DBUILD_SHARED_LIBS=ON`) with its development headers
   (`-DPARSEC_WITH_DEVEL_HEADERS=ON`, the default), and found through
   `pkg-config` or the variables below.
 - Optional, found at build time: MPI, to run on more than one process; CUDA,
@@ -104,9 +105,7 @@ that builds it:
 
 Each variable is `auto` (the default), `on` (the build fails when the
 feature is not found) or `off`. PaRSEC supports CUDA or HIP, not both:
-`PY_PARSEC_HIP=on` turns CUDA off. The bundled PaRSEC links GPU support only
-together with MPI (ICLDisco/parsec#861 lifts that): without MPI, the build
-leaves the GPUs out. `PARSEC_CMAKE_ARGS` passes further options
+`PY_PARSEC_HIP=on` turns CUDA off. `PARSEC_CMAKE_ARGS` passes further options
 to PaRSEC's CMake, after the ones above, so they take precedence.
 `py_parsec.build_info()` reports what the build has: `mpi`, `cuda`, `hip`,
 `level_zero` and `bundled`.
@@ -123,10 +122,10 @@ PARSEC_CMAKE_ARGS="-DCMAKE_BUILD_TYPE=Debug -DPARSEC_DEBUG_PARANOID=ON" pip inst
   `libparsec` keeps the paths of the MPI, CUDA, HIP and hwloc libraries it
   was built with, and a CUDA build needs the NVIDIA driver library
   (`libcuda.so.1`) wherever it is imported.
-- The bundled PaRSEC does not compile with CUDA 12.8 or 12.9 and GCC 14 or
-  later (the fix, QingleiCao/parsec#32, is not in PaRSEC yet). With those,
-  set `CC` to GCC 13 or older, use another CUDA version, or set
-  `PY_PARSEC_CUDA=off`.
+- With CUDA, PaRSEC moves short data between the host and the GPU with GDRCopy
+  when CMake finds it (on the default paths, or in `GDRCOPY_ROOT`); it needs
+  the `gdrdrv` driver at run time and does without when there is none.
+  `PARSEC_CMAKE_ARGS=-DPARSEC_GPU_WITH_GDRCOPY=OFF` leaves it out.
 - `pip` caches the package it builds, for its version, whatever the
   environment was. After changing what the build would find (loading MPI,
   setting a variable above), reinstall with
@@ -226,10 +225,16 @@ a 2D block-cyclic tiled matrix (float32, float64, complex64, complex128,
 int32, int8 or uint8) over a `P x Q` process grid. Its local tiles are
 allocated and zeroed; `A.tile(m, n)` and `A.local_tiles()` give them as
 `(mb, nb)` Fortran-ordered NumPy arrays that share the PaRSEC storage. The
-same matrix can be used by DTD and PTG taskpools. A matrix and its storage
+same matrix can be used by DTD and PTG taskpools. The storage is registered
+with the GPUs of the context, which PaRSEC 5 leaves to the application: a
+PTG taskpool does not use a GPU its matrices are not registered with
+(`A.device_registered` tells). A matrix and its storage
 live as long as the matrix object or one of its tile arrays; `A.release()`
 frees them earlier, once no taskpool that used the matrix has work that no
-wait has completed (it raises `RuntimeError` otherwise). Once the context is finalized, the tile arrays still
+wait has completed (it raises `RuntimeError` otherwise). While a taskpool
+made with the matrix (`redistribute_new`, or a C taskpool wrapped with the
+matrix in `keepalive`) is not freed, a released matrix keeps its memory:
+free the taskpool first. Once the context is finalized, the tile arrays still
 hold their data (to read results after a `with` block), but the matrix can
 no longer be used by tasks.
 
