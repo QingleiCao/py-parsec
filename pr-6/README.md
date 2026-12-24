@@ -1,11 +1,14 @@
 # Technical report for QingleiCao/py-parsec#6
 
-Bundle PaRSEC master `ac8e5900e`: CUDA 12.8/12.9 with GCC 14, GPUs without MPI.
+Bundle PaRSEC 5.0.2612, register matrix storage with the GPUs, fix a crash after `release()`.
 
-- **Report:** [`py-parsec-pr6-technical-report.pdf`](py-parsec-pr6-technical-report.pdf), revision 5, 2026-12-22 (revision 2 added the bisection of the macOS failure and its cause; revision 3 the fix, tested at dd374e0; revision 4 the move of the PaRSEC fix to ICLDisco/parsec#951 and a corrected commit in the CI history; revision 5 GPU performance, and the PaRSEC commits behind the CPU and GPU slowdowns).
-- **Evaluated:** branch `bump-parsec`, head `4b5c56a` (bundles PaRSEC `ac8e5900e`). **Baseline:** `main` `77bdd26` (py-parsec 0.2.0, bundles PaRSEC `f81532dbe`).
+- **Report:** [`py-parsec-pr6-technical-report.pdf`](py-parsec-pr6-technical-report.pdf), final version, 2026-12-24. It replaces revisions 1 to 5, which covered earlier states of the PR and are in this branch's history. Its data (`pr6-data.csv`) and test programs are attached to the PDF.
+- **Evaluated:** branch `bump-parsec`, head `e09d666` (bundles PaRSEC 5.0.2612, `27dc1f90c`). **Baseline:** `main` `77bdd26` (py-parsec 0.2.0, bundles PaRSEC `f81532dbe`).
 
-## Contents
+## Contents of the earlier revisions
+
+Everything below except the PDF belongs to revision 5 (head `4b5c56a`, PaRSEC `ac8e5900e`).
+
 
 - `report/`: LaTeX sources (`main.tex`, `body.tex`, `meta.tex`), `make_results.py` (tables and macros from `results/perf/summary.json`), generated `res_*.tex` and `perf_rows.json`. Shared preamble in `common/`. Build with `tectonic -X compile main.tex` from `report/`.
 - `figures/`: `fig_perf.py` (Figure 1, reads `report/perf_rows.json`), with the style (`paper.mplstyle`) and helpers (`figtools.py`) it uses.
