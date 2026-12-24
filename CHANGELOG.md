@@ -6,14 +6,15 @@ change the API.
 
 ## Unreleased
 
-- The bundled PaRSEC moves to `master` commit ac8e5900e (2026-12-21), which
-  builds with CUDA 12.8 or 12.9 and GCC 14 (ICLDisco/parsec#877) and links
-  GPU support without MPI (ICLDisco/parsec#861): the bundled build no longer
-  leaves the GPUs out when it finds no MPI.
-- The bundled build requires bison 3 and flex 2.6. Without them, PaRSEC
-  builds its PTG parser from pre-generated files that predate its grammar at
-  the bundled commit, and PTG code built that way gives wrong results (found
-  on macOS, which ships bison 2.3; ICLDisco/parsec#951).
+- The bundled PaRSEC moves to its release 5.0.2612, which is also the version
+  to use for an installed PaRSEC (older `master` commits, from 2026-11-07 on,
+  still work). PaRSEC 5 is not binary compatible with PaRSEC 4: reinstall
+  py-parsec after upgrading an installed PaRSEC. The release builds with CUDA
+  12.8 or 12.9 and GCC 14 (ICLDisco/parsec#877) and links GPU support without
+  MPI (ICLDisco/parsec#861): the bundled build no longer leaves the GPUs out
+  when it finds no MPI. It also fixes a GPU that kept using its old copy of a
+  tile after the runtime wrote a new value into the tile on the host
+  (ICLDisco/parsec#953).
 - The bundled build configures PaRSEC without the variables of the Slurm job.
   PaRSEC's configuration runs a small MPI program, and inside a Slurm step
   only the first such program gets through; a second build in the same step,
