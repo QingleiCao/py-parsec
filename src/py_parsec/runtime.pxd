@@ -81,6 +81,7 @@ cdef class Taskpool:
     cdef int mark_pending(self) except -1
     cdef int flush_collections(self) except -1
     cdef bint uses(self, object matrix)
+    cdef bint keeps(self, object matrix)
     cdef list take_errors(self)
     cdef release(self)
     cdef destroy(self)

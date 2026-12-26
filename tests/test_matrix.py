@@ -2,6 +2,8 @@
 #                         of Tennessee Research Foundation.  All rights
 #                         reserved.
 
+import warnings
+
 import numpy as np
 import pytest
 
@@ -31,6 +33,23 @@ def test_block_cyclic_shape(ctx):
     with pytest.raises(RuntimeError, match="released"):
         A.m
     A.release()  # idempotent
+
+
+def test_storage_registered_with_devices(ctx):
+    """PaRSEC 5 leaves the registration of the storage with the GPUs to the
+    application; a PTG taskpool leaves out a GPU that does not have it."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        A = py_parsec.BlockCyclic(ctx, 64, 48, 16, 16, name="A")
+    if A.nb_local_tiles:
+        assert A.device_registered
+    A.release()
+    with warnings.catch_warnings():     # nothing is left registered at its address
+        warnings.simplefilter("error")
+        B = py_parsec.BlockCyclic(ctx, 64, 48, 16, 16, name="B")
+    if B.nb_local_tiles:
+        assert B.device_registered
+    B.release()
 
 
 def test_tile_views_share_storage(ctx):

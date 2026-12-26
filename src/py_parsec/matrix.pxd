@@ -15,6 +15,7 @@ cdef object host_array(void *ptr, int mb, int nb, int typenum, int itemsize,
 
 cdef class TiledMatrix:
     cdef parsec_tiled_matrix_t *_desc     # allocated with calloc(); NULL once released
+    cdef parsec_tiled_matrix_t *_parked   # _desc of a matrix released while a taskpool not freed yet keeps it
     cdef void *_storage                   # the local tiles, owned by this object
     cdef parsec_data_free_t _free_storage # the deallocator matching their allocator
     cdef Context _context
