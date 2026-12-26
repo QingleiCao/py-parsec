@@ -195,6 +195,14 @@ leave the GPUs out with `device_cuda_enabled` (`device_hip_enabled`) set to 0.
 Set them in the environment (`PARSEC_MCA_device_cuda_memory_use=20`) or
 through `args` (`["--mca", "device_cuda_memory_use", "20"]`).
 
+With the bundled PaRSEC, or another `master` commit after release 5.0.2612, a
+chain of GPU tasks can stand still until almost all the CPU tasks that are
+ready have run: when a GPU task finishes, the work that starts the next one
+queues behind them. The results are correct, but the GPU is idle meanwhile.
+If your program runs such chains beside many CPU tasks, set the parameter
+`device_shift_completion` to 0 (`PARSEC_MCA_device_shift_completion=0`). In
+return, short GPU tasks lose the speedup PaRSEC gained after that release.
+
 ### Taskpools
 
 Every DSL produces a `parsec_taskpool_t`, wrapped by `py_parsec.Taskpool`.

@@ -21,6 +21,10 @@ change the API.
   (ICLDisco/parsec#959; `PARSEC_MCA_device_shift_completion=0` restores the
   old way), and moves short data between the host and NVIDIA GPUs with
   GDRCopy when the build finds it.
+- Known problem of ICLDisco/parsec#959: a chain of GPU tasks beside many CPU
+  tasks can stand still until almost all the CPU tasks that are ready have run.
+  The results are correct, but the GPU is idle meanwhile. Set
+  `PARSEC_MCA_device_shift_completion=0` for such programs.
 - `BlockCyclic` registers its storage with the devices, which PaRSEC 5 leaves
   to the application: a PTG taskpool does not use a GPU its matrices are not
   registered with. The new `device_registered` property of a matrix tells
