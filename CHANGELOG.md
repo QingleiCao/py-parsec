@@ -4,7 +4,7 @@ All notable changes to py-parsec are listed here. The project follows
 [semantic versioning](https://semver.org); until 1.0, minor versions may
 change the API.
 
-## 0.3.0 (2026-12-24)
+## 0.3.0 (2026-12-26)
 
 - The bundled PaRSEC moves to `master` commit 1dac47eea (2026-12-24), shortly
   after PaRSEC's release 5.0.2612. An installed PaRSEC should be that release
