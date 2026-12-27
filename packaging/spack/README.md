@@ -27,7 +27,7 @@ spack:
   - py-parsec ^parsec+cuda cuda_arch=80
 ```
 
-The versions are `0.2.0` and `0.1.0`, built from the PyPI sdists, and
+The versions are `0.3.0`, `0.2.0` and `0.1.0`, built from the PyPI sdists, and
 `main`, built from the git repository.
 
 ## Choosing PaRSEC, MPI and the GPUs
@@ -53,6 +53,12 @@ built against, so choose them on the `parsec` dependency.
   that is fixed in PaRSEC, use the commit py-parsec 0.2.0 bundles,
   `^parsec@git.f81532dbed9f0480cf18f8a96321e6cac7da06e3=master+cuda`; with it,
   CUDA 12.8 or 12.9 need GCC 13 or older. Without CUDA, `master` builds.
+  That commit can give wrong values without an error: a GPU can keep using its
+  old copy of a tile after a task on another process wrote the tile (fixed by
+  ICLDisco/parsec#953). For GPU programs that run on several processes, use
+  `pip install python-parsec`, whose bundled PaRSEC has the fix. On one process
+  too, a flush brings home a tile that a GPU wrote only if the last task that
+  wrote it has `PUSHOUT`.
 
 PaRSEC's CUDA device reserves 95% of the memory of every GPU it uses when a
 context starts. On a shared node, lower it with
