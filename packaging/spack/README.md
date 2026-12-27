@@ -49,7 +49,7 @@ built against, so choose them on the `parsec` dependency.
   instance the release, write `^parsec@git.parsec-5.0.2612=master`.
 * With CUDA, PaRSEC from 2026-12-03 on, release 5.0.2612 included, does not
   build under Spack: Spack builds PaRSEC's tests, and some CUDA tests need a
-  CUDA compiler, which Spack does not provide (QingleiCao/parsec#54). Until
+  CUDA compiler, which Spack does not provide (QingleiCao/parsec#69). Until
   that is fixed in PaRSEC, use the commit py-parsec 0.2.0 bundles,
   `^parsec@git.f81532dbed9f0480cf18f8a96321e6cac7da06e3=master+cuda`; with it,
   CUDA 12.8 or 12.9 need GCC 13 or older. Without CUDA, `master` builds.
